@@ -40,23 +40,39 @@ It plays on hover (desktop) or when visible (phone). An `<img>` works too.
 
 ## Aruvi Ice Cream & Aari Works page
 
-A separate shop website lives in `aruvi-ice-cream/` and is served at `/aruvi-ice-cream/`
+A separate shop website served at `/aruvi-ice-cream/`
 (UAT: https://uat.azhagar.com/aruvi-ice-cream/ · production: https://azhagar.com/aruvi-ice-cream/).
-It has its own CSS, JS and images, so it never touches the portfolio.
+Built with **React + Tailwind CSS**, content stored in **SQLite**, pre-rendered to static HTML at build time.
 
 ```
-aruvi-ice-cream/index.html   all text, products, brands and contact details
-aruvi-ice-cream/css/         styles (scoped to this page)
-aruvi-ice-cream/js/main.js   filters, gallery, menu, WhatsApp/call buttons
-aruvi-ice-cream/images/      product, shop and Aari pictures
+aruvi-app/data/aruvi.db        the content database (shop details, brands, products, services, gallery)
+aruvi-app/data/schema.sql      table definitions, with the rules each row must follow
+aruvi-app/data/seed.sql        the starting content (used only by `npm run db:reset`)
+aruvi-app/src/components/      the page, one React component per section
+aruvi-app/src/index.css        Tailwind theme: colours, fonts, easing
+aruvi-app/public/images/       product, shop and Aari pictures
+aruvi-app/scripts/             SQLite export, pre-render, database reset
 ```
 
-- **Contact details:** in the Visit section of `index.html`, replace each `To be added` placeholder.
-  The Call and WhatsApp buttons switch on by themselves from the numbers written there. Also add
-  the confirmed details to the JSON-LD block in `<head>`.
-- **Products:** copy a `<li class="product">` block in the catalogue. The comment above it lists the
-  category and brand values the filters understand. Remove `<span class="img-tag">` when the picture
-  is a real photo of the pack.
+How a build works: `npm run build` reads `aruvi.db` (failing on any broken row or missing picture),
+builds the React app with Vite, renders it to HTML, and writes `aruvi-app/dist/`. `build.sh` then
+places that at `/aruvi-ice-cream/`. GitHub Actions does all of this on every push, so UAT updates itself.
+
+**Change content (no code):** open `aruvi-app/data/aruvi.db` in the free
+[DB Browser for SQLite](https://sqlitebrowser.org), edit rows, *Write Changes*, then commit and push.
+Or ask Claude to change it.
+- **Contact details:** fill `address`, `phone`, `whatsapp`, `hours` and `maps_url` in the `shop` table
+  (numbers with +91). The WhatsApp, Call and Directions buttons, the "Being added" labels, the phone
+  WhatsApp bar and the Google business data all switch over by themselves.
+- **Products:** add a row to `products`. `group_slug` decides the filter (`ice-cream` or `dairy`);
+  set `active = 0` to hide one without deleting it. Use the exact name printed on the pack, and set
+  `image_kind = 'photo'` once the picture is a real photo of the pack (the "Representative" label goes away).
+
+**Run it on this Mac** (Node.js lives in `.tools/`, not installed system-wide):
+```bash
+export PATH="$PWD/.tools/node/bin:$PATH"; cd aruvi-app && npm ci && npm run dev
+```
+
 - **Search:** `build.sh` adds `noindex` to every UAT page and lists every page in the production
   sitemap. A new page has to be added to `PAGES` in `build.sh`.
 

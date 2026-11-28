@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+/* Design tokens: palette from the shop's banner, refined.
+   Ivory ground, deep wine brand colour, antique gold for detail only. */
+@theme {
+  --color-paper: #FBF7F1;
+  --color-sand: #F3EBDF;
+  --color-card: #FFFDFA;
+  --color-ink: #2B1519;
+  --color-body: #4E3F3C;
+  --color-mute: #87766F;
+  --color-line: #E7DCCD;
+  --color-line-strong: #D8C8B4;
+  --color-wine: #7B1F2E;
+  --color-wine-hover: #651826;
+  --color-wine-deep: #43111B;
+  --color-wine-ink: #2C0B12;
+  --color-gold: #A9803F;
+  --color-gold-soft: #D8BF92;
+  --color-gold-pale: #EFE2C8;
+
+  --font-serif: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+  --font-sans: "Hanken Grotesk", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-tamil: "Noto Serif Tamil", "Hind Madurai", "Tamil Sangam MN", serif;
+
+  --ease-soft: cubic-bezier(.22, .7, .15, 1);
+  --shadow-soft: 0 1px 2px rgba(43, 21, 25, .04), 0 12px 32px -12px rgba(43, 21, 25, .14);
+  --shadow-lift: 0 30px 80px -20px rgba(43, 21, 25, .4);
+
+  --animate-card-in: card-in .55s var(--ease-soft) both;
+  @keyframes card-in {
+    from { opacity: 0; transform: translateY(12px); }
+  }
+  --animate-dialog-in: dialog-in .35s var(--ease-soft) both;
+  @keyframes dialog-in {
+    from { opacity: 0; transform: translateY(14px) scale(.98); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+  html.no-scroll { overflow: hidden; }
+  body {
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    color: var(--color-ink);
+    line-height: 1.08;
+    letter-spacing: -.01em;
+    text-wrap: balance;
+  }
+  ::selection { background: var(--color-wine); color: var(--color-paper); }
+  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; border-radius: 6px; }
+  [lang="ta"] { font-family: var(--font-tamil); font-style: normal; letter-spacing: 0; }
+}
+
+/* Gentle reveal on scroll. Content is visible without JavaScript; with it,
+   sections fade up once as they come into view. */
+@layer utilities {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .8s var(--ease-soft), transform .8s var(--ease-soft);
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+  .js .reveal.is-visible { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}

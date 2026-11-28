@@ -23,6 +23,16 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: aruvi-app/.nvmrc
+          cache: npm
+          cache-dependency-path: aruvi-app/package-lock.json
+      - name: Build the Aruvi React app (content from SQLite)
+        working-directory: aruvi-app
+        run: |
+          npm ci
+          npm run build
       - name: Build UAT
         run: bash build.sh uat _site
       - uses: actions/configure-pages@v5

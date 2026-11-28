@@ -23,12 +23,16 @@ COMMIT="$(git -C "$ROOT" rev-parse --short HEAD)"
 # Every page on the site, as a path under the domain. Add new pages here.
 PAGES=("" "aruvi-ice-cream/")
 
+# The Aruvi page is a React app (aruvi-app/): build it first with `npm run build` there.
+# Its file names carry content hashes, so browsers always fetch fresh CSS and JS.
+ARUVI_DIST="$ROOT/aruvi-app/dist"
+[[ -f "$ARUVI_DIST/index.html" ]] || { echo "✗ aruvi-app/dist is missing. Build it first: (cd aruvi-app && npm ci && npm run build)"; exit 1; }
+
 rm -rf "${OUT:?}"/* "$OUT"/.[!.]* 2>/dev/null || true
-cp -R "$ROOT"/index.html "$ROOT"/style.css "$ROOT"/script.js "$ROOT"/assets "$ROOT"/aruvi-ice-cream "$OUT"/
+cp -R "$ROOT"/index.html "$ROOT"/style.css "$ROOT"/script.js "$ROOT"/assets "$OUT"/
+cp -R "$ARUVI_DIST" "$OUT/aruvi-ice-cream"
 find "$OUT" \( -name '.gitkeep' -o -name '.DS_Store' \) -delete
 echo "$COMMIT $(date -u +%Y-%m-%dT%H:%M:%SZ) $ENV" > "$OUT/version.txt"
-# Make browsers fetch the Aruvi page's CSS and JS afresh after every deploy
-COMMIT="$COMMIT" perl -pi -e 's#((?:href|src)="(?:css/style\.css|js/main\.js))"#$1?v=$ENV{COMMIT}"#g' "$OUT/aruvi-ice-cream/index.html"
 
 if [[ "$ENV" == uat ]]; then
   # Keep UAT out of search results with noindex on every page. Crawlers have to be able

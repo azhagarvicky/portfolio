@@ -86,26 +86,26 @@
   }
 
   $$("[data-wa]").forEach((el) => wireAction(el, waHref(el.dataset.wa), "whatsapp", el.dataset.wa));
+  // The thumb-reach WhatsApp bar on phones only appears once the shop's number exists
+  const sticky = $("[data-sticky-cta]");
+  if (sticky && waNumber) sticky.hidden = false;
   wireAction(directionsEl, directionsHref, "directions");
   wireAction($("[data-call]"), telHref, "phone");
 
   /* ---------------- Product filters ---------------- */
 
   const filters = $("[data-filters]");
-  const cards = $$("[data-products] .product[data-category]");
-  const catChips = $$("[data-cat]", filters);
-  const brandChips = $$("[data-brand]", filters);
+  const cards = $$("[data-products] .product[data-group]");
+  const chips = $$("[data-group]", filters);
   const status = $("[data-filter-status]");
   const empty = $("[data-filter-empty]");
-  const state = { cat: "all", brand: "all" };
-  const chipLabel = (chips, attr, value) => chips.find((c) => c.dataset[attr] === value)?.textContent.trim();
+  const LABEL = { "ice-cream": "ice creams & cakes", dairy: "milk & dairy" };
+  let group = "all";
 
-  function applyFilters({ announce = true } = {}) {
+  function applyFilter() {
     let shown = 0;
     cards.forEach((card) => {
-      const match =
-        (state.cat === "all" || card.dataset.category === state.cat) &&
-        (state.brand === "all" || card.dataset.brand === state.brand);
+      const match = group === "all" || card.dataset.group === group;
       if (match) {
         shown++;
         if (card.hidden) {
@@ -119,61 +119,42 @@
       }
     });
 
-    catChips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.cat === state.cat)));
-    brandChips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.brand === state.brand)));
+    chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.group === group)));
     empty.hidden = shown > 0;
-
-    if (!announce) return;
-    const parts = [];
-    if (state.cat !== "all") parts.push(chipLabel(catChips, "cat", state.cat));
-    if (state.brand !== "all") parts.push(chipLabel(brandChips, "brand", state.brand));
-    status.textContent =
-      shown === cards.length
-        ? `Showing all ${cards.length} products`
-        : `Showing ${shown} of ${cards.length} products${parts.length ? ` · ${parts.join(" · ")}` : ""}`;
+    status.textContent = group === "all" ? `${cards.length} products` : `${shown} of ${cards.length} · ${LABEL[group]}`;
   }
 
   if (filters && cards.length) {
     filters.hidden = false;
-    applyFilters();
+    $$("[data-count]", filters).forEach((el) => {
+      const g = el.dataset.count;
+      el.textContent = g === "all" ? cards.length : cards.filter((c) => c.dataset.group === g).length;
+    });
+    applyFilter();
 
-    catChips.forEach((chip) =>
+    chips.forEach((chip) =>
       chip.addEventListener("click", () => {
-        state.cat = chip.dataset.cat;
-        applyFilters();
-      })
-    );
-    brandChips.forEach((chip) =>
-      chip.addEventListener("click", () => {
-        state.brand = chip.dataset.brand;
-        applyFilters();
+        group = chip.dataset.group;
+        applyFilter();
       })
     );
     $("[data-filter-reset]").addEventListener("click", () => {
-      state.cat = state.brand = "all";
-      applyFilters();
+      group = "all";
+      applyFilter();
     });
 
-    // Links in the brand cards jump to the catalogue with a filter applied
-    $$("[data-filter-cat]").forEach((a) =>
+    // Hero brand names and the "What brings you in" cards jump to the counter, filtered
+    $$("[data-filter-group]").forEach((a) =>
       a.addEventListener("click", () => {
-        state.cat = a.dataset.filterCat;
-        state.brand = "all";
-        applyFilters();
-      })
-    );
-    $$("[data-filter-brand]").forEach((a) =>
-      a.addEventListener("click", () => {
-        state.brand = a.dataset.filterBrand;
-        state.cat = "all";
-        applyFilters();
+        group = a.dataset.filterGroup;
+        applyFilter();
       })
     );
   }
 
   /* ---------------- Gallery lightbox ---------------- */
 
-  const KIND_LABEL = { shop: "Our shop", work: "Our work", banner: "Shop banner", illustrative: "Illustrative" };
+  const KIND_LABEL = { shop: "Our shop", work: "Our work", banner: "Shop banner", illustrative: "Representative" };
   const galleryButtons = $$("[data-gallery] .g-btn");
   const gallery = galleryButtons.map((btn) => {
     const img = $("img", btn);
@@ -194,7 +175,7 @@
     lbImg.src = g.src;
     lbImg.alt = g.alt;
     const tag = $("[data-lightbox-tag]", lb);
-    tag.className = `tag tag-${g.kind}`;
+    tag.className = g.kind === "shop" ? "g-tag is-shop" : "g-tag";
     tag.textContent = KIND_LABEL[g.kind] || "";
     $("[data-lightbox-caption]", lb).textContent = g.caption;
     $("[data-lightbox-count]", lb).textContent = `${current + 1} / ${gallery.length}`;
@@ -273,13 +254,13 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") setMenu(false);
   });
-  window.matchMedia("(min-width: 1100px)").addEventListener("change", (e) => {
+  window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => {
     if (e.matches) setMenu(false, { focus: false });
   });
 
   // Highlight the nav link for the section on screen
   const navLinks = $$("[data-nav]");
-  const sectionFor = { home: "home", products: "products", shop: "products", aari: "aari", gallery: "gallery", visit: "visit" };
+  const sectionFor = { home: "", counter: "counter", shop: "shop", aari: "aari", gallery: "gallery", visit: "visit" };
   const spy = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {

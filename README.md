@@ -91,6 +91,7 @@ Still readable without the code: the link-preview title, tagline and `assets/og.
 ```
 private/azhagar-weds-ramila.html  THE READABLE INVITATION: edit this one. Lives only on this Mac
                                   (git ignores private/), never on GitHub.
+private/couple.webp               the couple photo; embedded in the encrypted page when locked
 tools/lock-invite.mjs             encrypts it into azhagar-weds-ramila/index.html
 azhagar-weds-ramila/index.html    generated: code screen + encrypted invitation (don't edit)
 azhagar-weds-ramila/style.css     colours, fonts, layout
@@ -108,7 +109,9 @@ azhagar-weds-ramila/assets/       og.jpg (the WhatsApp link preview) and any pho
 It asks for the secret code (or reads `WEDDING_CODE`). Every place on the page that shows the date,
 time, venue, map button, calendar invite and RSVP message reads from that block. Set `"draft": false`
 once the details are final to remove the "sample details" note. Add parents' names under `families`
-to show the "With the blessings of" section, and `"photo": "assets/couple.jpg"` to replace the brass lamp.
+to show the "With the blessings of" section. `"photo": "private/couple.webp"` shows the framed photo
+between the event and the story; the lock script embeds it inside the encrypted page, so it is never a
+public file. To change the photo, replace `private/couple.webp` and lock again.
 
 - **New computer, or the private copy is lost:** `.tools/node/bin/node tools/lock-invite.mjs --unlock`
   rebuilds `private/azhagar-weds-ramila.html` from the published page (needs the code).

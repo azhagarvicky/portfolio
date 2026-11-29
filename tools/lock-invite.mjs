@@ -13,6 +13,7 @@
     WEDDING_CODE=xxxxxxxx node tools/lock-invite.mjs --unlock   rebuild the private copy from the
                                                                 published page (e.g. on a new computer)
   Without WEDDING_CODE it asks for the code. Spaces and capitals in the code don't matter.
+  A photo set as "photo": "private/NAME.webp" in the details is embedded and encrypted too.
 */
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { createHash, webcrypto } from 'node:crypto';
@@ -50,6 +51,19 @@ function split(html) {
   const close = html.lastIndexOf('</body>');
   if (open < 0 || close < 0) throw new Error('Expected <body> and </body> in the page.');
   return { head: html.slice(0, open), body: html.slice(open + 6, close), tail: html.slice(close + 7) };
+}
+
+// Photos named like "photo": "private/couple.webp" are read from the private folder and put
+// inside the page as data, so they are encrypted with it and never published as files.
+function inlinePrivatePhotos(html) {
+  const types = { webp: 'image/webp', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png' };
+  return html.replace(/("photo"\s*:\s*")private\/([^"]+)(")/g, (_, open, name, close) => {
+    const file = join(ROOT, 'private', name);
+    const type = types[name.split('.').pop().toLowerCase()];
+    if (!type) throw new Error(`Unsupported photo type: ${name} (use .webp, .jpg or .png)`);
+    if (!existsSync(file)) throw new Error(`Photo not found: private/${name}`);
+    return `${open}data:${type};base64,${readFileSync(file).toString('base64')}${close}`;
+  });
 }
 
 // Tag the page's own CSS/JS with a hash of their content, so a browser never pairs a new
@@ -192,7 +206,7 @@ async function lock() {
   if (!existsSync(SRC)) throw new Error(`Missing ${SRC}. Run with --unlock to recreate it from the published page.`);
   const code = await askCode();
   if (!code) throw new Error('The code is empty.');
-  const { head, body, tail } = split(versionAssets(readFileSync(SRC, 'utf8')));
+  const { head, body, tail } = split(versionAssets(inlinePrivatePhotos(readFileSync(SRC, 'utf8'))));
   const salt = webcrypto.getRandomValues(new Uint8Array(16));
   const iv = webcrypto.getRandomValues(new Uint8Array(12));
   const key = await keyFor(code, salt);

@@ -292,6 +292,25 @@ h2 em {
 .event__note { margin: 16px 0 0; padding-top: 14px; border-top: 1px dashed rgba(140, 46, 69, .22); font-style: italic; color: var(--body); }
 .event__card .actions { margin-top: 28px; }
 
+/* ---------- Couple photo ---------- */
+.photo { padding-top: 0; }
+.photo__frame {
+  position: relative; max-width: 980px; margin: 0 auto; padding: 10px;
+  background: var(--card); border: 1px solid var(--card-line); border-radius: 30px;
+  box-shadow: var(--shadow);
+}
+.photo__frame::before {
+  content: ""; position: absolute; inset: 4px; z-index: 1;
+  border: 1px solid rgba(176, 130, 54, .25); border-radius: 26px; pointer-events: none;
+}
+.photo__frame img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 22px; background: var(--blush); }
+/* Phones: a taller crop that keeps both of you, trimming the empty wall on the left */
+@media (max-width: 640px) {
+  .photo__frame { padding: 7px; border-radius: 24px; }
+  .photo__frame::before { border-radius: 20px; }
+  .photo__frame img { aspect-ratio: 4 / 3; object-position: 100% 30%; border-radius: 18px; }
+}
+
 /* ---------- Story ---------- */
 .story__grid {
   max-width: 1000px; margin: 0 auto;

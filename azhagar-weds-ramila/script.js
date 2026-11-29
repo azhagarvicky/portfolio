@@ -139,12 +139,12 @@
     }
   }));
 
-  /* ---------- Photo or lamp ---------- */
-  const photo = $('[data-photo]');
+  /* ---------- Couple photo (its own framed section) ---------- */
   if (D.photo) {
-    photo.alt = `${D.groom.name} and ${D.bride.name}`;
-    photo.onload = () => { photo.hidden = false; $('.lamp').hidden = true; };
+    const photo = $('[data-photo]');
+    photo.alt = `${D.groom.name} and ${D.bride.name} at their ring ceremony`;
     photo.src = D.photo;
+    $('#photo').hidden = false;
   }
 
   /* ---------- Story & families ---------- */

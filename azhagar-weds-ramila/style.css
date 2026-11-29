@@ -1,5 +1,5 @@
 /* Azhagar ❤ Ramila — engagement invitation
-   Blush florals with Tamil touches: mango-leaf thoranam, kolam, brass lamp. */
+   Blush florals with Tamil touches: mango-leaf thoranam, jasmine-and-lotus corners, kolam, brass lamp. */
 
 :root {
   --ivory: #FFF8F2;
@@ -132,6 +132,17 @@ h2 em {
   to   { transform: rotate(calc(var(--r, 0deg) + 3.5deg)); }
 }
 
+/* Still corner bouquets (jasmine, lotus, roses): left below the thoranam, right at the bottom */
+.bloom { position: absolute; width: clamp(118px, 23vw, 330px); height: auto; aspect-ratio: 280 / 460; pointer-events: none; opacity: .95; }
+.bloom--left { left: 0; top: 96px; }
+.bloom--right { right: 0; bottom: 0; transform: scaleX(-1); }
+@media (max-width: 600px) {
+  .bloom { width: 104px; opacity: .8; }
+  /* beside the names, clear of the text and buttons */
+  .bloom--left { left: -28px; top: 150px; }
+  .bloom--right { right: -28px; top: 292px; bottom: auto; }
+}
+
 .hero__inner { position: relative; width: 100%; max-width: 760px; }
 .hero__eyebrow { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; }
 .hero__eyebrow .sep { width: 4px; height: 4px; border-radius: 50%; background: var(--gold-soft); }
@@ -144,7 +155,6 @@ h2 em {
   transform: translate(-50%, -50%);
   pointer-events: none; overflow: visible;
 }
-.kolam .spin { transform-box: view-box; transform-origin: 50% 50%; animation: spin 180s linear infinite; }
 .kolam .ln {
   fill: none; stroke: var(--gold-soft); stroke-width: 1.15; stroke-linecap: round; opacity: .62;
   stroke-dasharray: 1; stroke-dashoffset: 1;
@@ -153,7 +163,6 @@ h2 em {
 .kolam .pulli { fill: var(--gold-soft); opacity: 0; transition: opacity .9s ease calc(1.2s + var(--i) * 25ms); }
 .kolam.is-drawn .ln { stroke-dashoffset: 0; }
 .kolam.is-drawn .pulli { opacity: .85; }
-@keyframes spin { to { transform: rotate(360deg); } }
 
 .names {
   position: relative; margin: 0;
@@ -426,6 +435,6 @@ input:focus, textarea:focus { outline: none; border-color: var(--rose); box-shad
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .reveal, .js .hero .reveal { opacity: 1; transform: none; transition: none; animation: none; }
-  .thoranam .leaf, .kolam .spin, .flame, .lamp__glow, .scroll-cue span, .names__heart svg { animation: none; }
+  .thoranam .leaf, .flame, .lamp__glow, .scroll-cue span, .names__heart svg { animation: none; }
   .kolam .ln, .kolam .pulli { transition: none; }
 }

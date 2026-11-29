@@ -222,7 +222,7 @@
     return node;
   }
   function drawKolam(svg) {
-    const g = el('g', { class: 'spin' }, svg);
+    const g = el('g', {}, svg);
     let i = 0;
     const line = (d, rot = 0) => el('path', { d, transform: `rotate(${rot})`, class: 'ln', pathLength: 1, style: `--i:${i++}` }, g);
     const ring = (r) => el('circle', { r, class: 'ln', pathLength: 1, style: `--i:${i++}` }, g);

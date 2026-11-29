@@ -332,7 +332,11 @@
         io.unobserve(entry.target);
       });
     }, { rootMargin: '0px 0px -8% 0px' });
-    $$('.reveal').forEach((node) => io.observe(node));
+    // The hero is the first screen: show all of it on load, buttons included, whatever the screen height
+    $$('.reveal').forEach((node) => {
+      if (node.closest('.hero')) requestAnimationFrame(() => requestAnimationFrame(() => node.classList.add('is-in')));
+      else io.observe(node);
+    });
   } else {
     $$('.reveal').forEach((node) => node.classList.add('is-in'));
   }

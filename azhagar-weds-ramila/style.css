@@ -17,8 +17,8 @@
   --card-line: rgba(176, 130, 54, .3);
   --shadow: 0 34px 70px -34px rgba(140, 46, 69, .38);
 
-  --serif: "Bodoni Moda", "Playfair Display", Georgia, serif;
-  --script: "Pinyon Script", "Great Vibes", "Snell Roundhand", cursive;
+  --serif: "Tinos", "Times New Roman", Times, serif;
+  --script: "Timmana", "Tinos", Georgia, serif;
   --sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   --tamil: "Arima", "Noto Sans Tamil", "Tamil Sangam MN", "Latha", sans-serif;
   --ease: cubic-bezier(.2, .7, .2, 1);
@@ -74,8 +74,8 @@ h2 {
   color: var(--ink);
 }
 h2 em {
-  font: 400 1.32em/1 var(--script);
-  color: var(--rose-deep);
+  font: 400 1.18em/1 var(--script);
+  color: var(--rose);
   padding: 0 .06em;
 }
 .ta { margin: .2em 0 0; font: 600 1.05rem/1.6 var(--tamil); color: var(--gold); }
@@ -159,7 +159,7 @@ h2 em {
   position: relative; margin: 0;
   display: flex; flex-direction: column; align-items: center;
   font: italic 400 clamp(3.6rem, min(17vw, 11.5vh), 7rem)/1.02 var(--serif);
-  letter-spacing: -.005em;
+  letter-spacing: -.01em;
   color: var(--ink);
   text-shadow: 0 2px 0 rgba(255, 255, 255, .75);
 }
@@ -179,7 +179,7 @@ h2 em {
 
 .hero__ta { margin: 14px 0 0; font-size: clamp(1.2rem, 4.4vw, 1.5rem); font-weight: 600; color: var(--gold); }
 .hero__ta .heart { display: inline-block; margin: 0 .35em; font-size: .7em; color: var(--rose); vertical-align: .12em; }
-.hero__tagline { margin: 16px 0 0; font: italic 400 clamp(1.08rem, 3.8vw, 1.35rem)/1.4 var(--serif); color: var(--body); }
+.hero__tagline { margin: 16px 0 0; font: 400 clamp(1.55rem, 5.4vw, 2.1rem)/1.25 var(--script); color: var(--rose); text-wrap: balance; }
 .hero__tagline-ta { margin: 2px 0 0; font-size: .95rem; color: var(--muted); }
 .hero__date {
   display: inline-block; margin: 22px 0 0; padding: 9px 18px;
@@ -196,12 +196,12 @@ h2 em {
 }
 .countdown b {
   display: block;
-  font: 500 clamp(1.55rem, 6vw, 2.2rem)/1 var(--serif);
+  font: 400 clamp(1.6rem, 6vw, 2.25rem)/1 var(--serif);
   color: var(--rose-deep);
   font-variant-numeric: lining-nums tabular-nums;
 }
 .countdown span { display: block; margin-top: 6px; font-size: .62rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
-.countdown__done { margin: 26px auto 30px; font: italic 400 1.3rem/1.4 var(--serif); color: var(--rose-deep); }
+.countdown__done { margin: 26px auto 30px; font: 400 1.6rem/1.3 var(--script); color: var(--rose); }
 
 .hero__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .hero__cta .btn { min-width: 150px; }
@@ -279,7 +279,7 @@ h2 em {
 }
 .facts dt { font: 600 .68rem/1.5 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
 .facts dd { margin: 0; color: var(--body); }
-.facts dd strong { display: block; font: 500 1.2rem/1.3 var(--serif); color: var(--ink); }
+.facts dd strong { display: block; font: 700 1.15rem/1.3 var(--serif); color: var(--ink); }
 .facts dd span { display: block; margin-top: 2px; }
 .event__note { margin: 16px 0 0; padding-top: 14px; border-top: 1px dashed rgba(140, 46, 69, .22); font-style: italic; color: var(--body); }
 .event__card .actions { margin-top: 28px; }
@@ -321,10 +321,10 @@ h2 em {
 .story__body p { margin: 0 0 1.05em; font-size: 1.06rem; color: var(--body); }
 .story__body p:first-child::first-letter {
   float: left; margin: .02em .1em 0 0;
-  font: 400 3.6em/.82 var(--script); color: var(--rose);
+  font: italic 400 3.3em/.82 var(--serif); color: var(--rose);
 }
 @media (max-width: 839px) { .story__body p:first-child::first-letter { float: none; font-size: 1.9em; line-height: 0; margin: 0 .02em 0 0; } }
-.sign { margin: 22px 0 0; font: 400 2rem/1.15 var(--script); color: var(--rose-deep); }
+.sign { margin: 22px 0 0; font: 400 1.75rem/1.2 var(--script); color: var(--rose); }
 
 /* ---------- Families ---------- */
 .family__grid { max-width: 760px; margin: 0 auto; display: grid; gap: 18px; }
@@ -383,7 +383,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--rose); box-shad
 }
 .stepper button:hover { background: var(--peach); }
 .stepper button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.stepper output { min-width: 44px; text-align: center; font: 500 1.35rem/1 var(--serif); color: var(--ink); }
+.stepper output { min-width: 44px; text-align: center; font: 400 1.4rem/1 var(--serif); color: var(--ink); }
 
 .btn--wa { width: 100%; min-height: 54px; font-size: 1rem; }
 .btn--wa svg { width: 20px; height: 20px; }

@@ -80,7 +80,7 @@ function saveReminder_(d, s) {
     }
     const isUpdate = row > 0;
     if (!isUpdate) {
-      row = Math.max(sh.getLastRow(), 1) + 1;
+      row = nextRow_(sh, C.name);
       sh.getRange(row, C.submitted).setValue(now);
     }
     sh.getRange(row, C.updated).setValue(now);
@@ -110,7 +110,7 @@ function saveNote_(d, s) {
   lock.waitLock(20000);
   try {
     const sh = sheet_(NOTES);
-    const row = Math.max(sh.getLastRow(), 1) + 1;
+    const row = nextRow_(sh, N.name);
     sh.getRange(row, N.mobile).setNumberFormat('@');
     sh.getRange(row, N.submitted, 1, 5).setValues([[new Date(), name, phone, note, false]]);
     sh.getRange(row, N.replied).insertCheckboxes();
@@ -199,6 +199,21 @@ function sheet_(name) {
   const sh = SpreadsheetApp.getActive().getSheetByName(name);
   if (!sh) throw new Error(`Missing tab "${name}"`);
   return sh;
+}
+
+// First empty row after the last row that has something in keyCol (e.g. a name).
+// Ignores checkboxes or formatting further down, and adds rows if the sheet is full.
+function nextRow_(sh, keyCol) {
+  const last = sh.getLastRow();
+  let row = 2;
+  if (last >= 2) {
+    const vals = sh.getRange(2, keyCol, last - 1, 1).getValues();
+    for (let i = vals.length - 1; i >= 0; i--) {
+      if (String(vals[i][0]).trim()) { row = i + 3; break; }
+    }
+  }
+  if (row > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), row - sh.getMaxRows() + 50);
+  return row;
 }
 
 function notifyEmail_(s) { return s.notify || Session.getEffectiveUser().getEmail(); }

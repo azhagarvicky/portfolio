@@ -49,12 +49,12 @@
     if (location.hash === '#projects') addEventListener('load', () => openProjects(), { once: true });
   }
 
-  // Wedding gate: the footer's Wedding button asks for a secret code before opening the invitation.
-  // Only the code's SHA-256 fingerprint lives here (spaces removed, lower-case), never the code itself.
-  // To change the code, run:  printf '%s' newcode | shasum -a 256   and paste the result below.
-  // This keeps casual visitors out; anyone already sent the invitation link can still open it directly.
+  // Wedding gate: the footer's Wedding button asks for the secret code. The invitation page is
+  // encrypted with that code (tools/lock-invite.mjs), so the code is checked by actually decrypting
+  // it here; nothing about the code is stored in this file. On success the decryption key is kept
+  // for this tab only, so the invitation opens without asking a second time.
   const WEDDING_URL = 'azhagar-weds-ramila/';
-  const WEDDING_CODE_SHA256 = '824dd44abaa4f87305f4a511ddb19351fdf4da631034e45ad162513d94d0ac20';
+  const WEDDING_KEY = 'wedding-key';
   const gate = $('#gate');
   if (gate && typeof gate.showModal === 'function') {
     const form = $('.gate__form', gate);
@@ -69,10 +69,25 @@
       input.classList.add('is-wrong');
       input.select();
     };
-    const sha256 = async (text) => {
-      const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-      return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
+    const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+    // Returns the invitation's decryption key if the code opens it, otherwise null
+    const unlockKey = async (code) => {
+      const page = await (await fetch(WEDDING_URL, { cache: 'no-store' })).text();
+      const m = page.match(/<script id="sealed" type="application\/json">([\s\S]*?)<\/script>/);
+      if (!m) throw new Error('sealed invitation not found');
+      const sealed = JSON.parse(m[1]);
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: bytes(sealed.salt), iterations: sealed.iter, hash: 'SHA-256' },
+        base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
+      try {
+        await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(sealed.iv) }, key, bytes(sealed.data));
+      } catch {
+        return null; // wrong code: the encryption's built-in check fails
+      }
+      return key;
     };
+    const setBusy = (on) => { go.disabled = on; $('span', go).textContent = on ? 'Checking…' : 'Open invitation'; };
 
     $$('[data-open-gate]').forEach((el) => el.addEventListener('click', (e) => {
       e.preventDefault();
@@ -94,17 +109,27 @@
       const code = input.value.replace(/\s+/g, '').toLowerCase();
       if (!code) { showError('Please enter the secret code.'); return; }
       if (!window.crypto || !crypto.subtle) { showError('Please open this site over https to continue.'); return; }
-      go.disabled = true;
-      const match = (await sha256(code)) === WEDDING_CODE_SHA256;
-      go.disabled = false;
-      if (!match) { showError('That code doesn’t match. Please check it and try again.'); return; }
+      setBusy(true);
+      let key;
+      try {
+        key = await unlockKey(code);
+      } catch {
+        setBusy(false);
+        showError('Couldn’t reach the invitation. Please check your connection and try again.');
+        return;
+      }
+      if (!key) { setBusy(false); showError('That code doesn’t match. Please check it and try again.'); return; }
+      try {
+        const raw = new Uint8Array(await crypto.subtle.exportKey('raw', key));
+        sessionStorage.setItem(WEDDING_KEY, btoa(String.fromCharCode(...raw)));
+      } catch { /* storage blocked: the invitation will simply ask for the code once more */ }
       $('span', go).textContent = 'Opening…';
       location.href = WEDDING_URL;
     });
     // Coming back with the browser's Back button: start fresh
     addEventListener('pageshow', (e) => {
       if (!e.persisted) return;
-      $('span', go).textContent = 'Open invitation';
+      setBusy(false);
       if (gate.open) gate.close();
     });
   }

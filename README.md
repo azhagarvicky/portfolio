@@ -81,29 +81,45 @@ export PATH="$PWD/.tools/node/bin:$PATH"; cd aruvi-app && npm ci && npm run dev
 The engagement invitation at `/azhagar-weds-ramila/`
 (UAT: https://uat.azhagar.com/azhagar-weds-ramila/ · production: https://azhagar.com/azhagar-weds-ramila/).
 The old `/wedding/` address forwards there (`wedding/index.html` is only a redirect).
-Plain HTML/CSS/JS like the main page, no build step.
+Plain HTML/CSS/JS like the main page, **locked behind a secret code**.
+
+The invitation is encrypted (AES-256-GCM, key from the code via PBKDF2-SHA256, 600,000 rounds).
+The published page holds only a code screen and the encrypted invitation, so without the code
+nobody can read it, not even in the page source or on GitHub. The code itself is stored nowhere.
+Still readable without the code: the link-preview title, tagline and `assets/og.jpg` (names only).
 
 ```
-azhagar-weds-ramila/index.html   the page, with the DETAILS block at the top of <body>
-azhagar-weds-ramila/style.css    colours, fonts, layout
-azhagar-weds-ramila/script.js    countdown, calendar, WhatsApp RSVP, kolam, thoranam, petals
-azhagar-weds-ramila/assets/      og.jpg (the WhatsApp link preview) and any photo you add
+private/azhagar-weds-ramila.html  THE READABLE INVITATION: edit this one. Lives only on this Mac
+                                  (git ignores private/), never on GitHub.
+tools/lock-invite.mjs             encrypts it into azhagar-weds-ramila/index.html
+azhagar-weds-ramila/index.html    generated: code screen + encrypted invitation (don't edit)
+azhagar-weds-ramila/style.css     colours, fonts, layout
+azhagar-weds-ramila/script.js     countdown, calendar, WhatsApp RSVP, kolam, thoranam, petals
+azhagar-weds-ramila/assets/       og.jpg (the WhatsApp link preview) and any photo you add
 ```
 
 **Change the date, venue or story:** edit the JSON block marked `EDIT YOUR DETAILS HERE` in
-`azhagar-weds-ramila/index.html`. Every place on the page that shows the date, time, venue, map button,
-calendar invite and RSVP message reads from it. Set `"draft": false` once the details are final
-to remove the "sample details" note. Add parents' names under `families` to show the
-"With the blessings of" section, and `"photo": "assets/couple.jpg"` to replace the brass lamp.
+`private/azhagar-weds-ramila.html`, then lock it and push:
 
+```bash
+.tools/node/bin/node tools/lock-invite.mjs
+```
+
+It asks for the secret code (or reads `WEDDING_CODE`). Every place on the page that shows the date,
+time, venue, map button, calendar invite and RSVP message reads from that block. Set `"draft": false`
+once the details are final to remove the "sample details" note. Add parents' names under `families`
+to show the "With the blessings of" section, and `"photo": "assets/couple.jpg"` to replace the brass lamp.
+
+- **New computer, or the private copy is lost:** `.tools/node/bin/node tools/lock-invite.mjs --unlock`
+  rebuilds `private/azhagar-weds-ramila.html` from the published page (needs the code).
+- **Change the code:** run the lock command with the new code. The footer button and the invitation
+  both check against the encrypted page, so nothing else needs changing.
+- **Footer Wedding button:** on the main page, the footer's *Wedding* button asks for the code, checks
+  it by decrypting the invitation, and opens it without asking again in that browser tab.
 - RSVPs open WhatsApp to `rsvpWhatsapp` with the guest's reply filled in; nothing is stored on the site.
-- **Footer Wedding button:** on the main page, the footer's *Wedding* button asks for a secret code and
-  opens the invitation only when it matches. `script.js` keeps just the code's SHA-256 fingerprint
-  (`WEDDING_CODE_SHA256`). To change the code, run `printf '%s' newcode | shasum -a 256` (lower-case,
-  no spaces) and paste the result there. It keeps casual visitors out; anyone sent the direct link can
-  still open the invitation.
-- The page is listed in `PRIVATE_PAGES` in `build.sh`: it carries `noindex` and stays out of the
-  sitemap, so only people with the link find it.
+- The page is listed in `PRIVATE_PAGES` in `build.sh`: it carries `noindex` and stays out of the sitemap.
+- An 8-digit code is fine against anyone casually opening the link. Someone determined who guesses
+  it is a date could try codes offline, so use a longer code if the details ever become sensitive.
 
 ## UAT and production
 

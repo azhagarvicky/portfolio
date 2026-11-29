@@ -2,8 +2,9 @@
  * Engagement reminders · Azhagarsamy ❤ Ramila
  *
  * Lives in the Google Sheet "Azhagarsamy ❤ Ramila · Engagement guests" (Extensions → Apps Script).
- *  - doPost:        the invitation's form sends each guest here; they become a row in "Guests".
- *                   Guests who chose email get a confirmation; you get an email for every note.
+ *  - doPost:        the invitation's two forms post here.
+ *                     Reminder form → a row in "Reminders" (guests who chose email get a confirmation).
+ *                     Note form     → a row in "Notes", and you get an email with the note.
  *  - sendReminders: runs every hour. When a reminder is due (Settings: hours before the event),
  *                   it emails guests who chose email, and emails you a list of tap-to-send
  *                   WhatsApp links for guests who chose phone.
@@ -13,11 +14,18 @@
  * The form key in Settings must match the key inside the invitation page.
  */
 
-const GUESTS = 'Guests';
+const REMINDERS = 'Reminders';
+const NOTES = 'Notes';
 const SETTINGS = 'Settings';
 const TZ = 'Asia/Kolkata';
-// Guests columns (1-based)
-const C = { submitted: 1, updated: 2, name: 3, attending: 4, guests: 5, remindBy: 6, email: 7, phone: 8, note: 9, confirmed: 10, r1: 11, r2: 12 };
+// Reminders columns (1-based)
+const C = { submitted: 1, updated: 2, name: 3, remindBy: 4, email: 5, phone: 6, confirmed: 7, r1: 8, r2: 9 };
+// Notes columns (1-based)
+const N = { submitted: 1, name: 2, mobile: 3, note: 4, replied: 5 };
+// Same rules as the invitation page: a normal email address with no spaces,
+// and a 10-digit Indian mobile number (digits only, starting 6–9)
+const EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+const MOBILE_RE = /^[6-9][0-9]{9}$/;
 
 /* ---------------- Setup ---------------- */
 
@@ -46,25 +54,23 @@ function doPost(e) {
   if (d.website) return json_({ ok: true }); // hidden field only bots fill in
 
   if (d.action === 'test') return json_(sendTest_(s));
+  return json_(d.type === 'note' ? saveNote_(d, s) : saveReminder_(d, s));
+}
 
+function saveReminder_(d, s) {
   const name = clean_(d.name, 80);
-  const attending = d.attending === 'no' ? 'No' : 'Yes';
-  const guests = attending === 'Yes' ? Math.max(1, Math.min(20, parseInt(d.guests, 10) || 1)) : 0;
   const remindBy = d.remindBy === 'phone' ? 'Phone' : 'Email';
-  const email = remindBy === 'Email' ? clean_(d.email, 120).toLowerCase() : '';
-  const phone = remindBy === 'Phone' ? phone_(d.phone) : '';
-  const note = clean_(d.note, 1000);
-
-  if (!name) return json_({ ok: false, error: 'name' });
-  if (attending === 'Yes') {
-    if (remindBy === 'Email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json_({ ok: false, error: 'email' });
-    if (remindBy === 'Phone' && !/^\+\d{10,15}$/.test(phone)) return json_({ ok: false, error: 'phone' });
-  }
+  const email = remindBy === 'Email' ? String(d.email || '').trim().toLowerCase() : '';
+  const mobile = remindBy === 'Phone' ? String(d.phone || '').trim() : '';
+  if (!name) return { ok: false, error: 'name' };
+  if (remindBy === 'Email' && (email.length > 120 || !EMAIL_RE.test(email))) return { ok: false, error: 'email' };
+  if (remindBy === 'Phone' && !MOBILE_RE.test(mobile)) return { ok: false, error: 'phone' };
+  const phone = mobile ? '+91' + mobile : '';
 
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    const sh = sheet_(GUESTS);
+    const sh = sheet_(REMINDERS);
     const now = new Date();
     const rows = sh.getDataRange().getValues();
     let row = -1;
@@ -79,25 +85,40 @@ function doPost(e) {
     }
     sh.getRange(row, C.updated).setValue(now);
     sh.getRange(row, C.phone).setNumberFormat('@');
-    sh.getRange(row, C.name, 1, 7).setValues([[name, attending, guests || '', remindBy, email, phone, note]]);
+    sh.getRange(row, C.name, 1, 4).setValues([[name, remindBy, email, phone]]);
 
-    if (email && attending === 'Yes' && !sh.getRange(row, C.confirmed).getValue()) {
+    if (email && !sh.getRange(row, C.confirmed).getValue()) {
       MailApp.sendEmail({ to: email, subject: `You're on the list · ${s.title}`, htmlBody: confirmationHtml_(s, name), name: s.title });
       sh.getRange(row, C.confirmed).setValue(new Date());
     }
-    if (note) {
-      const mail = {
-        to: notifyEmail_(s),
-        subject: `${attending === 'Yes' ? '💌' : '✉️'} Note from ${name} · ${s.title}`,
-        htmlBody: noteHtml_(name, attending, guests, email, phone, note),
-      };
-      if (email) mail.replyTo = email;
-      MailApp.sendEmail(mail);
-    }
-    return json_({ ok: true, updated: isUpdate, remindOn: s.start && !isNaN(s.start) ? fmt_(s.start, "EEEE, d MMMM") : '' });
+    return { ok: true, updated: isUpdate };
   } finally {
     lock.releaseLock();
   }
+}
+
+function saveNote_(d, s) {
+  const name = clean_(d.name, 80);
+  const mobile = String(d.phone || '').trim();
+  const note = clean_(d.note, 1000);
+  if (!name) return { ok: false, error: 'name' };
+  if (!MOBILE_RE.test(mobile)) return { ok: false, error: 'phone' };
+  if (!note) return { ok: false, error: 'note' };
+  const phone = '+91' + mobile;
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = sheet_(NOTES);
+    const row = Math.max(sh.getLastRow(), 1) + 1;
+    sh.getRange(row, N.mobile).setNumberFormat('@');
+    sh.getRange(row, N.submitted, 1, 5).setValues([[new Date(), name, phone, note, false]]);
+    sh.getRange(row, N.replied).insertCheckboxes();
+  } finally {
+    lock.releaseLock();
+  }
+  MailApp.sendEmail({ to: notifyEmail_(s), subject: `💌 Note from ${name} · ${s.title}`, htmlBody: noteHtml_(name, phone, note) });
+  return { ok: true };
 }
 
 /* ---------------- Reminders (hourly) ---------------- */
@@ -115,12 +136,12 @@ function sendReminders() {
     .sort((a, b) => b[1] - a[1]);
   if (!due.length) return;
 
-  const sh = sheet_(GUESTS);
+  const sh = sheet_(REMINDERS);
   const rows = sh.getDataRange().getValues();
   const phoneList = [];
   for (let i = 1; i < rows.length; i++) {
     const r = rows[i];
-    if (r[C.attending - 1] !== 'Yes') continue;
+    if (!r[C.name - 1]) continue;
     const pending = due.filter(([col]) => !r[col - 1]);
     if (!pending.length) continue;
     // Only the most recent due reminder is sent; earlier ones a late sign-up missed are marked skipped
@@ -191,17 +212,6 @@ function clean_(v, max) {
   return t;
 }
 
-// Indian numbers by default: 98765 43210 → +919876543210; numbers starting with + are kept
-function phone_(v) {
-  const raw = String(v == null ? '' : v).trim();
-  const digits = raw.replace(/\D/g, '');
-  if (raw.startsWith('+')) return '+' + digits;
-  if (digits.length === 10) return '+91' + digits;
-  if (digits.length === 11 && digits.startsWith('0')) return '+91' + digits.slice(1);
-  if (digits.length === 12 && digits.startsWith('91')) return '+' + digits;
-  return '+' + digits;
-}
-
 function fmt_(date, pattern) { return Utilities.formatDate(date, TZ, pattern || "EEEE, d MMMM yyyy 'at' h:mm a"); }
 
 function esc_(t) { return String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
@@ -243,12 +253,14 @@ function reminderHtml_(s, name, hours) {
   ${details_(s)}<p style="font-style:italic;color:#C2526A;margin:20px 0 0">We can't wait to celebrate with you.</p>`);
 }
 
-function noteHtml_(name, attending, guests, email, phone, note) {
+function noteHtml_(name, phone, note) {
+  const digits = phone.replace(/\D/g, '');
   return `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#3B1E24">
-  <p><b>${esc_(name)}</b> left a note on the invitation:</p>
+  <p><b>${esc_(name)}</b> (${esc_(phone)}) left a note on the invitation:</p>
   <blockquote style="margin:0;padding:12px 16px;background:#FFF4EE;border-left:3px solid #C2526A;white-space:pre-wrap">${esc_(note)}</blockquote>
-  <p>Attending: ${esc_(attending)}${guests ? ` (${guests})` : ''}<br>${email ? 'Email: ' + esc_(email) : ''}${phone ? 'Phone: ' + esc_(phone) : ''}</p>
-  <p style="color:#80636A">${email ? 'Reply to this email to answer them directly.' : ''}${phone ? `<a href="https://wa.me/${phone.replace(/\D/g, '')}">Reply on WhatsApp</a>` : ''}</p></div>`;
+  <p><a href="https://wa.me/${digits}" style="display:inline-block;margin-top:6px;padding:8px 14px;background:#25D366;color:#fff;border-radius:999px;text-decoration:none">Reply on WhatsApp</a>
+  &nbsp; <a href="tel:${esc_(phone)}" style="color:#8C2E45">Call</a></p>
+  <p style="color:#80636A;font-size:13px">Saved in the Notes tab of your guest sheet. Tick "Replied" once you've answered.</p></div>`;
 }
 
 function phoneListHtml_(s, list) {

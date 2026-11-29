@@ -332,11 +332,8 @@
         io.unobserve(entry.target);
       });
     }, { rootMargin: '0px 0px -8% 0px' });
-    // The hero is the first screen: show all of it on load, buttons included, whatever the screen height
-    $$('.reveal').forEach((node) => {
-      if (node.closest('.hero')) requestAnimationFrame(() => requestAnimationFrame(() => node.classList.add('is-in')));
-      else io.observe(node);
-    });
+    // The hero (first screen) animates in with CSS on load; everything below reveals on scroll
+    $$('.reveal').forEach((node) => { if (!node.closest('.hero')) io.observe(node); });
   } else {
     $$('.reveal').forEach((node) => node.classList.add('is-in'));
   }

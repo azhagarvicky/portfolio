@@ -78,19 +78,20 @@ export PATH="$PWD/.tools/node/bin:$PATH"; cd aruvi-app && npm ci && npm run dev
 
 ## Wedding page (Azhagar ❤ Ramila)
 
-The engagement invitation at `/wedding/`
-(UAT: https://uat.azhagar.com/wedding/ · production: https://azhagar.com/wedding/).
+The engagement invitation at `/azhagar-weds-ramila/`
+(UAT: https://uat.azhagar.com/azhagar-weds-ramila/ · production: https://azhagar.com/azhagar-weds-ramila/).
+The old `/wedding/` address forwards there (`wedding/index.html` is only a redirect).
 Plain HTML/CSS/JS like the main page, no build step.
 
 ```
-wedding/index.html   the page, with the DETAILS block at the top of <body>
-wedding/style.css    colours, fonts, layout
-wedding/script.js    countdown, calendar, WhatsApp RSVP, kolam, thoranam, petals
-wedding/assets/      og.jpg (the WhatsApp link preview) and any photo you add
+azhagar-weds-ramila/index.html   the page, with the DETAILS block at the top of <body>
+azhagar-weds-ramila/style.css    colours, fonts, layout
+azhagar-weds-ramila/script.js    countdown, calendar, WhatsApp RSVP, kolam, thoranam, petals
+azhagar-weds-ramila/assets/      og.jpg (the WhatsApp link preview) and any photo you add
 ```
 
 **Change the date, venue or story:** edit the JSON block marked `EDIT YOUR DETAILS HERE` in
-`wedding/index.html`. Every place on the page that shows the date, time, venue, map button,
+`azhagar-weds-ramila/index.html`. Every place on the page that shows the date, time, venue, map button,
 calendar invite and RSVP message reads from it. Set `"draft": false` once the details are final
 to remove the "sample details" note. Add parents' names under `families` to show the
 "With the blessings of" section, and `"photo": "assets/couple.jpg"` to replace the brass lamp.

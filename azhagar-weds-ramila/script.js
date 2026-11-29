@@ -128,7 +128,7 @@
   }));
 
   /* ---------- Sharing ---------- */
-  const shareText = `${couple} are getting engaged! ${dates.full}. Details and RSVP:`;
+  const shareText = `${couple} are getting engaged! ${dates.full}. Details and reminders:`;
   $$('[data-wa-share]').forEach((a) => { a.href = 'https://wa.me/?text=' + encodeURIComponent(`${shareText} ${pageUrl}`); });
   $$('[data-copy]').forEach((btn) => btn.addEventListener('click', async () => {
     try {
@@ -162,12 +162,55 @@
     });
   }
 
-  /* ---------- RSVP over WhatsApp ---------- */
+  /* ---------- Reply & reminder form (answers go to the Google Sheet) ---------- */
+  const R = D.reminders || {};
   const form = $('.rsvp__form');
+  const done = $('.rsvp__done');
+  const status = $('.rsvp__status', form);
+  const saveBtn = $('.btn--save', form);
+  const saveLabel = $('span', saveBtn);
   const guestsOut = form.querySelector('output');
-  const nameInput = form.elements.guest;
-  const nameField = nameInput.closest('.field');
+  const F = form.elements;
+  const SAVED_REPLY = 'wedding-reply';
   let guests = 2;
+
+  const fieldOf = (input) => input.closest('.field');
+  const setError = (input, on) => {
+    const field = fieldOf(input);
+    field.classList.toggle('is-error', on);
+    $('.field__error', field).hidden = !on;
+  };
+  const showStatus = (msg) => { status.textContent = msg; status.hidden = !msg; };
+  // Same rule as the sheet's script: Indian 10-digit numbers get +91; numbers starting with + are kept
+  const phoneOk = (v) => {
+    const raw = v.trim();
+    const digits = raw.replace(/\D/g, '');
+    if (raw.startsWith('+')) return digits.length >= 10 && digits.length <= 15;
+    return digits.length === 10 || (digits.length === 11 && digits.startsWith('0')) || (digits.length === 12 && digits.startsWith('91'));
+  };
+  const emailOk = (v) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim());
+
+  function syncForm() {
+    const yes = F.attending.value === 'yes';
+    const byPhone = F.remindBy.value === 'phone';
+    $('.field--guests', form).hidden = !yes;
+    $('.rsvp__contact', form).hidden = !yes;
+    $('.field--email', form).hidden = byPhone;
+    $('.field--phone', form).hidden = !byPhone;
+    saveLabel.textContent = yes ? 'Save my reminder' : 'Send my reply';
+  }
+
+  function showDone(reply) {
+    const first = reply.name.split(/\s+/)[0];
+    $('.rsvp__done-title', done).textContent = reply.attending === 'yes' ? `You’re on the list, ${first}!` : `Thank you, ${first}`;
+    $('.rsvp__done-text', done).textContent = reply.attending === 'yes'
+      ? (reply.remindBy === 'phone'
+        ? `We’ll send a WhatsApp reminder to ${reply.contact} before the ${D.event.title.toLowerCase()}.`
+        : `We’ll email a reminder to ${reply.contact} before the ${D.event.title.toLowerCase()}. A confirmation is on its way.`)
+      : 'We’ll miss you, and we’re grateful you let us know.';
+    form.hidden = true;
+    done.hidden = false;
+  }
 
   form.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-step]');
@@ -175,34 +218,72 @@
     guests = Math.min(20, Math.max(1, guests + Number(btn.dataset.step)));
     guestsOut.value = guests;
   });
-  form.addEventListener('change', (e) => {
-    if (e.target.name === 'attending') $('.field--guests', form).hidden = e.target.value === 'no';
+  form.addEventListener('change', (e) => { if (e.target.name === 'attending' || e.target.name === 'remindBy') { syncForm(); showStatus(''); } });
+  [F.guest, F.email, F.phone].forEach((input) => input.addEventListener('input', () => { setError(input, false); showStatus(''); }));
+  $('[data-rsvp-again]', done).addEventListener('click', () => {
+    done.hidden = true;
+    form.hidden = false;
+    F.guest.focus();
   });
-  nameInput.addEventListener('input', () => {
-    nameField.classList.remove('is-error');
-    $('.field__error', nameField).hidden = true;
-  });
-  form.addEventListener('submit', (e) => {
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const name = nameInput.value.trim();
-    if (!name) {
-      nameField.classList.add('is-error');
-      $('.field__error', nameField).hidden = false;
-      nameInput.focus();
-      return;
+    showStatus('');
+    const yes = F.attending.value === 'yes';
+    const byPhone = F.remindBy.value === 'phone';
+    const name = F.guest.value.trim();
+    let bad = null;
+    if (!name) { setError(F.guest, true); bad = bad || F.guest; }
+    if (yes && !byPhone && !emailOk(F.email.value)) { setError(F.email, true); bad = bad || F.email; }
+    if (yes && byPhone && !phoneOk(F.phone.value)) { setError(F.phone, true); bad = bad || F.phone; }
+    if (bad) { bad.focus(); return; }
+    if (!R.endpoint) { showStatus('Reminders open very soon. Please try again in a little while.'); return; }
+
+    const reply = {
+      key: R.key,
+      website: F.website.value,
+      name,
+      attending: yes ? 'yes' : 'no',
+      guests: yes ? guests : 0,
+      remindBy: byPhone ? 'phone' : 'email',
+      email: yes && !byPhone ? F.email.value.trim() : '',
+      phone: yes && byPhone ? F.phone.value.trim() : '',
+      note: F.note.value.trim(),
+    };
+    saveBtn.disabled = true;
+    saveLabel.textContent = 'Saving…';
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 25000);
+    try {
+      // Plain-text body keeps this a "simple" request, which Google Apps Script accepts from any site
+      const res = await fetch(R.endpoint, { method: 'POST', body: JSON.stringify(reply), signal: ctrl.signal });
+      const out = await res.json();
+      if (!out.ok) {
+        if (out.error === 'email') { setError(F.email, true); F.email.focus(); }
+        else if (out.error === 'phone') { setError(F.phone, true); F.phone.focus(); }
+        else if (out.error === 'name') { setError(F.guest, true); F.guest.focus(); }
+        else showStatus('Sorry, that didn’t save. Please try again.');
+        return;
+      }
+      const saved = { name, attending: reply.attending, remindBy: reply.remindBy, contact: reply.email || reply.phone };
+      try { localStorage.setItem(SAVED_REPLY, JSON.stringify(saved)); } catch {}
+      showDone(saved);
+      done.focus();
+    } catch {
+      showStatus('Couldn’t reach us just now. Please check your connection and try again.');
+    } finally {
+      clearTimeout(timer);
+      saveBtn.disabled = false;
+      syncForm();
     }
-    const yes = form.elements.attending.value === 'yes';
-    const note = form.elements.note.value.trim();
-    const message = [
-      `Hi ${D.groom.name}! RSVP for the ${D.event.title.toLowerCase()} of ${couple} (${dates.full}).`,
-      '',
-      `Name: ${name}`,
-      yes ? `Attending: Yes, ${guests} ${guests === 1 ? 'person' : 'people'}` : 'Attending: Sorry, I can’t make it',
-      note && `Note: ${note}`,
-    ].filter((line) => line !== false && line !== null && line !== undefined).join('\n').trim();
-    window.open(`https://wa.me/${D.rsvpWhatsapp}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
-    toast(yes ? 'Opening WhatsApp. See you there!' : 'Opening WhatsApp. Thank you!');
   });
+
+  syncForm();
+  // Already replied on this device: show the thank-you card (with a way to change the answer)
+  try {
+    const saved = JSON.parse(localStorage.getItem(SAVED_REPLY) || 'null');
+    if (saved && saved.name) showDone(saved);
+  } catch {}
 
   /* ---------- Toast ---------- */
   const toastEl = $('.toast');

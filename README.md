@@ -119,10 +119,32 @@ public file. To change the photo, replace `private/couple.webp` and lock again.
   both check against the encrypted page, so nothing else needs changing.
 - **Footer Wedding button:** on the main page, the footer's *Wedding* button asks for the code, checks
   it by decrypting the invitation, and opens it without asking again in that browser tab.
-- RSVPs open WhatsApp to `rsvpWhatsapp` with the guest's reply filled in; nothing is stored on the site.
 - The page is listed in `PRIVATE_PAGES` in `build.sh`: it carries `noindex` and stays out of the sitemap.
 - An 8-digit code is fine against anyone casually opening the link. Someone determined who guesses
   it is a date could try codes offline, so use a longer code if the details ever become sensitive.
+
+### Guest replies and reminders (Google Sheet)
+
+The invitation's form ("Will you join us?") saves each guest to the Google Sheet
+**Azhagarsamy ❤ Ramila · Engagement guests** in your Google Drive, through a small Google Apps
+Script attached to that sheet (`tools/reminders.gs`, a copy of what is pasted there).
+
+- **Guests tab:** name, attending, guest count, email or WhatsApp number, note. Submitting again with the
+  same email or number updates that row.
+- **Settings tab:** event date/time, venue, map link, reminder hours, the on/off switch, and the form key
+  (which must match `reminders.key` in the private invitation).
+- Guests who choose **email** get a confirmation, then reminders before the event (default: 24 hours
+  and 3 hours before), sent from your Gmail (about 100 emails a day allowed).
+- For guests who choose **WhatsApp**, you get an email at reminder time with a "Send on WhatsApp"
+  button per guest: tap it on your phone and press send.
+- Every note or question a guest leaves is emailed to you straight away.
+- Reminders only go out while **Reminders on** is `TRUE` in Settings (it starts `FALSE` while the date is a sample).
+
+**One-time setup (in the sheet):** Extensions → Apps Script → paste `tools/reminders.gs` over the
+sample code → Save → choose `setup` and press Run (approve with your Google account; on "Google hasn't
+verified this app" choose Advanced → Go to …) → Deploy → New deployment → type **Web app**, Execute as
+**Me**, Who has access **Anyone** → Deploy. Put the web-app URL in `reminders.endpoint` in the private
+invitation and lock it again.
 
 ## UAT and production
 

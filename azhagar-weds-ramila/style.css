@@ -412,8 +412,31 @@ input:focus, textarea:focus { outline: none; border-color: var(--rose); box-shad
 .stepper button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .stepper output { min-width: 44px; text-align: center; font: 400 1.4rem/1 var(--serif); color: var(--ink); }
 
-.btn--wa { width: 100%; min-height: 54px; font-size: 1rem; }
-.btn--wa svg { width: 20px; height: 20px; }
+.btn--save { width: 100%; min-height: 54px; font-size: 1rem; }
+.btn--save svg { width: 20px; height: 20px; }
+.btn--save:disabled { opacity: .75; cursor: progress; transform: none; }
+
+.rsvp__contact { display: grid; gap: 18px; }
+.field__hint { font-size: .82rem; color: var(--muted); }
+/* Phone box with a fixed +91 in front */
+.tel { display: flex; align-items: stretch; }
+.tel__cc {
+  display: grid; place-items: center; padding: 0 14px;
+  border: 1px solid rgba(140, 46, 69, .22); border-right: 0; border-radius: 14px 0 0 14px;
+  background: var(--blush); color: var(--rose-deep); font-weight: 600;
+}
+.tel input { border-radius: 0 14px 14px 0; }
+.field.is-error .tel__cc { border-color: #B3261E; }
+/* Only bots fill this in */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.rsvp__status { margin: -6px 0 0; padding: 10px 14px; border-radius: 12px; background: #FDECEA; color: #8E1F17; font-size: .9rem; text-align: center; }
+
+/* Thank-you card after saving */
+.rsvp__done { text-align: center; }
+.rsvp__done:focus { outline: none; }
+.rsvp__done-heart { width: 42px; height: 38px; margin: 0 auto 10px; color: #D9808C; }
+.rsvp__done-title { margin: 0; font: italic 400 clamp(1.7rem, 6vw, 2.2rem)/1.15 var(--serif); color: var(--ink); }
+.rsvp__done-text { margin: 12px auto 22px; max-width: 36ch; color: var(--body); overflow-wrap: anywhere; }
 .rsvp__hint { margin: -8px 0 0; font-size: .84rem; color: var(--muted); text-align: center; }
 
 .remind { max-width: 560px; margin: 44px auto 0; text-align: center; }

@@ -76,6 +76,29 @@ export PATH="$PWD/.tools/node/bin:$PATH"; cd aruvi-app && npm ci && npm run dev
 - **Search:** `build.sh` adds `noindex` to every UAT page and lists every page in the production
   sitemap. A new page has to be added to `PAGES` in `build.sh`.
 
+## Wedding page (Azhagar ❤ Ramila)
+
+The engagement invitation at `/wedding/`
+(UAT: https://uat.azhagar.com/wedding/ · production: https://azhagar.com/wedding/).
+Plain HTML/CSS/JS like the main page, no build step.
+
+```
+wedding/index.html   the page, with the DETAILS block at the top of <body>
+wedding/style.css    colours, fonts, layout
+wedding/script.js    countdown, calendar, WhatsApp RSVP, kolam, thoranam, petals
+wedding/assets/      og.jpg (the WhatsApp link preview) and any photo you add
+```
+
+**Change the date, venue or story:** edit the JSON block marked `EDIT YOUR DETAILS HERE` in
+`wedding/index.html`. Every place on the page that shows the date, time, venue, map button,
+calendar invite and RSVP message reads from it. Set `"draft": false` once the details are final
+to remove the "sample details" note. Add parents' names under `families` to show the
+"With the blessings of" section, and `"photo": "assets/couple.jpg"` to replace the brass lamp.
+
+- RSVPs open WhatsApp to `rsvpWhatsapp` with the guest's reply filled in; nothing is stored on the site.
+- The page is listed in `PRIVATE_PAGES` in `build.sh`: it carries `noindex` and stays out of the
+  sitemap, so only people with the link find it.
+
 ## UAT and production
 
 | Environment | URL | Updates when | Hosted by |

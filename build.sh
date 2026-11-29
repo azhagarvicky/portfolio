@@ -22,6 +22,9 @@ COMMIT="$(git -C "$ROOT" rev-parse --short HEAD)"
 
 # Every page on the site, as a path under the domain. Add new pages here.
 PAGES=("" "aruvi-ice-cream/")
+# Personal pages: shared by link only, so they stay out of the sitemap and carry
+# noindex in production too (it is written into their own index.html).
+PRIVATE_PAGES=("wedding/")
 
 # The Aruvi page is a React app (aruvi-app/): build it first with `npm run build` there.
 # Its file names carry content hashes, so browsers always fetch fresh CSS and JS.
@@ -31,6 +34,9 @@ ARUVI_DIST="$ROOT/aruvi-app/dist"
 rm -rf "${OUT:?}"/* "$OUT"/.[!.]* 2>/dev/null || true
 cp -R "$ROOT"/index.html "$ROOT"/style.css "$ROOT"/script.js "$ROOT"/assets "$OUT"/
 cp -R "$ARUVI_DIST" "$OUT/aruvi-ice-cream"
+cp -R "$ROOT/wedding" "$OUT/wedding"
+# Plain CSS/JS files keep their names, so tag them with the commit to skip stale browser caches
+perl -pi -e "s#(href|src)=\"(style\\.css|script\\.js)\"#\$1=\"\$2?v=$COMMIT\"#g" "$OUT/wedding/index.html"
 find "$OUT" \( -name '.gitkeep' -o -name '.DS_Store' \) -delete
 echo "$COMMIT $(date -u +%Y-%m-%dT%H:%M:%SZ) $ENV" > "$OUT/version.txt"
 
@@ -39,12 +45,12 @@ if [[ "$ENV" == uat ]]; then
   # to fetch a page to see its noindex, so robots.txt blocks only the image folders.
   printf 'User-agent: *\nDisallow: /assets/\nDisallow: /aruvi-ice-cream/images/\n' > "$OUT/robots.txt"
   BADGE="<div style=\"position:fixed;top:calc(env(safe-area-inset-top,0px) + 62px);left:50%;transform:translateX(-50%);z-index:300;padding:6px 10px;border-radius:999px;background:#FF4B3E;color:#fff;font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;pointer-events:none\">UAT · $COMMIT</div>"
-  for page in "${PAGES[@]}"; do
+  for page in "${PAGES[@]}" "${PRIVATE_PAGES[@]}"; do
     perl -0pi -e 's#<head>#<head>\n<meta name="robots" content="noindex, nofollow">#; s#<title>#<title>[UAT] #' "$OUT/${page}index.html"
     BADGE="$BADGE" perl -0pi -e 's#</body>#$ENV{BADGE}\n</body>#' "$OUT/${page}index.html"
   done
   # Link previews of a UAT page should show UAT's own image, which exists before release
-  perl -pi -e 's#(<meta (?:property="og:(?:url|image)"|name="twitter:image") content=")https://azhagar\.com/#$1https://uat.azhagar.com/#' "$OUT/aruvi-ice-cream/index.html"
+  perl -pi -e 's#(<meta (?:property="og:(?:url|image)"|name="twitter:image") content=")https://azhagar\.com/#$1https://uat.azhagar.com/#' "$OUT/aruvi-ice-cream/index.html" "$OUT/wedding/index.html"
 else
   printf 'User-agent: *\nAllow: /\n\nSitemap: https://%s/sitemap.xml\n' "$HOST" > "$OUT/robots.txt"
   {

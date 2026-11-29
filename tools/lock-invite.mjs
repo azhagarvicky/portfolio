@@ -67,7 +67,7 @@ const LOCK_CSS = `<style id="lock-css">
 .lock__card::before{content:"";position:absolute;inset:7px;border:1px solid rgba(176,130,54,.2);border-radius:23px;pointer-events:none}
 .lock__heart{width:40px;height:36px;margin:0 auto 14px;color:#D9808C}
 .lock__title{margin:.3em 0 0;font:italic 400 clamp(2.3rem,9vw,2.9rem)/1.05 var(--serif);color:var(--ink)}
-.lock__title em{font:400 1.08em/1 var(--script);color:var(--rose)}
+.lock__title em{font:italic 400 1em/1 var(--serif);color:var(--rose)}
 .lock__ta{margin:.4em 0 0;font:600 1rem/1.5 var(--tamil);color:var(--gold)}
 .lock__lede{margin:14px 0 20px;font-size:.98rem;color:var(--body)}
 .lock__input{text-align:center;font-size:20px;letter-spacing:.2em}

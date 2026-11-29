@@ -97,6 +97,11 @@ to remove the "sample details" note. Add parents' names under `families` to show
 "With the blessings of" section, and `"photo": "assets/couple.jpg"` to replace the brass lamp.
 
 - RSVPs open WhatsApp to `rsvpWhatsapp` with the guest's reply filled in; nothing is stored on the site.
+- **Footer Wedding button:** on the main page, the footer's *Wedding* button asks for a secret code and
+  opens the invitation only when it matches. `script.js` keeps just the code's SHA-256 fingerprint
+  (`WEDDING_CODE_SHA256`). To change the code, run `printf '%s' newcode | shasum -a 256` (lower-case,
+  no spaces) and paste the result there. It keeps casual visitors out; anyone sent the direct link can
+  still open the invitation.
 - The page is listed in `PRIVATE_PAGES` in `build.sh`: it carries `noindex` and stays out of the
   sitemap, so only people with the link find it.
 

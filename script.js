@@ -49,6 +49,66 @@
     if (location.hash === '#projects') addEventListener('load', () => openProjects(), { once: true });
   }
 
+  // Wedding gate: the footer's Wedding button asks for a secret code before opening the invitation.
+  // Only the code's SHA-256 fingerprint lives here (spaces removed, lower-case), never the code itself.
+  // To change the code, run:  printf '%s' newcode | shasum -a 256   and paste the result below.
+  // This keeps casual visitors out; anyone already sent the invitation link can still open it directly.
+  const WEDDING_URL = 'azhagar-weds-ramila/';
+  const WEDDING_CODE_SHA256 = '824dd44abaa4f87305f4a511ddb19351fdf4da631034e45ad162513d94d0ac20';
+  const gate = $('#gate');
+  if (gate && typeof gate.showModal === 'function') {
+    const form = $('.gate__form', gate);
+    const input = $('.gate__input', gate);
+    const error = $('.gate__error', gate);
+    const go = $('.gate__go', gate);
+    const showError = (msg) => {
+      error.textContent = msg;
+      error.hidden = false;
+      input.classList.remove('is-wrong');
+      void input.offsetWidth; // restart the shake
+      input.classList.add('is-wrong');
+      input.select();
+    };
+    const sha256 = async (text) => {
+      const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
+    };
+
+    $$('[data-open-gate]').forEach((el) => el.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (gate.open) return;
+      form.reset();
+      error.hidden = true;
+      input.classList.remove('is-wrong');
+      gate.showModal();
+      if (lenisRef) lenisRef.stop();
+      input.focus();
+    }));
+    $$('[data-close-gate]', gate).forEach((el) => el.addEventListener('click', () => gate.close()));
+    gate.addEventListener('click', (e) => { if (e.target === gate) gate.close(); }); // backdrop
+    gate.addEventListener('close', () => { if (lenisRef) lenisRef.start(); });
+    input.addEventListener('input', () => { error.hidden = true; input.classList.remove('is-wrong'); });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code = input.value.replace(/\s+/g, '').toLowerCase();
+      if (!code) { showError('Please enter the secret code.'); return; }
+      if (!window.crypto || !crypto.subtle) { showError('Please open this site over https to continue.'); return; }
+      go.disabled = true;
+      const match = (await sha256(code)) === WEDDING_CODE_SHA256;
+      go.disabled = false;
+      if (!match) { showError('That code doesn’t match. Please check it and try again.'); return; }
+      $('span', go).textContent = 'Opening…';
+      location.href = WEDDING_URL;
+    });
+    // Coming back with the browser's Back button: start fresh
+    addEventListener('pageshow', (e) => {
+      if (!e.persisted) return;
+      $('span', go).textContent = 'Open invitation';
+      if (gate.open) gate.close();
+    });
+  }
+
   $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
   const clocks = $$('[data-clock]');

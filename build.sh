@@ -38,7 +38,7 @@ cp -R "$ROOT"/index.html "$ROOT"/style.css "$ROOT"/script.js "$ROOT"/assets "$OU
 cp -R "$ARUVI_DIST" "$OUT/aruvi-ice-cream"
 for page in "${PRIVATE_PAGES[@]}" "${REDIRECTS[@]}"; do cp -R "$ROOT/${page%/}" "$OUT/${page%/}"; done
 # Plain CSS/JS files keep their names, so tag them with the commit to skip stale browser caches
-for page in "${PRIVATE_PAGES[@]}"; do
+for page in "" "${PRIVATE_PAGES[@]}"; do
   perl -pi -e "s#(href|src)=\"(style\\.css|script\\.js)\"#\$1=\"\$2?v=$COMMIT\"#g" "$OUT/${page}index.html"
 done
 find "$OUT" \( -name '.gitkeep' -o -name '.DS_Store' \) -delete

@@ -162,127 +162,156 @@
     });
   }
 
-  /* ---------- Reply & reminder form (answers go to the Google Sheet) ---------- */
+  /* ---------- Reminder sign-up and notes (both saved to the Google Sheet) ---------- */
   const R = D.reminders || {};
-  const form = $('.rsvp__form');
-  const done = $('.rsvp__done');
-  const status = $('.rsvp__status', form);
-  const saveBtn = $('.btn--save', form);
-  const saveLabel = $('span', saveBtn);
-  const guestsOut = form.querySelector('output');
-  const F = form.elements;
-  const SAVED_REPLY = 'wedding-reply';
-  let guests = 2;
+  const EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+  const MOBILE_RE = /^[6-9][0-9]{9}$/;
+  const SAVED_REMINDER = 'wedding-reminder';
 
-  const fieldOf = (input) => input.closest('.field');
+  // Typing rules: emails never contain spaces; mobile numbers are digits only, at most 10
+  $$('input[data-kind="email"]').forEach((input) => input.addEventListener('input', () => {
+    const v = input.value.replace(/\s+/g, '');
+    if (v !== input.value) input.value = v;
+  }));
+  $$('input[data-kind="mobile"]').forEach((input) => {
+    input.addEventListener('keydown', (e) => {
+      if (e.key.length === 1 && !/[0-9]/.test(e.key) && !e.metaKey && !e.ctrlKey) e.preventDefault();
+    });
+    input.addEventListener('input', () => {
+      let d = input.value.replace(/\D/g, '');
+      if (d.length > 10 && d.startsWith('91')) d = d.slice(2); // pasted with +91
+      if (d.length > 10 && d.startsWith('0')) d = d.slice(1);  // pasted with a leading 0
+      d = d.slice(0, 10);
+      if (d !== input.value) input.value = d;
+    });
+  });
+
   const setError = (input, on) => {
-    const field = fieldOf(input);
+    const field = input.closest('.field');
     field.classList.toggle('is-error', on);
     $('.field__error', field).hidden = !on;
   };
-  const showStatus = (msg) => { status.textContent = msg; status.hidden = !msg; };
-  // Same rule as the sheet's script: Indian 10-digit numbers get +91; numbers starting with + are kept
-  const phoneOk = (v) => {
-    const raw = v.trim();
-    const digits = raw.replace(/\D/g, '');
-    if (raw.startsWith('+')) return digits.length >= 10 && digits.length <= 15;
-    return digits.length === 10 || (digits.length === 11 && digits.startsWith('0')) || (digits.length === 12 && digits.startsWith('91'));
-  };
-  const emailOk = (v) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim());
+  const statusOf = (form) => (msg) => { const el = $('.rsvp__status', form); el.textContent = msg; el.hidden = !msg; };
+  const firstName = (name) => name.split(/\s+/)[0];
 
-  function syncForm() {
-    const yes = F.attending.value === 'yes';
-    const byPhone = F.remindBy.value === 'phone';
-    $('.field--guests', form).hidden = !yes;
-    $('.rsvp__contact', form).hidden = !yes;
-    $('.field--email', form).hidden = byPhone;
-    $('.field--phone', form).hidden = !byPhone;
-    saveLabel.textContent = yes ? 'Save my reminder' : 'Send my reply';
-  }
-
-  function showDone(reply) {
-    const first = reply.name.split(/\s+/)[0];
-    $('.rsvp__done-title', done).textContent = reply.attending === 'yes' ? `You’re on the list, ${first}!` : `Thank you, ${first}`;
-    $('.rsvp__done-text', done).textContent = reply.attending === 'yes'
-      ? (reply.remindBy === 'phone'
-        ? `We’ll send a WhatsApp reminder to ${reply.contact} before the ${D.event.title.toLowerCase()}.`
-        : `We’ll email a reminder to ${reply.contact} before the ${D.event.title.toLowerCase()}. A confirmation is on its way.`)
-      : 'We’ll miss you, and we’re grateful you let us know.';
-    form.hidden = true;
-    done.hidden = false;
-  }
-
-  form.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-step]');
-    if (!btn) return;
-    guests = Math.min(20, Math.max(1, guests + Number(btn.dataset.step)));
-    guestsOut.value = guests;
-  });
-  form.addEventListener('change', (e) => { if (e.target.name === 'attending' || e.target.name === 'remindBy') { syncForm(); showStatus(''); } });
-  [F.guest, F.email, F.phone].forEach((input) => input.addEventListener('input', () => { setError(input, false); showStatus(''); }));
-  $('[data-rsvp-again]', done).addEventListener('click', () => {
-    done.hidden = true;
-    form.hidden = false;
-    F.guest.focus();
-  });
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    showStatus('');
-    const yes = F.attending.value === 'yes';
-    const byPhone = F.remindBy.value === 'phone';
-    const name = F.guest.value.trim();
-    let bad = null;
-    if (!name) { setError(F.guest, true); bad = bad || F.guest; }
-    if (yes && !byPhone && !emailOk(F.email.value)) { setError(F.email, true); bad = bad || F.email; }
-    if (yes && byPhone && !phoneOk(F.phone.value)) { setError(F.phone, true); bad = bad || F.phone; }
-    if (bad) { bad.focus(); return; }
-    if (!R.endpoint) { showStatus('Reminders open very soon. Please try again in a little while.'); return; }
-
-    const reply = {
-      key: R.key,
-      website: F.website.value,
-      name,
-      attending: yes ? 'yes' : 'no',
-      guests: yes ? guests : 0,
-      remindBy: byPhone ? 'phone' : 'email',
-      email: yes && !byPhone ? F.email.value.trim() : '',
-      phone: yes && byPhone ? F.phone.value.trim() : '',
-      note: F.note.value.trim(),
-    };
-    saveBtn.disabled = true;
-    saveLabel.textContent = 'Saving…';
+  async function send(payload) {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 25000);
     try {
       // Plain-text body keeps this a "simple" request, which Google Apps Script accepts from any site
-      const res = await fetch(R.endpoint, { method: 'POST', body: JSON.stringify(reply), signal: ctrl.signal });
-      const out = await res.json();
-      if (!out.ok) {
-        if (out.error === 'email') { setError(F.email, true); F.email.focus(); }
-        else if (out.error === 'phone') { setError(F.phone, true); F.phone.focus(); }
-        else if (out.error === 'name') { setError(F.guest, true); F.guest.focus(); }
-        else showStatus('Sorry, that didn’t save. Please try again.');
-        return;
-      }
-      const saved = { name, attending: reply.attending, remindBy: reply.remindBy, contact: reply.email || reply.phone };
-      try { localStorage.setItem(SAVED_REPLY, JSON.stringify(saved)); } catch {}
-      showDone(saved);
-      done.focus();
-    } catch {
-      showStatus('Couldn’t reach us just now. Please check your connection and try again.');
+      const res = await fetch(R.endpoint, { method: 'POST', body: JSON.stringify({ key: R.key, ...payload }), signal: ctrl.signal });
+      return await res.json();
     } finally {
       clearTimeout(timer);
-      saveBtn.disabled = false;
-      syncForm();
     }
-  });
+  }
 
-  syncForm();
-  // Already replied on this device: show the thank-you card (with a way to change the answer)
+  // Shared wiring: busy button, field errors from the server, friendly messages
+  function wire(form, done, label, validate, payload, onSaved) {
+    const btn = $('.btn--save', form);
+    const btnText = $('span', btn);
+    const showStatus = statusOf(form);
+    form.addEventListener('input', (e) => {
+      if (e.target.closest('.field')) setError(e.target, false);
+      showStatus('');
+    });
+    $('[data-again]', done).addEventListener('click', () => {
+      done.hidden = true;
+      form.hidden = false;
+      form.elements.guest.focus();
+    });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showStatus('');
+      const bad = validate();
+      if (bad) { bad.focus(); return; }
+      if (!R.endpoint) { showStatus('This opens very soon. Please try again in a little while.'); return; }
+      btn.disabled = true;
+      btnText.textContent = 'Sending…';
+      try {
+        const out = await send({ website: form.elements.website.value, ...payload() });
+        if (out.ok) { onSaved(); done.hidden = false; form.hidden = true; done.focus(); return; }
+        const input = { name: form.elements.guest, email: form.elements.email, phone: form.elements.phone, note: form.elements.note }[out.error];
+        if (input) { setError(input, true); input.focus(); } else showStatus('Sorry, that didn’t save. Please try again.');
+      } catch {
+        showStatus('Couldn’t reach us just now. Please check your connection and try again.');
+      } finally {
+        btn.disabled = false;
+        btnText.textContent = label;
+      }
+    });
+  }
+
+  // Reminder: name + email or WhatsApp number
+  const rf = $('[data-form="reminder"]');
+  const rDone = $('[data-done="reminder"]');
+  const RF = rf.elements;
+  const nf = $('[data-form="note"]');
+  const nDone = $('[data-done="note"]');
+  const NF = nf.elements;
+
+  const syncReminder = () => {
+    const byPhone = RF.remindBy.value === 'phone';
+    $('.field--email', rf).hidden = byPhone;
+    $('.field--phone', rf).hidden = !byPhone;
+  };
+  function showReminderDone(saved) {
+    $('.rsvp__done-title', rDone).textContent = `You’re on the list, ${firstName(saved.name)}!`;
+    $('.rsvp__done-text', rDone).textContent = saved.remindBy === 'phone'
+      ? `We’ll send a WhatsApp reminder to +91 ${saved.contact} before the ${D.event.title.toLowerCase()}.`
+      : `We’ll email a reminder to ${saved.contact} before the ${D.event.title.toLowerCase()}. A confirmation is on its way.`;
+  }
+  rf.addEventListener('change', (e) => { if (e.target.name === 'remindBy') syncReminder(); });
+  wire(rf, rDone, 'Save my reminder',
+    () => {
+      let bad = null;
+      const byPhone = RF.remindBy.value === 'phone';
+      if (!RF.guest.value.trim()) { setError(RF.guest, true); bad = bad || RF.guest; }
+      if (!byPhone && !EMAIL_RE.test(RF.email.value)) { setError(RF.email, true); bad = bad || RF.email; }
+      if (byPhone && !MOBILE_RE.test(RF.phone.value)) { setError(RF.phone, true); bad = bad || RF.phone; }
+      return bad;
+    },
+    () => {
+      const byPhone = RF.remindBy.value === 'phone';
+      return { type: 'reminder', name: RF.guest.value.trim(), remindBy: byPhone ? 'phone' : 'email', email: byPhone ? '' : RF.email.value, phone: byPhone ? RF.phone.value : '' };
+    },
+    () => {
+      const byPhone = RF.remindBy.value === 'phone';
+      const saved = { name: RF.guest.value.trim(), remindBy: byPhone ? 'phone' : 'email', contact: byPhone ? RF.phone.value : RF.email.value };
+      try { localStorage.setItem(SAVED_REMINDER, JSON.stringify(saved)); } catch {}
+      showReminderDone(saved);
+      // Save typing in the note form below
+      if (!NF.guest.value) NF.guest.value = saved.name;
+      if (byPhone && !NF.phone.value) NF.phone.value = saved.contact;
+    });
+
+  // Note: name + mobile + note
+  wire(nf, nDone, 'Send my note',
+    () => {
+      let bad = null;
+      if (!NF.guest.value.trim()) { setError(NF.guest, true); bad = bad || NF.guest; }
+      if (!MOBILE_RE.test(NF.phone.value)) { setError(NF.phone, true); bad = bad || NF.phone; }
+      if (!NF.note.value.trim()) { setError(NF.note, true); bad = bad || NF.note; }
+      return bad;
+    },
+    () => ({ type: 'note', name: NF.guest.value.trim(), phone: NF.phone.value, note: NF.note.value.trim() }),
+    () => {
+      $('.rsvp__done-title', nDone).textContent = `Thank you, ${firstName(NF.guest.value.trim())}!`;
+      $('.rsvp__done-text', nDone).textContent = 'Your note has reached us. We’ll get back to you soon.';
+      NF.note.value = '';
+    });
+
+  syncReminder();
+  // Already signed up on this device: show the thank-you card (with a way to change the details)
   try {
-    const saved = JSON.parse(localStorage.getItem(SAVED_REPLY) || 'null');
-    if (saved && saved.name) showDone(saved);
+    const saved = JSON.parse(localStorage.getItem(SAVED_REMINDER) || 'null');
+    if (saved && saved.name && saved.contact) {
+      showReminderDone(saved);
+      rf.hidden = true;
+      rDone.hidden = false;
+      if (!NF.guest.value) NF.guest.value = saved.name;
+      if (saved.remindBy === 'phone') NF.phone.value = saved.contact;
+    }
   } catch {}
 
   /* ---------- Toast ---------- */

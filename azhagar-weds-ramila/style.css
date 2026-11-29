@@ -431,6 +431,9 @@ input:focus, textarea:focus { outline: none; border-color: var(--rose); box-shad
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .rsvp__status { margin: -6px 0 0; padding: 10px 14px; border-radius: 12px; background: #FDECEA; color: #8E1F17; font-size: .9rem; text-align: center; }
 
+/* Notes section follows the reminder section closely */
+.notes { padding-top: clamp(28px, 6vw, 64px); }
+
 /* Thank-you card after saving */
 .rsvp__done { text-align: center; }
 .rsvp__done:focus { outline: none; }

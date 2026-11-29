@@ -167,7 +167,7 @@ h2 em {
 .names {
   position: relative; margin: 0;
   display: flex; flex-direction: column; align-items: center;
-  font: italic 400 clamp(3.6rem, min(17vw, 11.5vh), 7rem)/1.02 var(--serif);
+  font: italic 400 clamp(2.6rem, min(15.5vw, 11.5vh), 7rem)/1.02 var(--serif); /* sized so "Azhagarsamy" fits a 320px phone */
   letter-spacing: -.01em;
   color: var(--ink);
   text-shadow: 0 2px 0 rgba(255, 255, 255, .75);

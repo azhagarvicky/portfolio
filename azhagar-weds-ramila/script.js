@@ -1,4 +1,4 @@
-/* Azhagar ❤ Ramila — engagement invitation.
+/* Azhagarsamy ❤ Ramila — engagement invitation.
    All content comes from the JSON "details" block in index.html. */
 (() => {
   'use strict';

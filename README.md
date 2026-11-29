@@ -76,7 +76,7 @@ export PATH="$PWD/.tools/node/bin:$PATH"; cd aruvi-app && npm ci && npm run dev
 - **Search:** `build.sh` adds `noindex` to every UAT page and lists every page in the production
   sitemap. A new page has to be added to `PAGES` in `build.sh`.
 
-## Wedding page (Azhagar ❤ Ramila)
+## Wedding page (Azhagarsamy ❤ Ramila)
 
 The engagement invitation at `/azhagar-weds-ramila/`
 (UAT: https://uat.azhagar.com/azhagar-weds-ramila/ · production: https://azhagar.com/azhagar-weds-ramila/).

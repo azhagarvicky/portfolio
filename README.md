@@ -76,6 +76,25 @@ export PATH="$PWD/.tools/node/bin:$PATH"; cd aruvi-app && npm ci && npm run dev
 - **Search:** `build.sh` adds `noindex` to every UAT page and lists every page in the production
   sitemap. A new page has to be added to `PAGES` in `build.sh`.
 
+## Mylai Pantry (Chennai home-foods shop)
+
+An online-order website for a friend's home-food kitchen, served at `/mylai-pantry/`
+(UAT: https://uat.azhagar.com/mylai-pantry/ · production: https://azhagar.com/mylai-pantry/).
+"Mylai Pantry" is a placeholder brand name. Plain HTML/CSS/JS, no build step.
+
+```
+mylai-pantry/index.html    page text: hero, how to order, delivery, FAQ
+mylai-pantry/script.js     THE SHOP DATA at the top: WhatsApp number, delivery charges, categories, products
+mylai-pantry/style.css     colours, fonts, layout
+mylai-pantry/images/og.jpg the WhatsApp/social link preview
+```
+
+- **Prices and products:** edit the `PRODUCTS` list at the top of `script.js` (name, Tamil name, category, price, one-line description).
+- **Where orders go:** put the shop's WhatsApp number in `SHOP.whatsapp` (e.g. `'919876543210'`). While it is
+  empty, the order opens WhatsApp and the customer picks the chat to send it to.
+- **Delivery:** `SHOP.freeDeliveryAt` and `SHOP.deliveryFee`. Only Chennai pincodes (600xxx) are accepted.
+- The cart lives in the visitor's browser; nothing is charged on the site. Payment is agreed on WhatsApp.
+
 ## Wedding page (Azhagarsamy ❤ Ramila)
 
 The engagement invitation at `/azhagar-weds-ramila/`

@@ -257,7 +257,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .acard__img .card__kind { top: 6px; right: 6px; font-size: 11px; }
 .acard h3 { font-size: 21px; font-weight: 500; color: var(--gold); }
 .acard p { margin-top: 4px; font-size: 15px; font-weight: 300; line-height: 1.45; color: rgba(247, 233, 218, .85); }
-.acard .btn { margin-top: 12px; min-height: 40px; padding: 0 14px; font-size: 14px; border-color: rgba(227, 194, 126, .6); background: transparent; color: var(--gold); }
+.acard .btn { margin-top: 12px; min-height: 40px; padding: 8px 14px; font-size: 14px; white-space: normal; text-align: left; border-color: rgba(227, 194, 126, .6); background: transparent; color: var(--gold); }
 .acard .btn:hover { background: rgba(227, 194, 126, .12); }
 
 /* ---------- selling points around a phone ---------- */
@@ -493,7 +493,8 @@ body.has-obar .toast { bottom: 104px; }
   .info { margin-top: 16px; }
   .info__what { font-size: 16px; }
   .info__acts { width: 100%; }
-  .info__acts .btn { flex: 1 1 calc(50% - 5px); }
+  .info__acts .btn { flex: 1 1 calc(50% - 5px); min-width: 0; padding: 0 8px; gap: 6px; }
+  .info__acts .is-pending::after { padding: 1px 5px; font-size: 10px; }
   .modes { margin-top: 18px; }
   .mode { padding: 4px 14px 16px 4px; gap: 10px; font-size: 17px; }
   .mode__ic { width: 48px; height: 48px; padding: 4px; }

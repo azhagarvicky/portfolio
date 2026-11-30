@@ -15,14 +15,15 @@ export function withCountryCode(raw) {
 
 const waNumber = withCountryCode(shop.whatsapp);
 const phoneNumber = withCountryCode(shop.phone);
+const place = shop.address ? encodeURIComponent(`${shop.name}, ${shop.address}`) : '';
 
 export const contact = {
   hasWhatsApp: Boolean(waNumber),
   whatsappHref: (message) => (waNumber ? `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}` : ''),
   phoneHref: phoneNumber ? `tel:+${phoneNumber}` : '',
-  directionsHref:
-    shop.maps_url ||
-    (shop.address
-      ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${shop.name}, ${shop.address}`)}`
-      : ''),
+  // Opens Google Maps navigation straight to the shop
+  directionsHref: place ? `https://www.google.com/maps/dir/?api=1&destination=${place}` : shop.maps_url || '',
+  // The shop's Google listing (photos, hours, reviews)
+  listingHref: shop.maps_url || '',
+  mapEmbedSrc: place ? `https://maps.google.com/maps?q=${place}&z=16&output=embed` : '',
 };

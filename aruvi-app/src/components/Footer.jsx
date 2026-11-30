@@ -45,14 +45,14 @@ export default function Footer({ onPickBrand, onOpenList, onOpenPhoto }) {
             </ContactAction>
             <a className="badge badge--pin" href="#visit">
               <PinFill className="" />
-              <span><small>Visit the shop in</small>{shop.region}</span>
+              <span><small>Visit the shop in</small>{shop.locality || shop.region}</span>
             </a>
           </div>
         </div>
         <p className="foot__legal">
           Arun Icecreams, Arokya and Hatsun are brands of Hatsun Agro Product Ltd. Aruvi is an independent neighbourhood shop that sells their products; this is not an official brand website.
           Pictures marked “Representative image” show the kind of product, not the exact pack. Nothing is sold or charged on this website: your list is sent to the shop on WhatsApp.
-          <br />© <span suppressHydrationWarning>{new Date().getFullYear()}</span> {shop.name}, {shop.region}. Website by Azhagar.
+          <br />© <span suppressHydrationWarning>{new Date().getFullYear()}</span> {shop.name}, {shop.address || shop.region}. Website by Azhagar.
         </p>
       </div>
     </footer>

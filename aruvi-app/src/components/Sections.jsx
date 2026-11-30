@@ -1,5 +1,7 @@
 import { gallery, services, shop } from '../content.js';
 import { GALLERY_KIND, IMAGE_KIND, galleryIndex } from '../lib/catalog.js';
+import { contact } from '../lib/contact.js';
+import { useOpenState } from '../lib/hours.js';
 import ContactAction from './ContactAction.jsx';
 import Icon from './Icon.jsx';
 
@@ -29,13 +31,14 @@ export function HowItWorks() {
 
 export function Visit({ onOpenPhoto }) {
   const shopPhoto = gallery[galleryIndex('images/shop/shop.webp')];
+  const status = useOpenState();
   return (
     <section className="wrap sec split" id="visit" aria-labelledby="visit-title">
       <div className="reveal">
-        <h2 className="title" id="visit-title">Visit Aruvi</h2>
+        <h2 className="title" id="visit-title">Visit Aruvi{shop.locality ? ` in ${shop.locality}` : ''}</h2>
         <ul className="where">
           <li><Icon name="pin" /><span><b>Address</b>{shop.address ? `: ${shop.address}` : <span className="soon-chip">Being added</span>}</span></li>
-          <li><Icon name="clock" /><span><b>Opening hours</b>{shop.hours ? `: ${shop.hours}` : <span className="soon-chip">Being added</span>}</span></li>
+          <li><Icon name="clock" /><span><b>Opening hours</b>{shop.hours ? `: ${shop.hours}` : <span className="soon-chip">Being added</span>}{status && <span className={`open-now${status.open ? ' is-open' : ''}`}>{status.text}</span>}</span></li>
           <li><Icon name="phone" /><span><b>Phone</b>{shop.phone ? `: ${shop.phone}` : <span className="soon-chip">Being added</span>}</span></li>
         </ul>
         <ul className="ticks">
@@ -45,12 +48,27 @@ export function Visit({ onOpenPhoto }) {
         </ul>
       </div>
       <div className="visit reveal" style={{ '--d': 1 }}>
-        <button type="button" className="ph" onClick={(e) => onOpenPhoto(galleryIndex(shopPhoto.image), e.currentTarget)} aria-label="View the shop photo larger">
-          <img src={shopPhoto.image} alt={shopPhoto.imageAlt} width={shopPhoto.width} height={shopPhoto.height} loading="lazy" />
-          <span className="ph__tag ph__tag--shop">{GALLERY_KIND.shop}</span>
-        </button>
+        {contact.mapEmbedSrc ? (
+          <div className="map">
+            <iframe
+              src={contact.mapEmbedSrc}
+              title={`Map showing ${shop.name}, ${shop.address}`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
+        ) : (
+          <button type="button" className="ph" onClick={(e) => onOpenPhoto(galleryIndex(shopPhoto.image), e.currentTarget)} aria-label="View the shop photo larger">
+            <img src={shopPhoto.image} alt={shopPhoto.imageAlt} width={shopPhoto.width} height={shopPhoto.height} loading="lazy" />
+            <span className="ph__tag ph__tag--shop">{GALLERY_KIND.shop}</span>
+          </button>
+        )}
         <div className="visit__acts">
           <ContactAction kind="directions" className="btn btn--red btn--block"><Icon name="pin" /> Get directions</ContactAction>
+          {contact.listingHref && (
+            <a className="btn btn--line btn--block" href={contact.listingHref} target="_blank" rel="noopener">See us on Google Maps</a>
+          )}
           <ContactAction kind="phone" className="btn btn--line btn--block"><Icon name="phone" /> Call the shop</ContactAction>
           <ContactAction kind="whatsapp" message={shop.default_wa_message} className="btn btn--green btn--block"><Icon name="whatsapp" /> WhatsApp us</ContactAction>
         </div>
@@ -87,6 +105,9 @@ export function Aari() {
 }
 
 const FAQS = [
+  ...(shop.address && shop.hours
+    ? [['Where is Aruvi, and when is it open?', `${shop.address}. Open ${shop.hours.replace(/^Daily, /, 'every day, ')}. Use “Get directions” in the Visit section to open Google Maps.`]]
+    : []),
   ['How do I know what’s available today?', 'Add what you’d like to your list and send it on WhatsApp, or call the shop. Stock and flavours change, so we confirm what’s in before you come.'],
   ['Which brands do you sell?', 'Arun Icecreams (including Chocolate Ball and ice cream cakes), Arokya milk, and Hatsun curd, yogurt, paneer, butter and ghee. These are brands of Hatsun Agro Product Ltd. Aruvi is an independent neighbourhood shop, and this is not an official brand website.'],
   ['Do I pay on this website?', 'No. Nothing is sold or charged here. Your list goes to the shop on WhatsApp, and you pay when you buy at the shop.'],
@@ -133,7 +154,7 @@ export function Usp() {
     <section className="usp" aria-labelledby="usp-title">
       <div className="wrap">
         <h2 className="usp__title reveal" id="usp-title">What’s waiting for you<br />at Aruvi?</h2>
-        <p className="usp__sub reveal" style={{ '--d': 1 }}>Your neighbourhood counter for ice creams and everyday dairy, as easy to reach as sending a message</p>
+        <p className="usp__sub reveal" style={{ '--d': 1 }}>Your neighbourhood counter{shop.locality ? ` in ${shop.locality}` : ''} for ice creams and everyday dairy, as easy to reach as sending a message</p>
 
         <div className="usp__stage">
           <ul className="usp__side usp__side--l">

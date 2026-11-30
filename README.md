@@ -63,7 +63,11 @@ places that at `/aruvi-ice-cream/`. GitHub Actions does all of this on every pus
 **Change content (no code):** open `aruvi-app/data/aruvi.db` in the free
 [DB Browser for SQLite](https://sqlitebrowser.org), edit rows, *Write Changes*, then commit and push.
 Or ask Claude to change it.
-- **Contact details:** fill `address`, `phone`, `whatsapp`, `hours` and `maps_url` in the `shop` table
+- **Shop location (filled in):** `address`, `locality`, `street`, `postal_code`, `latitude`/`longitude`,
+  `hours`, `opens`/`closes` and `maps_url` come from the shop's Google Business Profile
+  (https://share.google/196c9OygGvQRs9rBi). They drive the map, Get directions, "Open now" and the
+  Google business data. Keep them identical to the Google listing.
+- **Contact details:** fill `phone` and `whatsapp` in the `shop` table
   (numbers with +91). The WhatsApp, Call and Directions buttons, "Send on WhatsApp" for the list,
   the "Being added" labels and the Google business data all switch over by themselves.
 - **Brands:** each row in `brands` is a round "Shop by brand" tile (`blurb`, `image`) and a filter chip.

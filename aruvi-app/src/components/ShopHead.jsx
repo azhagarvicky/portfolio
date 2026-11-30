@@ -1,5 +1,6 @@
 import { gallery, shop } from '../content.js';
 import { GALLERY_KIND, galleryIndex } from '../lib/catalog.js';
+import { useOpenState } from '../lib/hours.js';
 import ContactAction from './ContactAction.jsx';
 import Icon from './Icon.jsx';
 
@@ -20,12 +21,13 @@ const MODES = [
 ];
 
 export default function ShopHead({ onOpenPhoto, onShare }) {
+  const status = useOpenState();
   return (
     <>
       <div className="wrap">
         <nav className="crumbs" aria-label="Breadcrumb">
           <a href="../">Home</a><span aria-hidden="true">/</span>
-          <a href="#visit">{shop.region}</a><span aria-hidden="true">/</span>
+          <a href="#visit">{shop.locality || shop.region}</a><span aria-hidden="true">/</span>
           <span aria-current="page">{shop.name}</span>
         </nav>
 
@@ -57,6 +59,7 @@ export default function ShopHead({ onOpenPhoto, onShare }) {
               {shop.hours
                 ? <span className="info__badge"><Icon name="clock" className="icon" /> {shop.hours}</span>
                 : <span className="soon-chip">Opening hours being added</span>}
+              {status && <span className={`open-now${status.open ? ' is-open' : ''}`}>{status.text}</span>}
             </p>
           </div>
           <div className="info__acts">

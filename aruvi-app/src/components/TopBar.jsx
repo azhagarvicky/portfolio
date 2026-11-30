@@ -11,9 +11,9 @@ export default function TopBar({ query, onQuery, onSearch, count, onOpenList }) 
         </a>
 
         <form className="searchbar" role="search" onSubmit={(e) => { e.preventDefault(); onSearch(); }}>
-          <a className="searchbar__loc" href="#visit" aria-label={`Shop location: ${shop.region}. Go to visit details`}>
+          <a className="searchbar__loc" href="#visit" aria-label={`Shop location: ${shop.locality || shop.region}. Go to visit details`}>
             <PinFill />
-            <span>{shop.region}</span>
+            <span>{shop.locality || shop.region}</span>
             <svg className="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5h10L6 7z" /></svg>
           </a>
           <span className="searchbar__div" aria-hidden="true" />

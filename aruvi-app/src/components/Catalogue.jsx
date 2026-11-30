@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { brands, groups, products } from '../content.js';
+import { brands, groups, products, shop } from '../content.js';
 import { IMAGE_KIND, brandBySlug, brandCount, groupLabel } from '../lib/catalog.js';
 
 /* ADD button that turns into a − 2 + stepper */
@@ -134,7 +134,7 @@ export function Products({ items, query, group, brand, qty, onSet, onOpenProduct
   const parts = [group !== 'all' && groupLabel[group], brand !== 'all' && brandBySlug[brand].name, query.trim() && `“${query.trim()}”`].filter(Boolean);
   return (
     <section className="wrap sec" id="shop" aria-labelledby="shop-title">
-      <h2 className="title reveal" id="shop-title">Ice creams &amp; dairy at Aruvi</h2>
+      <h2 className="title reveal" id="shop-title">Ice creams &amp; dairy {shop.locality ? `in ${shop.locality}` : "at Aruvi"}</h2>
       <p className="results" aria-live="polite">
         {items.length} product{items.length === 1 ? '' : 's'}{parts.length ? ` · ${parts.join(' · ')}` : ''}
       </p>

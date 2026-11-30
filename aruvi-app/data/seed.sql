@@ -1,8 +1,15 @@
 -- Starting content for data/aruvi.db (created by `npm run db:reset`).
 -- Facts only: contact details stay NULL until the shop confirms them.
+-- Address, map pin and opening hours come from the shop's own Google Business Profile
+-- (https://share.google/196c9OygGvQRs9rBi, checked 30 Nov 2026). No phone is listed there yet.
 
-INSERT INTO shop (id, name, region, address, phone, whatsapp, hours, maps_url, default_wa_message) VALUES
-  (1, 'Aruvi Ice Cream & Aari Works', 'Tamil Nadu', NULL, NULL, NULL, NULL, NULL,
+INSERT INTO shop (id, name, region, locality, address, street, postal_code, latitude, longitude,
+                  phone, whatsapp, hours, opens, closes, maps_url, default_wa_message) VALUES
+  (1, 'Aruvi Ice Cream & Aari Works', 'Tamil Nadu', 'Ponnamaravathi',
+   '84/3, Santhai Veethi, Ponnamaravathi, Tamil Nadu 622407', '84/3, Santhai Veethi', '622407',
+   10.2771376, 78.5437855,
+   NULL, NULL, 'Daily, 8 am – 9 pm', '08:00', '21:00',
+   'https://maps.google.com/?cid=9955215723412081099',
    'Hello Aruvi! I''d like to know which ice creams and dairy products you have today.');
 
 INSERT INTO brands (slug, name, owner, blurb, image, sort) VALUES

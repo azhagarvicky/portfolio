@@ -2,7 +2,7 @@
   "name": "aruvi-ice-cream",
   "private": true,
   "version": "1.0.0",
-  "description": "Aruvi Ice Cream & Aari Works page: React + Tailwind CSS, content in SQLite, pre-rendered at build time.",
+  "description": "Aruvi Ice Cream & Aari Works page: food-delivery style React app (styles in src/index.css on Tailwind CSS), content in SQLite, pre-rendered at build time.",
   "type": "module",
   "engines": {
     "node": ">=24"

@@ -1,23 +1,6 @@
+import { useCallback, useRef, useState } from 'react';
 import { shop } from '../content.js';
-import { contact, withCountryCode } from '../lib/contact.js';
-import ContactAction from './ContactAction.jsx';
-import Icon from './Icon.jsx';
-import { buttonClass } from './ui.jsx';
-
-// Thumb-reach WhatsApp bar on phones. Only exists once the shop's number is in the database.
-export function StickyCta() {
-  if (!contact.hasWhatsApp) return null;
-  return (
-    <>
-      <div aria-hidden="true" className="h-[76px] md:hidden" />
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom,0px))] backdrop-blur-md md:hidden">
-        <ContactAction kind="whatsapp" message={shop.default_wa_message} className={buttonClass({ block: true })}>
-          <Icon name="whatsapp" /> Ask what's in today
-        </ContactAction>
-      </div>
-    </>
-  );
-}
+import { withCountryCode } from '../lib/contact.js';
 
 // Business details for search engines, from the database. Unconfirmed details are left out.
 export function StructuredData() {
@@ -39,4 +22,19 @@ export function StructuredData() {
     ...(shop.maps_url ? { hasMap: shop.maps_url } : {}),
   };
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+}
+
+// Short message at the bottom of the screen ("Added Paneer to your list")
+export function useToast() {
+  const [text, setText] = useState('');
+  const [on, setOn] = useState(false);
+  const timer = useRef(null);
+  const show = useCallback((message, ms = 1800) => {
+    setText(message);
+    setOn(true);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setOn(false), ms);
+  }, []);
+  const node = <div className={`toast${on ? ' on' : ''}`} role="status" aria-live="polite">{text}</div>;
+  return [node, show];
 }

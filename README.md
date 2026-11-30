@@ -42,14 +42,16 @@ It plays on hover (desktop) or when visible (phone). An `<img>` works too.
 
 A separate shop website served at `/aruvi-ice-cream/`
 (UAT: https://uat.azhagar.com/aruvi-ice-cream/ · production: https://azhagar.com/aruvi-ice-cream/).
-Built with **React + Tailwind CSS**, content stored in **SQLite**, pre-rendered to static HTML at build time.
+Built with **React** (food-delivery layout like Mylai Pantry: search, filters, ADD buttons and a list sent on
+WhatsApp; no prices, payments or delivery), content stored in **SQLite**, pre-rendered to static HTML at build time.
 
 ```
 aruvi-app/data/aruvi.db        the content database (shop details, brands, products, services, gallery)
 aruvi-app/data/schema.sql      table definitions, with the rules each row must follow
 aruvi-app/data/seed.sql        the starting content (used only by `npm run db:reset`)
-aruvi-app/src/components/      the page, one React component per section
-aruvi-app/src/index.css        Tailwind theme: colours, fonts, easing
+aruvi-app/src/components/      the page: TopBar, ShopHead, Catalogue, Sections, ListUI, Overlays, Footer
+aruvi-app/src/lib/list.js      the customer's list (kept in their browser) and the WhatsApp message
+aruvi-app/src/index.css        all styles: colours, fonts, layout
 aruvi-app/public/images/       product, shop and Aari pictures
 aruvi-app/scripts/             SQLite export, pre-render, database reset
 ```
@@ -62,8 +64,9 @@ places that at `/aruvi-ice-cream/`. GitHub Actions does all of this on every pus
 [DB Browser for SQLite](https://sqlitebrowser.org), edit rows, *Write Changes*, then commit and push.
 Or ask Claude to change it.
 - **Contact details:** fill `address`, `phone`, `whatsapp`, `hours` and `maps_url` in the `shop` table
-  (numbers with +91). The WhatsApp, Call and Directions buttons, the "Being added" labels, the phone
-  WhatsApp bar and the Google business data all switch over by themselves.
+  (numbers with +91). The WhatsApp, Call and Directions buttons, "Send on WhatsApp" for the list,
+  the "Being added" labels and the Google business data all switch over by themselves.
+- **Brands:** each row in `brands` is a round "Shop by brand" tile (`blurb`, `image`) and a filter chip.
 - **Products:** add a row to `products`. `group_slug` decides the filter (`ice-cream` or `dairy`);
   set `active = 0` to hide one without deleting it. Use the exact name printed on the pack, and set
   `image_kind = 'photo'` once the picture is a real photo of the pack (the "Representative" label goes away).

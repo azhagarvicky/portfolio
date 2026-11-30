@@ -5,10 +5,10 @@ INSERT INTO shop (id, name, region, address, phone, whatsapp, hours, maps_url, d
   (1, 'Aruvi Ice Cream & Aari Works', 'Tamil Nadu', NULL, NULL, NULL, NULL, NULL,
    'Hello Aruvi! I''d like to know which ice creams and dairy products you have today.');
 
-INSERT INTO brands (slug, name, owner) VALUES
-  ('arun',   'Arun Icecreams', 'Hatsun Agro Product Ltd'),
-  ('arokya', 'Arokya',         'Hatsun Agro Product Ltd'),
-  ('hatsun', 'Hatsun',         'Hatsun Agro Product Ltd');
+INSERT INTO brands (slug, name, owner, blurb, image, sort) VALUES
+  ('arun',   'Arun Icecreams', 'Hatsun Agro Product Ltd', 'Ice creams, Chocolate Ball and ice cream cakes', 'images/brands/arun.webp', 1),
+  ('arokya', 'Arokya',         'Hatsun Agro Product Ltd', 'Milk',                                           'images/products/milk.webp', 2),
+  ('hatsun', 'Hatsun',         'Hatsun Agro Product Ltd', 'Curd, yogurt, paneer, butter and ghee',          'images/gallery/dairy-spread.webp', 3);
 
 INSERT INTO product_groups (slug, label, sort) VALUES
   ('ice-cream', 'Ice creams & cakes', 1),

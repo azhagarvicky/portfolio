@@ -18,9 +18,12 @@ CREATE TABLE shop (
 );
 
 CREATE TABLE brands (
-  slug  TEXT PRIMARY KEY,
-  name  TEXT NOT NULL,
-  owner TEXT NOT NULL
+  slug  TEXT PRIMARY KEY,          -- used by the brand filter
+  name  TEXT NOT NULL,             -- official spelling
+  owner TEXT NOT NULL,
+  blurb TEXT NOT NULL,             -- what the shop sells from this brand
+  image TEXT NOT NULL,             -- round tile picture, path under public/
+  sort  INTEGER NOT NULL
 );
 
 CREATE TABLE product_groups (

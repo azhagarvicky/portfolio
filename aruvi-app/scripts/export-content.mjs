@@ -27,10 +27,10 @@ delete shop.id;
 
 const content = {
   shop,
-  brands: all('SELECT slug, name, owner FROM brands ORDER BY name'),
+  brands: all('SELECT slug, name, owner, blurb, image FROM brands ORDER BY sort'),
   groups: all('SELECT slug, label FROM product_groups ORDER BY sort'),
   products: all(`
-    SELECT p.id, p.name, p.tamil_name AS tamilName, b.name AS brand, p.group_slug AS group_,
+    SELECT p.id, p.name, p.tamil_name AS tamilName, b.name AS brand, b.slug AS brandSlug, p.group_slug AS group_,
            p.description, p.image, p.image_alt AS imageAlt, p.image_kind AS imageKind,
            p.width, p.height, p.cta_label AS ctaLabel, p.wa_message AS waMessage
       FROM products p JOIN brands b ON b.slug = p.brand_slug
@@ -47,7 +47,7 @@ const content = {
 db.close();
 
 // Every picture the database mentions must exist in public/
-const images = [...content.products, ...content.services, ...content.gallery].map((r) => r.image);
+const images = [...content.brands, ...content.products, ...content.services, ...content.gallery].map((r) => r.image);
 const missing = [...new Set(images)].filter((img) => !existsSync(path.join(root, 'public', img)));
 if (missing.length) fail(`Pictures listed in the database but not in public/: ${missing.join(', ')}`);
 

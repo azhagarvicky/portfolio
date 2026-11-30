@@ -71,7 +71,7 @@ export function Aari() {
             <li key={s.slug} className="acard reveal" style={{ '--d': i }}>
               <span className="acard__img">
                 <img src={s.image} alt={s.imageAlt} width={s.width} height={s.height} loading="lazy" />
-                {IMAGE_KIND[s.imageKind] && <span className="card__kind">{IMAGE_KIND[s.imageKind]}</span>}
+                {IMAGE_KIND[s.imageKind] && <span className="card__kind" title={IMAGE_KIND[s.imageKind]}>{s.imageKind === 'illustration' ? 'Illustration' : 'Representative'}</span>}
               </span>
               <div>
                 <h3>{s.name}</h3>

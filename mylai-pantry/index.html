@@ -255,11 +255,30 @@
   </div>
 </footer>
 
-<!-- Phone: cart bar once something is in the cart -->
-<button class="cartbar" type="button" data-open-cart data-cartbar hidden>
-  <span><b data-cart-count>0</b> <span data-cart-word>items</span> · <b data-cart-total>₹0</b></span>
-  <span>View cart <span aria-hidden="true">›</span></span>
-</button>
+<!-- ============ STICKY ORDER BAR: appears after the first ADD ============ -->
+<div class="obar-shade" data-obar-shade hidden></div>
+<div class="obar" data-cartbar hidden>
+  <div class="obar__panel" id="obar-panel" data-obar-panel hidden>
+    <div class="wrap">
+      <div class="obar__head">
+        <h2>Your order</h2>
+        <button class="xbtn" type="button" data-obar-close aria-label="Close order list">✕</button>
+      </div>
+      <ul class="obar__list" data-obar-list></ul>
+    </div>
+  </div>
+  <div class="obar__bar">
+    <div class="wrap obar__row">
+      <button class="obar__toggle" type="button" data-obar-toggle aria-expanded="false" aria-controls="obar-panel">
+        <span class="obar__caret" aria-hidden="true"><svg viewBox="0 0 12 8"><path d="M1 7 6 1.5 11 7z"/></svg></span>
+        <span>Your order <span class="obar__n">(<span data-cart-count>0</span>)</span></span>
+      </button>
+      <p class="obar__sub">Subtotal: <b data-obar-sub>₹0</b></p>
+      <button class="btn btn--outline obar__clear" type="button" data-obar-clear hidden>Clear cart</button>
+      <button class="btn btn--red obar__go" type="button" data-obar-continue>Continue</button>
+    </div>
+  </div>
+</div>
 
 <!-- ============ PRODUCT SHEET ============ -->
 <dialog class="sheet" id="product" aria-labelledby="pd-name">

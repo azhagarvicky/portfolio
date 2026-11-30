@@ -152,6 +152,7 @@
     else if (t.dataset.inc) setQty(n, q + 1);
     else setQty(n, q - 1);
     if (drawer.open) renderLines();
+    if (panelOpen) renderPanel();
   });
 
   /* ---------- Inspiration rail (round dish photos) ---------- */
@@ -328,7 +329,11 @@
     $$('[data-cart-total]').forEach((el) => (el.textContent = rupees(sub + del)));
     $('.cartlink').classList.toggle('has', k > 0);
     $('.cartlink').setAttribute('aria-label', k ? `Open cart: ${k} item${k === 1 ? '' : 's'}, ${rupees(sub + del)}` : 'Open cart, empty');
-    $('[data-cartbar]').hidden = k === 0 || drawer.open || sheet.open;
+    const showBar = k > 0 && done.hidden;
+    $('[data-cartbar]').hidden = !showBar || drawer.open;
+    document.body.classList.toggle('has-obar', showBar);
+    $('[data-obar-sub]').textContent = rupees(sub);
+    if (!showBar && panelOpen) setPanel(false);
 
     if (!done.hidden) { $('[data-cart-foot]').hidden = true; return; }
     $('[data-cart-empty]').hidden = k > 0;
@@ -342,6 +347,44 @@
     const gap = SHOP.freeDeliveryAt - sub;
     $('[data-free-hint]').textContent = sub > 0 && gap > 0 ? `Add items worth ${rupees(gap)} more for free delivery` : '';
   }
+
+  /* ---------- Sticky order bar: list opens upward, Continue goes to checkout ---------- */
+  const panel = $('[data-obar-panel]');
+  const shade = $('[data-obar-shade]');
+  const toggleBtn = $('[data-obar-toggle]');
+  let panelOpen = false;
+  function renderPanel() {
+    $('[data-obar-list]').innerHTML = Object.entries(cart).map(([n, q]) => {
+      const p = byN.get(+n);
+      return `<li>
+        <img class="obar__img" src="${img(p.n)}" alt="" width="800" height="800">
+        <div><p class="obar__name">${esc(p.name)}</p><p class="obar__meta">100 g · ${rupees(p.price)} each</p></div>
+        <div class="obar__right"><span class="obar__price">${rupees(p.price * q)}</span><div class="ctl" data-ctl="${p.n}" data-size="sm">${ctl(p, 'sm')}</div></div>
+      </li>`;
+    }).join('') + '<li class="obar__more"><button type="button" class="obar__clear-m" data-obar-clear>Clear cart</button></li>';
+  }
+  function setPanel(open) {
+    panelOpen = open;
+    if (open) renderPanel();
+    panel.hidden = !open;
+    shade.hidden = !open;
+    $$('[data-obar-clear]').forEach((b) => (b.hidden = !open));
+    toggleBtn.setAttribute('aria-expanded', String(open));
+  }
+  toggleBtn.addEventListener('click', () => setPanel(!panelOpen));
+  $('[data-obar-close]').addEventListener('click', () => setPanel(false));
+  shade.addEventListener('click', () => setPanel(false));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && panelOpen) setPanel(false); });
+  $('[data-obar-continue]').addEventListener('click', () => { setPanel(false); openCart(); });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-obar-clear]')) return;
+    const ns = Object.keys(cart).map(Number);
+    cart = {}; save();
+    ns.forEach(refreshControls);
+    setPanel(false);
+    renderCartState();
+    toast('Cart cleared');
+  });
 
   function lock() {
     document.documentElement.classList.toggle('locked', drawer.open || sheet.open);

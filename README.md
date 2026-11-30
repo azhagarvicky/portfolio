@@ -96,7 +96,7 @@ mylai-pantry/images/og.jpg the WhatsApp/social link preview
 - **Prices and products:** edit the `PRODUCTS` list at the top of `script.js` (name, Tamil name, category, price, one-line description).
 - **Where orders go:** put the shop's WhatsApp number in `SHOP.whatsapp` (e.g. `'919876543210'`). While it is
   empty, the order opens WhatsApp and the customer picks the chat to send it to.
-- **Delivery:** `SHOP.freeDeliveryAt` and `SHOP.deliveryFee`. Only Chennai pincodes (600xxx) are accepted.
+- **Delivery:** `SHOP.freeDeliveryAt` and `SHOP.deliveryFee`. Orders are accepted only for the pincodes in `AREAS` in `script.js` (18 Chennai areas); add or remove a line there.
 - The cart lives in the visitor's browser; nothing is charged on the site. Payment is agreed on WhatsApp.
 
 ## Wedding page (Azhagarsamy ❤ Ramila)

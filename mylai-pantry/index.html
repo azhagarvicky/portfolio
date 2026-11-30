@@ -145,7 +145,7 @@
     <div data-reveal>
       <h2 class="title" id="delivery-title">Delivery in Chennai</h2>
       <ul class="ticks">
-        <li>Chennai pincodes only (starting with 600)</li>
+        <li>Only to the <span data-area-count>18</span> areas listed below</li>
         <li><b>Free delivery</b> on orders of <span data-free-at>₹499</span> and above, otherwise <span data-fee>₹40</span></li>
         <li>Delivered in 1–2 days after we confirm</li>
         <li>Pay by UPI or cash on delivery</li>
@@ -162,6 +162,11 @@
     </form>
   </section>
 
+  <section class="wrap areas-sec" aria-labelledby="areas-title">
+    <h3 class="areas__title" id="areas-title" data-reveal>Areas we deliver to</h3>
+    <ul class="areas" data-areas data-reveal></ul>
+  </section>
+
   <!-- FAQ -->
   <section class="wrap sec" id="faq" aria-labelledby="faq-title">
     <h2 class="title" id="faq-title" data-reveal>Frequently asked questions</h2>
@@ -169,6 +174,7 @@
       <details data-reveal><summary>How fresh are the products?</summary><p>Everything is made at home in small batches each week and packed once your order is confirmed.</p></details>
       <details data-reveal><summary>How long do podis and snacks keep?</summary><p>Keep podis and mixes in an airtight jar and use a dry spoon. Snacks and cookies are best within two weeks of opening.</p></details>
       <details data-reveal><summary>Can I order bigger quantities?</summary><p>Yes. Add more than one pack, or write what you need in the order note for functions and gifting.</p></details>
+      <details data-reveal><summary>Which areas do you deliver to?</summary><p>Mylapore, T. Nagar, Adyar, Besant Nagar, Velachery, Anna Nagar and 12 more Chennai areas. Check your pincode in the Delivery section above.</p></details>
       <details data-reveal><summary>How do I pay?</summary><p>After we confirm on WhatsApp, pay by UPI or keep cash ready on delivery.</p></details>
     </div>
   </section>
@@ -269,6 +275,7 @@
           <div class="field">
             <label for="f-pin">Pincode</label>
             <input id="f-pin" name="pincode" inputmode="numeric" maxlength="6" autocomplete="postal-code" required>
+            <small class="area-ok" data-pin-area></small>
             <small class="err"></small>
           </div>
           <div class="field">

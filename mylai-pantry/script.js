@@ -11,6 +11,28 @@
     deliveryFee: 40,     // ₹: charged below that
   };
 
+  // The only pincodes we deliver to: pincode → area name. Add or remove a line to change the delivery area.
+  const AREAS = {
+    '600001': 'Parrys / George Town / Mannady / Sowcarpet',
+    '600004': 'Mylapore / Mandaveli / Santhome',
+    '600017': 'T. Nagar',
+    '600020': 'Adyar / Indira Nagar / Kasturba Nagar',
+    '600028': 'R. A. Puram / Foreshore Estate',
+    '600034': 'Nungambakkam',
+    '600040': 'Anna Nagar / Thirumangalam',
+    '600042': 'Velachery',
+    '600045': 'Tambaram',
+    '600053': 'Ambattur',
+    '600078': 'K. K. Nagar',
+    '600083': 'Ashok Nagar / Jafferkhanpet',
+    '600090': 'Besant Nagar',
+    '600096': 'Perungudi',
+    '600107': 'Koyambedu / Nerkundram',
+    '600116': 'Porur',
+    '600119': 'Sholinganallur / Semmancheri',
+    '600130': 'Navallur / Karapakkam',
+  };
+
   const CATS = [
     { id: 'podi',    name: 'Podis & Masalas',   ta: 'பொடி & மசாலா',      color: '#B8322A', tint: '#F6DFD6' },
     { id: 'mix',     name: 'Instant Mixes',     ta: 'இன்ஸ்டன்ட் மிக்ஸ்', color: '#C98A0E', tint: '#F8EAC4' },
@@ -336,12 +358,12 @@
   const digits = (el) => (el.value = el.value.replace(/\D/g, ''));
   ['#f-phone', '#f-pin', '#pin-input'].forEach((s) => $(s).addEventListener('input', (e) => digits(e.target)));
 
-  const isChennai = (pin) => /^600\d{3}$/.test(pin);
+  const isServed = (pin) => Object.prototype.hasOwnProperty.call(AREAS, pin);
   const CHECKS = {
     name: (v) => (v.trim().length >= 2 ? '' : 'Please enter your name.'),
     phone: (v) => (/^[6-9]\d{9}$/.test(v) ? '' : 'Enter a 10-digit mobile number.'),
     address: (v) => (v.trim().length >= 10 ? '' : 'Please add your full address.'),
-    pincode: (v) => (!/^\d{6}$/.test(v) ? 'Enter a 6-digit pincode.' : isChennai(v) ? '' : 'Sorry, we deliver only in Chennai (600xxx).'),
+    pincode: (v) => (!/^\d{6}$/.test(v) ? 'Enter a 6-digit pincode.' : isServed(v) ? '' : 'Sorry, we don\'t deliver to this pincode yet. See the delivery areas list.'),
   };
   function check(el) {
     const msg = CHECKS[el.name] ? CHECKS[el.name](el.value) : '';
@@ -351,6 +373,12 @@
     el.setAttribute('aria-invalid', String(!!msg));
     return !msg;
   }
+  // Show the area name as soon as a served pincode is typed in the checkout
+  $('#f-pin').addEventListener('input', (e) => {
+    const v = e.target.value;
+    $('[data-pin-area]').textContent = v.length === 6 && isServed(v) ? `✓ ${AREAS[v]}` : '';
+    if (v.length === 6) check(e.target);
+  });
   $$('input[name],textarea[name]', checkout).forEach((el) => el.addEventListener('blur', () => el.value && check(el)));
 
   checkout.addEventListener('submit', (e) => {
@@ -375,7 +403,7 @@
       `*Total: ${rupees(sub + del)}*`, '',
       `Name: ${f.name.value.trim()}`,
       `Mobile: +91 ${f.phone.value}`,
-      `Address: ${f.address.value.trim().replace(/\s*\n\s*/g, ', ')}, Chennai ${f.pincode.value}`,
+      `Address: ${f.address.value.trim().replace(/\s*\n\s*/g, ', ')}, ${AREAS[f.pincode.value]}, Chennai ${f.pincode.value}`,
       `Slot: ${f.slot.value}`,
       f.note.value.trim() ? `Note: ${f.note.value.trim()}` : '',
     ].join('\n').trim();
@@ -413,8 +441,9 @@
     const out = $('[data-pin-out]');
     out.className = 'pin__out';
     if (!/^\d{6}$/.test(v)) { out.textContent = 'Please enter a 6-digit pincode.'; out.classList.add('no'); return; }
-    if (isChennai(v)) { out.textContent = `Yes, we deliver to ${v}.`; out.classList.add('yes'); }
-    else { out.textContent = `Sorry, ${v} is outside Chennai. We deliver to 600xxx pincodes only.`; out.classList.add('no'); }
+    if (isServed(v)) { out.textContent = `Yes, we deliver to ${v} (${AREAS[v]}).`; out.classList.add('yes'); }
+    else { out.textContent = `Sorry, we don't deliver to ${v} yet. We deliver only to the ${Object.keys(AREAS).length} areas listed below.`; out.classList.add('no'); }
+    $$('[data-area]').forEach((el) => el.classList.toggle('hit', el.dataset.area === v));
   });
 
   /* ---------- Toast ---------- */
@@ -432,6 +461,9 @@
   const onScroll = () => filters.classList.toggle('stuck', filters.getBoundingClientRect().top <= 0.5);
   addEventListener('scroll', onScroll, { passive: true });
 
+  $('[data-areas]').innerHTML = Object.entries(AREAS).map(([pin, name]) =>
+    `<li data-area="${pin}"><b>${pin}</b><span>${esc(name)}</span></li>`).join('');
+  $$('[data-area-count]').forEach((el) => (el.textContent = Object.keys(AREAS).length));
   $$('[data-free-at]').forEach((el) => (el.textContent = rupees(SHOP.freeDeliveryAt)));
   $$('[data-fee]').forEach((el) => (el.textContent = rupees(SHOP.deliveryFee)));
   renderGrid();

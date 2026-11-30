@@ -97,6 +97,10 @@ mylai-pantry/images/og.jpg the WhatsApp/social link preview
 - **Where orders go:** put the shop's WhatsApp number in `SHOP.whatsapp` (e.g. `'919876543210'`). While it is
   empty, the order opens WhatsApp and the customer picks the chat to send it to.
 - **Delivery:** `SHOP.freeDeliveryAt` and `SHOP.deliveryFee`. Orders are accepted only for the pincodes in `AREAS` in `script.js` (18 Chennai areas); add or remove a line there.
+- **Current location:** the 📍 in the search bar, "Use my current location" under the pincode checker and in the
+  checkout ask the phone for its location (free browser feature), look up the pincode and street with OpenStreetMap
+  (free, no key), and add a Google Maps link to the WhatsApp order. If location is blocked or off, a pop-up shows how
+  to turn it on. Nothing about the location is stored.
 - The cart lives in the visitor's browser; nothing is charged on the site. Payment is agreed on WhatsApp.
 
 ## Wedding page (Azhagarsamy ❤ Ramila)

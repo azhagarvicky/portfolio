@@ -396,6 +396,7 @@
     renderLines();
     drawer.showModal();
     lock();
+    if (here && here.pin && isServed(here.pin) && !$('#f-pin').value) fillCheckout();
   };
   const closeCart = () => drawer.open && drawer.close();
   drawer.addEventListener('close', lock);
@@ -452,10 +453,11 @@
       `*Total: ${rupees(sub + del)}*`, '',
       `Name: ${f.name.value.trim()}`,
       `Mobile: +91 ${f.phone.value}`,
-      `Address: ${f.address.value.trim().replace(/\s*\n\s*/g, ', ')}, ${AREAS[f.pincode.value]}, Chennai ${f.pincode.value}`,
+      `Address: ${f.address.value.trim().replace(/\s*\n\s*/g, ', ').replace(/[,\s]+$/, '')}, ${AREAS[f.pincode.value]}, Chennai ${f.pincode.value}`,
+      here && (!here.pin || here.pin === f.pincode.value) ? `Map: ${mapLink(here)}` : null,
       `Slot: ${f.slot.value}`,
       f.note.value.trim() ? `Note: ${f.note.value.trim()}` : '',
-    ].join('\n').trim();
+    ].filter((l) => l !== null).join('\n').trim();
 
     const url = `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(msg)}`;
     window.open(url, '_blank', 'noopener');
@@ -475,15 +477,149 @@
   $('[data-new-order]').addEventListener('click', () => {
     done.hidden = true;
     checkout.reset();
+    $('[data-loc-note]').hidden = true;
     renderCartState();
     closeCart();
   });
 
-  /* ---------- Pincode checker (the "Chennai" button in the search bar goes here) ---------- */
-  $('[data-open-pin]').addEventListener('click', () => {
-    $('#delivery').scrollIntoView({ behavior: smooth });
-    setTimeout(() => $('#pin-input').focus({ preventScroll: true }), reduced ? 0 : 500);
+  /* ---------- Current location: phone GPS (free) + OpenStreetMap address lookup (free) ---------- */
+  let here = null; // { lat, lng, pin, line, place } once the customer shares their location
+  const locDlg = $('#locate');
+  const ua = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/.test(ua);
+  const inApp = /Instagram|FBAN|FBAV|FB_IAB|WhatsApp|Line\//.test(ua);
+  let lastSource = null;
+
+  const HELP = {
+    denied: {
+      title: 'Allow location access',
+      text: 'Location is blocked for this website. Turn it on, then tap Try again.',
+      steps: isIOS
+        ? ['Open <b>Settings</b> → <b>Privacy &amp; Security</b> → <b>Location Services</b> and make sure it is <b>On</b>.', 'In the same screen, tap <b>Safari Websites</b> (or <b>Chrome</b>) and choose <b>While Using the App</b>.', 'Come back here and tap <b>Try again</b>.']
+        : isAndroid
+          ? ['Tap the <b>ⓘ</b> or lock icon at the left of the address bar.', 'Tap <b>Permissions</b> → <b>Location</b> → <b>Allow</b>.', 'Tap <b>Try again</b>.']
+          : ['Click the lock icon at the left of the address bar.', 'Set <b>Location</b> to <b>Allow</b>, then reload the page if asked.', 'Click <b>Try again</b>.'],
+    },
+    off: {
+      title: 'Turn on your phone’s location',
+      text: 'We couldn’t get your position. Your device’s location may be switched off.',
+      steps: isIOS
+        ? ['Open <b>Settings</b> → <b>Privacy &amp; Security</b> → <b>Location Services</b>.', 'Switch <b>Location Services</b> on.', 'Come back and tap <b>Try again</b>.']
+        : isAndroid
+          ? ['Swipe down from the top of the screen.', 'Tap <b>Location</b> to turn it on.', 'Tap <b>Try again</b>.']
+          : ['Make sure location is turned on in your computer’s privacy settings.', 'Click <b>Try again</b>, or type your address instead.'],
+    },
+    timeout: { title: 'Still looking for you…', text: 'Finding your location took too long. Move near a window or check your internet, then try again.', steps: [] },
+    unsupported: { title: 'Location isn’t available here', text: 'This browser can’t share your location. Open this page in Chrome or Safari, or type your address.', steps: [] },
+  };
+
+  function locHelp(kind) {
+    const h = HELP[kind];
+    $('[data-loc-title]').textContent = h.title;
+    $('[data-loc-text]').textContent = h.text;
+    $('[data-loc-steps]').innerHTML = h.steps.map((x) => `<li>${x}</li>`).join('');
+    $('[data-loc-inapp]').hidden = !inApp || kind === 'timeout';
+    $('[data-loc-retry]').hidden = kind === 'unsupported';
+    if (!locDlg.open) locDlg.showModal();
+  }
+  $('[data-loc-close]').addEventListener('click', () => locDlg.close());
+  locDlg.addEventListener('click', (e) => { if (e.target === locDlg) locDlg.close(); });
+  $('[data-loc-retry]').addEventListener('click', () => { locDlg.close(); runLocate(lastSource); });
+  $('[data-loc-type]').addEventListener('click', () => {
+    locDlg.close();
+    if (drawer.open) $('#f-addr').focus();
+    else { $('#delivery').scrollIntoView({ behavior: smooth }); setTimeout(() => $('#pin-input').focus({ preventScroll: true }), reduced ? 0 : 500); }
   });
+
+  async function permissionState() {
+    try { return (await navigator.permissions.query({ name: 'geolocation' })).state; } catch { return 'prompt'; }
+  }
+  const getPosition = () => new Promise((res, rej) =>
+    navigator.geolocation.getCurrentPosition(res, rej, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }));
+
+  // Free reverse lookup (OpenStreetMap Nominatim). Light use only: one lookup per tap.
+  async function lookup(lat, lng) {
+    const u = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1&accept-language=en`;
+    const r = await fetch(u, { headers: { Accept: 'application/json' } });
+    if (!r.ok) throw new Error('lookup failed');
+    const a = (await r.json()).address || {};
+    const pin = String(a.postcode || '').replace(/\D/g, '').slice(0, 6);
+    const parts = [a.house_number, a.building, a.road, a.neighbourhood, a.suburb || a.quarter].filter((x) => x && !/^(Ward|Zone)\b/i.test(x));
+    return { pin, line: [...new Set(parts)].join(', '), place: a.suburb || a.neighbourhood || a.quarter || a.city || '' };
+  }
+
+  let locating = false;
+  async function locate(btn) {
+    if (locating) return null;
+    if (!('geolocation' in navigator) || !window.isSecureContext) { locHelp('unsupported'); return null; }
+    if ((await permissionState()) === 'denied') { locHelp('denied'); return null; }
+    locating = true;
+    btn.classList.add('is-busy');
+    btn.setAttribute('aria-busy', 'true');
+    const label = btn.querySelector('[data-loc-label]') || btn.querySelector('span b') || btn.querySelector('span');
+    const was = label ? label.textContent : '';
+    if (label) label.textContent = 'Locating…';
+    try {
+      const pos = await getPosition();
+      const lat = +pos.coords.latitude.toFixed(6);
+      const lng = +pos.coords.longitude.toFixed(6);
+      here = { lat, lng, pin: '', line: '', place: '' };
+      try { Object.assign(here, await lookup(lat, lng)); } catch { /* keep the map pin even if the lookup fails */ }
+      return here;
+    } catch (err) {
+      locHelp(err && err.code === 1 ? 'denied' : err && err.code === 3 ? 'timeout' : 'off');
+      return null;
+    } finally {
+      locating = false;
+      btn.classList.remove('is-busy');
+      btn.removeAttribute('aria-busy');
+      if (label) label.textContent = was;
+    }
+  }
+
+  const mapLink = (h) => `https://maps.google.com/?q=${h.lat},${h.lng}`;
+  const shortArea = (pin) => (AREAS[pin] || '').split(' / ')[0];
+
+  function showHereInHeader() {
+    if (!here) return;
+    $('[data-loc-label]').textContent = (here.pin && isServed(here.pin) ? shortArea(here.pin) : here.place) || 'Your location';
+  }
+
+  // Put the location into the checkout form (pincode, address if empty, note with a map link)
+  function fillCheckout() {
+    if (!here) return;
+    const note = $('[data-loc-note]');
+    const pinEl = $('#f-pin');
+    const addrEl = $('#f-addr');
+    if (here.pin) { pinEl.value = here.pin; pinEl.dispatchEvent(new Event('input')); }
+    if (here.line && !addrEl.value.trim() && (!here.pin || isServed(here.pin))) addrEl.value = here.line + ', ';
+    note.hidden = false;
+    note.classList.toggle('warn', !!here.pin && !isServed(here.pin));
+    note.innerHTML = !here.pin
+      ? `📍 Location added (<a href="${mapLink(here)}" target="_blank" rel="noopener">see on map</a>). Please type your pincode.`
+      : isServed(here.pin)
+        ? `📍 Location added: ${esc(AREAS[here.pin])}, ${here.pin} (<a href="${mapLink(here)}" target="_blank" rel="noopener">see on map</a>). Please add your door number. <span class="osm">Address © OpenStreetMap</span>`
+        : `Your location is in ${here.pin}${here.place ? ' (' + esc(here.place) + ')' : ''}. Sorry, we don't deliver there yet.`;
+    if (here.line) addrEl.focus();
+  }
+
+  async function runLocate(source) {
+    lastSource = source;
+    const btn = $(`[data-locate="${source}"]`);
+    const h = await locate(btn);
+    if (!h) return;
+    showHereInHeader();
+    if (source === 'checkout') { fillCheckout(); return; }
+    if (!h.pin) { toast('Got your location. Please type your pincode.', 3200); return; }
+    const pinIn = $('#pin-input');
+    pinIn.value = h.pin;
+    $('[data-pin]').requestSubmit();
+    toast(isServed(h.pin) ? `We deliver to ${shortArea(h.pin)} (${h.pin})` : `Sorry, we don't deliver to ${h.pin} yet`, 3200);
+  }
+  $$('[data-locate]').forEach((b) => b.addEventListener('click', () => runLocate(b.dataset.locate)));
+
+  /* ---------- Pincode checker ---------- */
   $('[data-pin]').addEventListener('submit', (e) => {
     e.preventDefault();
     const v = $('#pin-input').value;
@@ -497,11 +633,11 @@
   /* ---------- Toast ---------- */
   const toastEl = $('[data-toast]');
   let toastT;
-  function toast(text) {
+  function toast(text, ms = 1600) {
     toastEl.textContent = text;
     toastEl.classList.add('on');
     clearTimeout(toastT);
-    toastT = setTimeout(() => toastEl.classList.remove('on'), 1600);
+    toastT = setTimeout(() => toastEl.classList.remove('on'), ms);
   }
 
   /* ---------- Filters bar gets a shadow once it sticks ---------- */

@@ -202,6 +202,12 @@
   }
   $('[data-chips]').addEventListener('click', (e) => { const b = e.target.closest('[data-chip]'); if (b) pickCat(b.dataset.chip); });
   $('[data-cat-cards]').addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (b) pickCat(b.dataset.cat, true); });
+  // Footer "Shop" column: one link per category
+  $('[data-foot-cats]').innerHTML = CATS.map((c) => `<li><a href="#shop" data-foot-cat="${c.id}">${c.name}</a></li>`).join('');
+  $('[data-foot-cats]').addEventListener('click', (e) => {
+    const a = e.target.closest('[data-foot-cat]');
+    if (a) { e.preventDefault(); activeCat = 'all'; pickCat(a.dataset.footCat, true); }
+  });
   $('[data-under]').addEventListener('click', () => { under80 = !under80; syncChips(); renderGrid(); });
 
   let searchScrolled = false;

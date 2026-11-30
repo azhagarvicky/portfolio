@@ -21,7 +21,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23D7263D'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='800' font-size='16' fill='white'%3EM%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+Tamil:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -33,129 +33,143 @@
   <div class="wrap top__row">
     <a class="logo" href="#" aria-label="Mylai Pantry home">
       <span class="logo__mark" aria-hidden="true">M</span>
-      <span class="logo__word">mylai<b>pantry</b></span>
+      <span class="logo__word">mylai pantry</span>
     </a>
 
-    <button class="loc" type="button" data-open-pin aria-label="Delivery area: Chennai. Check your pincode">
-      <span class="loc__eta">Delivery in 1–2 days</span>
-      <span class="loc__where">Chennai, Tamil Nadu <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
-    </button>
+    <div class="searchbar">
+      <button class="searchbar__loc" type="button" data-open-pin aria-label="Delivery area: Chennai. Check your pincode">
+        <svg class="pin-ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5a6.5 6.5 0 0 0-6.5 6.5c0 4.9 6.5 10.5 6.5 10.5S16.5 12.9 16.5 8A6.5 6.5 0 0 0 10 1.5Zm0 9a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg>
+        <span>Chennai</span>
+        <svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5h10L6 7z"/></svg>
+      </button>
+      <span class="searchbar__div" aria-hidden="true"></span>
+      <label class="searchbar__q">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m16.5 16.5 4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span class="sr">Search products</span>
+        <input type="search" placeholder="Search for podi, snacks or cookies" data-search autocomplete="off">
+      </label>
+    </div>
 
-    <label class="search">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <span class="sr">Search products</span>
-      <input type="search" placeholder="Search &quot;idly podi&quot;" data-search autocomplete="off">
-    </label>
-
-    <button class="cartbtn" type="button" data-open-cart aria-label="Open cart">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L20.5 8H6.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19.5" r="1.5" fill="currentColor"/><circle cx="17" cy="19.5" r="1.5" fill="currentColor"/></svg>
-      <span class="cartbtn__txt" data-cartbtn-txt>My Cart</span>
-    </button>
+    <nav class="top__links" aria-label="Main">
+      <a href="#how">How to order</a>
+      <button class="cartlink" type="button" data-open-cart aria-label="Open cart">
+        Cart <b class="cartlink__n" data-cart-count>0</b>
+      </button>
+    </nav>
   </div>
 </header>
 
 <main>
-  <!-- ============ BANNER ============ -->
-  <section class="wrap banner" aria-label="Welcome">
-    <div class="banner__main">
-      <div class="banner__copy">
-        <p class="banner__kicker">Homemade in Mylapore</p>
-        <h1>Podis, mixes &amp; snacks,<br>fresh from a Chennai kitchen</h1>
-        <p class="banner__sub">28 home recipes in 100 g packs, from ₹50.</p>
-        <a class="btn btn--light" href="#shop">Order now</a>
-      </div>
-      <div class="banner__pics" aria-hidden="true">
-        <img src="images/products/1.webp" alt="" width="640" height="640">
-        <img src="images/products/18.webp" alt="" width="640" height="640">
-        <img src="images/products/27.webp" alt="" width="640" height="640">
-        <img src="images/products/11.webp" alt="" width="640" height="640">
-      </div>
-    </div>
-    <div class="banner__side">
-      <a class="promo promo--green" href="#delivery">
-        <b>Free delivery</b>
-        <span>on orders above <span data-free-at>₹499</span></span>
-        <img src="images/products/16.webp" alt="" width="640" height="640">
-      </a>
-      <a class="promo promo--yellow" href="#how">
-        <b>Order on WhatsApp</b>
-        <span>No app, no sign-up</span>
-        <img src="images/products/5.webp" alt="" width="640" height="640">
-      </a>
-    </div>
-  </section>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../">Home</a><span>/</span><a href="#">Chennai</a><span>/</span><span aria-current="page">Mylai Pantry home foods</span>
+    </nav>
+  </div>
 
-  <!-- ============ CATEGORIES ============ -->
-  <section class="wrap cats" aria-labelledby="cats-title">
-    <h2 class="h2" id="cats-title">Shop by category</h2>
-    <div class="cats__row" data-cat-cards></div>
-  </section>
+  <!-- Tabs, like the order-type row -->
+  <div class="wrap modes" role="list">
+    <a class="mode is-on" href="#shop" role="listitem">
+      <span class="mode__ic"><img src="images/products/18.webp" alt="" width="800" height="800"></span>
+      <span>Order online</span>
+    </a>
+    <a class="mode" href="#how" role="listitem">
+      <span class="mode__ic"><img src="images/products/12.webp" alt="" width="800" height="800"></span>
+      <span>How it works</span>
+    </a>
+    <a class="mode" href="#delivery" role="listitem">
+      <span class="mode__ic"><img src="images/products/22.webp" alt="" width="800" height="800"></span>
+      <span>Delivery areas</span>
+    </a>
+  </div>
 
-  <!-- ============ PRODUCTS ============ -->
-  <section class="shop" id="shop" aria-labelledby="shop-title">
+  <!-- Filters stay at the top while scrolling the products -->
+  <div class="filters">
+    <div class="wrap filters__row" data-chips>
+      <label class="chip chip--select">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M6 10h8M8.5 14h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span class="sr">Sort</span>
+        <select data-sort>
+          <option value="list">Sort: Popular</option>
+          <option value="low">Price: Low to high</option>
+          <option value="high">Price: High to low</option>
+          <option value="az">Name: A to Z</option>
+        </select>
+      </label>
+      <button class="chip" type="button" data-under aria-pressed="false">Under ₹80</button>
+      <!-- category chips are added here by script.js -->
+    </div>
+  </div>
+
+  <!-- Grey band: dishes as round photos -->
+  <section class="band" aria-labelledby="picks-title">
     <div class="wrap">
-      <div class="shop__head">
-        <h2 class="h2" id="shop-title">All products</h2>
-        <label class="sort">
-          <span class="sr">Sort</span>
-          <select data-sort>
-            <option value="list">Relevance</option>
-            <option value="low">Price (low to high)</option>
-            <option value="high">Price (high to low)</option>
-            <option value="az">Name (A to Z)</option>
-          </select>
-        </label>
-      </div>
-
-      <div class="tabs" role="tablist" aria-label="Category" data-chips></div>
-      <p class="results" data-results aria-live="polite"></p>
-      <ul class="grid" data-grid></ul>
-      <div class="empty" data-empty hidden>
-        <p><b>No results</b><br>Try another word, like “murukku” or “podi”.</p>
-        <button class="btn btn--outline" type="button" data-clear>Show all products</button>
+      <h2 class="title" id="picks-title" data-reveal>Inspiration for your first order</h2>
+      <div class="rail">
+        <ul class="picks" data-picks></ul>
+        <button class="rail__next" type="button" data-rail-next aria-label="Scroll for more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </div>
   </section>
 
-  <!-- ============ HOW / DELIVERY / FAQ ============ -->
-  <section class="wrap info" id="how" aria-labelledby="how-title">
-    <h2 class="h2" id="how-title">How ordering works</h2>
-    <ol class="steps">
-      <li><span class="steps__ic" aria-hidden="true">🛒</span><div><b>Add to cart</b><p>Tap ADD on the packs you want.</p></div></li>
-      <li><span class="steps__ic" aria-hidden="true">📍</span><div><b>Enter your address</b><p>Name, phone and Chennai pincode.</p></div></li>
-      <li><span class="steps__ic" aria-hidden="true">💬</span><div><b>Send on WhatsApp</b><p>We confirm, you pay by UPI or cash.</p></div></li>
-    </ol>
+  <!-- Categories as round tiles -->
+  <section class="wrap sec" aria-labelledby="cats-title">
+    <h2 class="title" id="cats-title" data-reveal>Shop by category</h2>
+    <ul class="cats" data-cat-cards></ul>
   </section>
 
-  <section class="wrap info info--split" id="delivery" aria-labelledby="delivery-title">
-    <div class="card-box">
-      <h2 class="h2" id="delivery-title">Delivery</h2>
+  <!-- Product cards -->
+  <section class="wrap sec" id="shop" aria-labelledby="shop-title">
+    <h2 class="title" id="shop-title" data-reveal>Homemade foods delivered in Chennai</h2>
+    <p class="results" data-results aria-live="polite"></p>
+    <ul class="grid" data-grid></ul>
+    <div class="empty" data-empty hidden>
+      <p><b>No matching products</b><br>Try another word, like “murukku” or “podi”.</p>
+      <button class="btn btn--outline" type="button" data-clear>Show all products</button>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="band band--plain" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 class="title" id="how-title" data-reveal>How ordering works</h2>
+      <ol class="steps">
+        <li data-reveal><span class="steps__n">1</span><h3>Add to cart</h3><p>Tap ADD on the packs you want. Every pack is 100 g.</p></li>
+        <li data-reveal style="--d:1"><span class="steps__n">2</span><h3>Enter your address</h3><p>Your name, mobile number and Chennai address with pincode.</p></li>
+        <li data-reveal style="--d:2"><span class="steps__n">3</span><h3>Send on WhatsApp</h3><p>The order opens in WhatsApp. We confirm, and you pay by UPI or cash.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Delivery -->
+  <section class="wrap sec split" id="delivery" aria-labelledby="delivery-title">
+    <div data-reveal>
+      <h2 class="title" id="delivery-title">Delivery in Chennai</h2>
       <ul class="ticks">
-        <li><b>Chennai only</b> (pincodes starting with 600)</li>
-        <li><b>Free</b> on orders of <span data-free-at>₹499</span> and above, otherwise <span data-fee>₹40</span></li>
-        <li>Delivered in <b>1–2 days</b> after we confirm</li>
-        <li>Pay by <b>UPI</b> or <b>cash on delivery</b></li>
+        <li>Chennai pincodes only (starting with 600)</li>
+        <li><b>Free delivery</b> on orders of <span data-free-at>₹499</span> and above, otherwise <span data-fee>₹40</span></li>
+        <li>Delivered in 1–2 days after we confirm</li>
+        <li>Pay by UPI or cash on delivery</li>
       </ul>
     </div>
-    <form class="card-box pin" data-pin novalidate>
+    <form class="pin" data-pin novalidate data-reveal style="--d:1">
       <h3>Check your pincode</h3>
       <div class="pin__row">
         <label class="sr" for="pin-input">Pincode</label>
-        <input id="pin-input" inputmode="numeric" maxlength="6" placeholder="Enter pincode" autocomplete="postal-code">
-        <button class="btn btn--green" type="submit">Check</button>
+        <input id="pin-input" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit pincode" autocomplete="postal-code">
+        <button class="btn btn--red" type="submit">Check</button>
       </div>
       <p class="pin__out" data-pin-out aria-live="polite"></p>
     </form>
   </section>
 
-  <section class="wrap info" id="faq" aria-labelledby="faq-title">
-    <h2 class="h2" id="faq-title">FAQs</h2>
+  <!-- FAQ -->
+  <section class="wrap sec" id="faq" aria-labelledby="faq-title">
+    <h2 class="title" id="faq-title" data-reveal>Frequently asked questions</h2>
     <div class="faq">
-      <details><summary>How fresh are the products?</summary><p>Everything is made at home in small batches each week and packed once your order is confirmed.</p></details>
-      <details><summary>How long do podis and snacks keep?</summary><p>Keep podis and mixes in an airtight jar and use a dry spoon. Snacks and cookies are best within two weeks of opening.</p></details>
-      <details><summary>Can I order bigger quantities?</summary><p>Yes. Add more than one pack, or write what you need in the order note for functions and gifting.</p></details>
-      <details><summary>How do I pay?</summary><p>After we confirm on WhatsApp, pay by UPI or keep cash ready on delivery.</p></details>
-      <details><summary>Are the photos of your products?</summary><p>Not yet. The photos are representative pictures of each dish; real pack photos are coming soon.</p></details>
+      <details data-reveal><summary>How fresh are the products?</summary><p>Everything is made at home in small batches each week and packed once your order is confirmed.</p></details>
+      <details data-reveal><summary>How long do podis and snacks keep?</summary><p>Keep podis and mixes in an airtight jar and use a dry spoon. Snacks and cookies are best within two weeks of opening.</p></details>
+      <details data-reveal><summary>Can I order bigger quantities?</summary><p>Yes. Add more than one pack, or write what you need in the order note for functions and gifting.</p></details>
+      <details data-reveal><summary>How do I pay?</summary><p>After we confirm on WhatsApp, pay by UPI or keep cash ready on delivery.</p></details>
     </div>
   </section>
 </main>
@@ -164,50 +178,40 @@
   <div class="wrap foot__row">
     <a class="logo" href="#" aria-label="Back to top">
       <span class="logo__mark" aria-hidden="true">M</span>
-      <span class="logo__word">mylai<b>pantry</b></span>
+      <span class="logo__word">mylai pantry</span>
     </a>
-    <p>Sample shop website with a placeholder brand name. Made by <a href="../">Azhagar</a>.</p>
-    <p class="foot__credits">Representative photos from Wikimedia Commons, credited on each product. <button type="button" class="linkbtn" data-open-credits>All photo credits</button></p>
+    <p>Homemade in Mylapore, delivered across Chennai.</p>
+    <p class="foot__small">Sample shop website with a placeholder brand name. Made by <a href="../">Azhagar</a>.</p>
   </div>
 </footer>
 
-<!-- Phone: green cart bar once something is in the cart -->
+<!-- Phone: cart bar once something is in the cart -->
 <button class="cartbar" type="button" data-open-cart data-cartbar hidden>
-  <span class="cartbar__l">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L20.5 8H6.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19.5" r="1.5" fill="currentColor"/><circle cx="17" cy="19.5" r="1.5" fill="currentColor"/></svg>
-    <span><b data-cart-count>0</b> <span data-cart-word>items</span><br><b data-cart-total>₹0</b></span>
-  </span>
-  <span class="cartbar__r">View cart <span aria-hidden="true">›</span></span>
+  <span><b data-cart-count>0</b> <span data-cart-word>items</span> · <b data-cart-total>₹0</b></span>
+  <span>View cart <span aria-hidden="true">›</span></span>
 </button>
 
-<!-- ============ PRODUCT SHEET (photo + details) ============ -->
+<!-- ============ PRODUCT SHEET ============ -->
 <dialog class="sheet" id="product" aria-labelledby="pd-name">
   <div class="sheet__inner">
     <button class="xbtn sheet__x" type="button" data-close-product aria-label="Close">✕</button>
     <div class="pd">
-      <figure class="pd__photo">
-        <img data-pd-img src="" alt="" width="640" height="640">
-        <span class="pd__badge">Representative photo</span>
-      </figure>
+      <figure class="pd__photo"><img data-pd-img src="images/products/1.webp" alt="" width="800" height="800"></figure>
       <div class="pd__info">
         <p class="pd__cat" data-pd-cat></p>
         <h2 class="pd__name" id="pd-name" data-pd-name></h2>
         <p class="pd__ta" lang="ta" data-pd-ta></p>
-        <p class="pd__size">100 g</p>
         <div class="pd__buy">
-          <p class="pd__price" data-pd-price></p>
+          <p class="pd__price"><span data-pd-price></span><small>100 g pack · inclusive of all taxes</small></p>
           <div data-pd-ctl></div>
         </div>
-        <div class="pd__about">
-          <h3>About this product</h3>
-          <p data-pd-desc></p>
-          <dl>
-            <div><dt>Pack size</dt><dd>100 g</dd></div>
-            <div><dt>Made in</dt><dd>Mylapore, Chennai</dd></div>
-            <div><dt>Delivery</dt><dd>Chennai, 1–2 days</dd></div>
-          </dl>
-        </div>
-        <p class="pd__credit" data-pd-credit></p>
+        <h3>About this product</h3>
+        <p class="pd__desc" data-pd-desc></p>
+        <dl class="pd__facts">
+          <div><dt>Pack size</dt><dd>100 g</dd></div>
+          <div><dt>Made in</dt><dd>Mylapore, Chennai</dd></div>
+          <div><dt>Delivery</dt><dd>Chennai, 1–2 days</dd></div>
+        </dl>
       </div>
     </div>
     <div class="pd__more">
@@ -221,19 +225,18 @@
 <dialog class="drawer" id="cart" aria-labelledby="cart-title">
   <div class="drawer__inner">
     <div class="drawer__head">
-      <h2 id="cart-title">My Cart</h2>
+      <h2 id="cart-title">Your cart</h2>
       <button class="xbtn" type="button" data-close-cart aria-label="Close cart">✕</button>
     </div>
 
     <div class="drawer__body">
       <div class="cart-empty" data-cart-empty>
         <img src="images/products/11.webp" alt="" width="120" height="120">
-        <p><b>You don't have any items in your cart</b><br>Your favourite podis and snacks are waiting.</p>
-        <button class="btn btn--green" type="button" data-close-cart>Start shopping</button>
+        <p><b>Your cart is empty</b><br>Add some podis and snacks to get started.</p>
+        <button class="btn btn--red" type="button" data-close-cart>Browse products</button>
       </div>
 
       <div class="box" data-items-box hidden>
-        <div class="eta"><span aria-hidden="true">🚚</span><div><b>Delivery in 1–2 days</b><small data-cart-items-n></small></div></div>
         <ul class="lines" data-lines></ul>
       </div>
 
@@ -242,7 +245,7 @@
         <div class="sum__row"><span>Items total</span><span data-subtotal>₹0</span></div>
         <div class="sum__row"><span>Delivery charge</span><span data-delivery>₹0</span></div>
         <p class="sum__hint" data-free-hint></p>
-        <div class="sum__row sum__row--total"><span>Grand total</span><span data-total>₹0</span></div>
+        <div class="sum__row sum__row--total"><span>To pay</span><span data-total>₹0</span></div>
       </div>
 
       <form class="box checkout" id="checkout" data-checkout novalidate hidden>
@@ -299,16 +302,6 @@
         <span class="paybar__r">Place order on WhatsApp <span aria-hidden="true">›</span></span>
       </button>
     </div>
-  </div>
-</dialog>
-
-<!-- ============ PHOTO CREDITS ============ -->
-<dialog class="sheet sheet--sm" id="credits" aria-labelledby="credits-title">
-  <div class="sheet__inner credits">
-    <button class="xbtn sheet__x" type="button" data-close-credits aria-label="Close">✕</button>
-    <h2 id="credits-title">Photo credits</h2>
-    <p>Representative photos from Wikimedia Commons, cropped to squares. Each is used under the licence shown.</p>
-    <ol data-credits-list></ol>
   </div>
 </dialog>
 

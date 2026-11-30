@@ -86,14 +86,13 @@ An online-order website for a friend's home-food kitchen, served at `/mylai-pant
 mylai-pantry/index.html    page text: hero, how to order, delivery, FAQ
 mylai-pantry/script.js     THE SHOP DATA at the top: WhatsApp number, delivery charges, categories, products
 mylai-pantry/style.css     colours, fonts, layout
-mylai-pantry/images/products/<n>.webp  one square photo per product (640×640), numbered as in the price list
+mylai-pantry/images/products/<n>.webp  one square photo per product (800×800), numbered as in the price list
 mylai-pantry/images/og.jpg the WhatsApp/social link preview
 ```
 
-- **Photos:** tapping a product opens it with a large photo. The current photos are representative pictures from
-  Wikimedia Commons (credited on each product and under *All photo credits*). To use a real pack photo, save it
-  as a square `images/products/<n>.webp` and delete that product's line in `CREDITS` in `script.js`.
-
+- **Photos:** one square photo per product in `images/products/<n>.webp` (800×800), numbered as in the price list.
+  Tapping a product opens it large. To change one, replace that file. `PICKS` and `COVER` in `script.js` choose
+  which photos appear in the round "Inspiration" row and on the category tiles.
 - **Prices and products:** edit the `PRODUCTS` list at the top of `script.js` (name, Tamil name, category, price, one-line description).
 - **Where orders go:** put the shop's WhatsApp number in `SHOP.whatsapp` (e.g. `'919876543210'`). While it is
   empty, the order opens WhatsApp and the customer picks the chat to send it to.

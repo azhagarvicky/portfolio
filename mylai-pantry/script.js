@@ -50,39 +50,11 @@
     { n: 27, name: 'Adhirasam',                ta: 'அதிரசம்',                  cat: 'snack',   price: 100, desc: 'Jaggery and rice-flour sweet, soft inside.' },
     { n: 28, name: 'Eggless Plum Cake',        ta: 'முட்டையில்லா பிளம் கேக்',    cat: 'bake',    price: 130, desc: 'Rich, fruity plum cake, fully eggless.' },
   ];
-
-  // Representative photos (images/products/<n>.webp) from Wikimedia Commons: [author, licence, source page].
-  // Replace a file with the real pack photo (square, 640×640) and delete its line here.
-  const CREDITS = {
-    1: ['Booradleyp1', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Idli_Podi.jpg'],
-    2: ['Iammrameez', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Dry_Red_Chilly_%26_Garlic_Chutney.jpg'],
-    3: ['Talupu', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Chutney_Powder_(Chutney_Pudi).jpg'],
-    4: ['Rakesh Origanti', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Plain_Dosa_with_Peanut_Chutney.jpg'],
-    5: ['Pratheepps', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Idly_sambar_vada.JPG'],
-    6: ['Thamizhpparithi Maari', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Aesthetic_Medu_Vadai.jpg'],
-    7: ['Mailz2kumar', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Coconut_Chutney_-_Home_Made.JPG'],
-    8: ['Lathajan25', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Gongura_recipe.jpg'],
-    9: ['Sonja Pauen - Stanhopea', 'CC BY 2.0 de', 'https://commons.wikimedia.org/wiki/File:Murraya_koenigii_leaves_-_curry_leaves.jpg'],
-    10: ['Talupu', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Tamarind_Rice_(Puliyogare).jpg'],
-    11: ['sdnet01', 'CC0', 'https://commons.wikimedia.org/wiki/File:Danish-butter-cookies-1032894.jpg'],
-    12: ['Kanikatwl', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Coconut_cookies-.jpg'],
-    13: ['Biswarup Ganguly', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Salted_Biscuits_-_Kolkata_2011-11-17_7129.JPG'],
-    14: ['H.Janani priya', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Healthy_ragi_cookies.jpg'],
-    15: ['Satyalatha', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Moringa_leaves_powder.jpg'],
-    16: ['Sannidhishetty', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:South_Indian_Mixture.jpg'],
-    17: ['Wikimedia Commons contributor', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Chocolate_brownies_without_table.jpg'],
-    18: ['Thamizhpparithi Maari', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Butter_murukku.jpg'],
-    19: ['Miansari66', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Garam_Masala.JPG'],
-    20: ['Sudhan Ram', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Adai_Dosai_with_Chutney_01.jpg'],
-    21: ['Nithyasrm', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Rasam_powder_picture.JPG'],
-    22: ['Ramesh NG', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Kerala_banana_chips_Upperi_varuthath.jpg'],
-    23: ['Vikram Rajashekar', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Thenkuzhal_Murukku.jpg'],
-    24: ['Keerthiga', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Murukku_or_Chakli.jpg'],
-    25: ['J.P.Lon', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Bombaymix.jpg'],
-    26: ['The Grand Sweets And Snacks', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Corn_Ribbon_Pakoda_The_Grand_Sweets_And_Snacks.jpg'],
-    27: ['Thamizhpparithi Maari', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Aesthetic_Adhirasam.jpg'],
-    28: ['TheMightyGrog', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Traditional_English_Fruitcake_(cropped).jpg'],
-  };
+  // Photos: images/products/<n>.webp, square (800×800), numbered as in the price list above.
+  // Shown as round photos in the "Inspiration" row, in this order:
+  const PICKS = [1, 18, 16, 22, 27, 17, 10, 11, 23, 2];
+  // Photo used for each category's round tile:
+  const COVER = { podi: 1, mix: 20, chutney: 4, bake: 12, snack: 24 };
   /* ============================================================== */
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -91,8 +63,20 @@
   const catOf = (id) => CATS.find((c) => c.id === id);
   const byN = new Map(PRODUCTS.map((p) => [p.n, p]));
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const img = (p) => `images/products/${p.n}.webp`;
+  const img = (n) => `images/products/${n}.webp`;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const smooth = reduced ? 'auto' : 'smooth';
+
+  /* ---------- Scroll reveal: things fade up as they come into view ---------- */
+  const io = 'IntersectionObserver' in window && !reduced
+    ? new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 })
+    : null;
+  function reveal(root = document) {
+    $$('[data-reveal]:not(.in)', root).forEach((el) => (io ? io.observe(el) : el.classList.add('in')));
+  }
+  document.documentElement.classList.add('js');
 
   /* ---------- Cart (kept in this browser) ---------- */
   const KEY = 'mylai-pantry-cart';
@@ -100,16 +84,15 @@
   try { cart = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { cart = {}; }
   for (const k of Object.keys(cart)) if (!byN.has(+k) || !(cart[k] > 0)) delete cart[k];
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch { /* private mode */ } };
-
   const count = () => Object.values(cart).reduce((a, b) => a + b, 0);
   const subtotal = () => Object.entries(cart).reduce((s, [n, q]) => s + byN.get(+n).price * q, 0);
   const deliveryFor = (sub) => (sub === 0 || sub >= SHOP.freeDeliveryAt ? 0 : SHOP.deliveryFee);
 
-  // One ADD button / stepper markup, used on cards, the product sheet and the cart
+  // ADD button or − n + stepper, used on cards, the product sheet and the cart
   function ctl(p, size = '') {
     const q = cart[p.n] || 0;
     return q === 0
-      ? `<button class="add ${size}" type="button" data-add="${p.n}" aria-label="Add ${esc(p.name)} to cart">ADD</button>`
+      ? `<button class="add ${size}" type="button" data-add="${p.n}" aria-label="Add ${esc(p.name)} to cart">ADD<i aria-hidden="true">+</i></button>`
       : `<div class="step ${size}" role="group" aria-label="Quantity of ${esc(p.name)}">
           <button type="button" data-dec="${p.n}" aria-label="One less ${esc(p.name)}">−</button>
           <output>${q}</output>
@@ -125,22 +108,18 @@
     renderCartState();
   }
 
-  // Re-draw every ADD/stepper for product n, keeping keyboard focus where it was
+  // Redraw every control for product n, keeping keyboard focus where it was
   function refreshControls(n) {
-    const active = document.activeElement;
-    const kind = active && (active.dataset.add ? 'add' : active.dataset.inc ? 'inc' : active.dataset.dec ? 'dec' : null);
-    const hadFocus = kind && +(active.dataset.add || active.dataset.inc || active.dataset.dec) === n;
+    const a = document.activeElement;
+    const kind = a && a.dataset ? (a.dataset.add ? 'add' : a.dataset.inc ? 'inc' : a.dataset.dec ? 'dec' : null) : null;
+    const mine = kind && +(a.dataset.add || a.dataset.inc || a.dataset.dec) === n;
     $$(`[data-ctl="${n}"]`).forEach((box) => {
-      const contains = box.contains(active);
+      const had = box.contains(a);
       box.innerHTML = ctl(byN.get(n), box.dataset.size || '');
-      if (hadFocus && contains) {
-        const want = !cart[n] ? '[data-add]' : kind === 'dec' ? '[data-dec]' : '[data-inc]';
-        box.querySelector(want)?.focus();
-      }
+      if (mine && had) box.querySelector(!cart[n] ? '[data-add]' : kind === 'dec' ? '[data-dec]' : '[data-inc]')?.focus();
     });
   }
 
-  // One click handler for every ADD / + / − on the page
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-add],[data-inc],[data-dec]');
     if (!t) return;
@@ -153,109 +132,132 @@
     if (drawer.open) renderLines();
   });
 
-  /* ---------- Category tiles + tabs ---------- */
+  /* ---------- Inspiration rail (round dish photos) ---------- */
+  const picks = $('[data-picks]');
+  picks.innerHTML = PICKS.map((n, i) => {
+    const p = byN.get(n);
+    return `<li data-reveal style="--d:${i % 6}"><button class="pick" type="button" data-open-product="${n}">
+      <span class="pick__img"><img src="${img(n)}" alt="" width="800" height="800" loading="lazy"></span>
+      <span class="pick__name">${esc(p.name)}</span>
+    </button></li>`;
+  }).join('');
+  const railNext = $('[data-rail-next]');
+  const railUpdate = () => {
+    const end = picks.scrollLeft + picks.clientWidth >= picks.scrollWidth - 4;
+    railNext.hidden = end || picks.scrollWidth <= picks.clientWidth + 4;
+  };
+  railNext.addEventListener('click', () => picks.scrollBy({ left: picks.clientWidth * 0.8, behavior: smooth }));
+  picks.addEventListener('scroll', railUpdate, { passive: true });
+  addEventListener('resize', railUpdate);
+
+  /* ---------- Category tiles + chips ---------- */
   let activeCat = 'all';
+  let under80 = false;
   let query = '';
   let sortBy = 'list';
 
-  const coverOf = { podi: 1, mix: 5, chutney: 7, bake: 11, snack: 18 };
-  $('[data-cat-cards]').innerHTML = CATS.map((c) => {
+  $('[data-cat-cards]').innerHTML = CATS.map((c, i) => {
     const k = PRODUCTS.filter((p) => p.cat === c.id).length;
-    return `<button class="cat" type="button" data-cat="${c.id}">
-      <span class="cat__img" style="--t:${c.tint}"><img src="images/products/${coverOf[c.id]}.webp" alt="" width="640" height="640" loading="lazy"></span>
+    return `<li data-reveal style="--d:${i}"><button class="cat" type="button" data-cat="${c.id}">
+      <span class="cat__img"><img src="${img(COVER[c.id])}" alt="" width="800" height="800" loading="lazy"></span>
       <span class="cat__name">${c.name}</span>
-      <span class="cat__n">${k} items</span>
-    </button>`;
+      <span class="cat__n">${k} items · from ${rupees(Math.min(...PRODUCTS.filter((p) => p.cat === c.id).map((p) => p.price)))}</span>
+    </button></li>`;
   }).join('');
 
-  $('[data-chips]').innerHTML = [{ id: 'all', name: 'All' }, ...CATS].map((c) =>
-    `<button class="tab" type="button" role="tab" data-chip="${c.id}" aria-selected="${c.id === activeCat}">${c.name}</button>`).join('');
+  $('[data-chips]').insertAdjacentHTML('beforeend', CATS.map((c) =>
+    `<button class="chip" type="button" data-chip="${c.id}" aria-pressed="false">${c.name}</button>`).join(''));
 
+  function syncChips() {
+    $$('[data-chip]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.chip === activeCat)));
+    $('[data-under]').setAttribute('aria-pressed', String(under80));
+  }
   function pickCat(id, scroll) {
-    activeCat = id;
-    $$('[data-chip]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.chip === id)));
-    $(`[data-chip="${id}"]`)?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduced ? 'auto' : 'smooth' });
+    activeCat = activeCat === id && !scroll ? 'all' : id; // tapping the active chip again clears it
+    syncChips();
     renderGrid();
-    if (scroll) $('#shop').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    if (scroll) $('#shop').scrollIntoView({ behavior: smooth });
   }
   $('[data-chips]').addEventListener('click', (e) => { const b = e.target.closest('[data-chip]'); if (b) pickCat(b.dataset.chip); });
   $('[data-cat-cards]').addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (b) pickCat(b.dataset.cat, true); });
+  $('[data-under]').addEventListener('click', () => { under80 = !under80; syncChips(); renderGrid(); });
 
   let searchScrolled = false;
   $('[data-search]').addEventListener('input', (e) => {
     query = e.target.value.trim().toLowerCase();
-    if (query && activeCat !== 'all') { activeCat = 'all'; $$('[data-chip]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.chip === 'all'))); }
     renderGrid();
-    // Bring the results into view the first time someone types
-    if (query && !searchScrolled) { searchScrolled = true; $('#shop').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); }
+    if (query && !searchScrolled) { searchScrolled = true; $('#shop').scrollIntoView({ behavior: smooth }); }
     if (!query) searchScrolled = false;
   });
   $('[data-sort]').addEventListener('change', (e) => { sortBy = e.target.value; renderGrid(); });
-  $('[data-clear]').addEventListener('click', () => { query = ''; $('[data-search]').value = ''; pickCat('all'); });
+  $('[data-clear]').addEventListener('click', () => {
+    query = ''; $('[data-search]').value = ''; under80 = false; activeCat = 'all'; syncChips(); renderGrid();
+  });
 
-  /* ---------- Product grid ---------- */
+  /* ---------- Product cards ---------- */
   const grid = $('[data-grid]');
 
-  function card(p) {
-    return `<li class="card">
-      <button class="card__open" type="button" data-open-product="${p.n}" aria-label="View ${esc(p.name)} photo and details">
-        <span class="card__img"><img src="${img(p)}" alt="${esc(p.name)}" width="640" height="640" loading="lazy"></span>
+  function card(p, i) {
+    const c = catOf(p.cat);
+    return `<li class="card" data-reveal style="--d:${i % 3}">
+      <button class="card__open" type="button" data-open-product="${p.n}" aria-label="View ${esc(p.name)}">
+        <span class="card__img"><img src="${img(p.n)}" alt="${esc(p.name)}" width="800" height="800" loading="lazy"></span>
+        <span class="card__tag">100 g pack</span>
       </button>
-      <div class="card__body">
-        <p class="card__size">100 g</p>
-        <h3 class="card__name"><button type="button" class="card__link" data-open-product="${p.n}">${esc(p.name)}</button></h3>
-        <p class="card__ta" lang="ta">${p.ta}</p>
-        <div class="card__foot">
-          <p class="price">${rupees(p.price)}</p>
-          <div class="ctl" data-ctl="${p.n}">${ctl(p)}</div>
-        </div>
+      <div class="card__row">
+        <h3 class="card__name"><button type="button" data-open-product="${p.n}">${esc(p.name)}</button></h3>
+        <span class="card__price">${rupees(p.price)}</span>
+      </div>
+      <div class="card__row card__row--mute">
+        <span class="card__cat">${c.name}</span>
+        <span>per 100 g</span>
+      </div>
+      <div class="card__row card__row--foot">
+        <span class="card__ta" lang="ta">${p.ta}</span>
+        <div class="ctl" data-ctl="${p.n}">${ctl(p)}</div>
       </div>
     </li>`;
   }
 
   function renderGrid() {
-    let list = PRODUCTS.filter((p) => activeCat === 'all' || p.cat === activeCat);
+    let list = PRODUCTS.filter((p) => (activeCat === 'all' || p.cat === activeCat) && (!under80 || p.price < 80));
     if (query) list = list.filter((p) => (p.name + ' ' + p.ta + ' ' + p.desc + ' ' + catOf(p.cat).name).toLowerCase().includes(query));
     if (sortBy === 'low') list = [...list].sort((a, b) => a.price - b.price || a.n - b.n);
     if (sortBy === 'high') list = [...list].sort((a, b) => b.price - a.price || a.n - b.n);
     if (sortBy === 'az') list = [...list].sort((a, b) => a.name.localeCompare(b.name));
     grid.innerHTML = list.map(card).join('');
     $('[data-empty]').hidden = list.length > 0;
-    const where = activeCat === 'all' ? '' : ` in ${catOf(activeCat).name}`;
-    $('[data-results]').textContent = list.length ? `${list.length} item${list.length === 1 ? '' : 's'}${where}${query ? ` for “${query}”` : ''}` : '';
+    const bits = [];
+    if (activeCat !== 'all') bits.push(catOf(activeCat).name);
+    if (under80) bits.push('under ₹80');
+    if (query) bits.push(`“${query}”`);
+    $('[data-results]').textContent = `${list.length} product${list.length === 1 ? '' : 's'}${bits.length ? ' · ' + bits.join(' · ') : ''}`;
+    reveal(grid);
   }
 
   /* ---------- Product sheet: big photo + details ---------- */
   const sheet = $('#product');
-  let openN = null;
-
   function openProduct(n) {
     const p = byN.get(n);
-    const c = catOf(p.cat);
-    openN = n;
     const im = $('[data-pd-img]');
-    im.src = img(p);
-    im.alt = `${p.name} (representative photo)`;
-    $('[data-pd-cat]').textContent = c.name;
+    im.src = img(n);
+    im.alt = p.name;
+    $('[data-pd-cat]').textContent = catOf(p.cat).name;
     $('[data-pd-name]').textContent = p.name;
     $('[data-pd-ta]').textContent = p.ta;
-    $('[data-pd-price]').innerHTML = `${rupees(p.price)} <small>(inclusive of all taxes)</small>`;
+    $('[data-pd-price]').textContent = rupees(p.price);
     const box = $('[data-pd-ctl]');
     box.dataset.ctl = n;
     box.dataset.size = 'lg';
     box.innerHTML = ctl(p, 'lg');
     $('[data-pd-desc]').textContent = p.desc;
-    const cr = CREDITS[n];
-    $('[data-pd-credit]').innerHTML = cr
-      ? `Photo: ${esc(cr[0])}, <a href="${cr[2]}" target="_blank" rel="noopener">${esc(cr[1])}, Wikimedia Commons</a>. Representative picture, not the actual pack.`
-      : '';
     const more = PRODUCTS.filter((x) => x.cat === p.cat && x.n !== n).concat(PRODUCTS.filter((x) => x.cat !== p.cat)).slice(0, 8);
     $('[data-pd-more]').innerHTML = more.map((x) => `<li class="mini">
-        <button type="button" class="mini__open" data-open-product="${x.n}" aria-label="View ${esc(x.name)}"><img src="${img(x)}" alt="" width="640" height="640" loading="lazy"></button>
+        <button type="button" class="mini__open" data-open-product="${x.n}" aria-label="View ${esc(x.name)}"><img src="${img(x.n)}" alt="" width="800" height="800" loading="lazy"></button>
         <p class="mini__name">${esc(x.name)}</p>
         <div class="mini__foot"><b>${rupees(x.price)}</b><div class="ctl" data-ctl="${x.n}" data-size="sm">${ctl(x, 'sm')}</div></div>
       </li>`).join('');
-    if (!sheet.open) { sheet.showModal(); lock(true); }
+    if (!sheet.open) { sheet.showModal(); lock(); }
     sheet.querySelector('.sheet__inner').scrollTop = 0;
     $('.sheet__x', sheet).focus();
   }
@@ -266,7 +268,7 @@
   const closeProduct = () => sheet.open && sheet.close();
   $('[data-close-product]').addEventListener('click', closeProduct);
   sheet.addEventListener('click', (e) => { if (e.target === sheet) closeProduct(); });
-  sheet.addEventListener('close', () => { openN = null; lock(false); });
+  sheet.addEventListener('close', lock);
 
   /* ---------- Cart drawer ---------- */
   const drawer = $('#cart');
@@ -278,10 +280,10 @@
     lines.innerHTML = Object.entries(cart).map(([n, q]) => {
       const p = byN.get(+n);
       return `<li class="line">
-        <img class="line__img" src="${img(p)}" alt="" width="640" height="640">
+        <img class="line__img" src="${img(p.n)}" alt="" width="800" height="800">
         <div class="line__info">
           <p class="line__name">${esc(p.name)}</p>
-          <p class="line__size">100 g</p>
+          <p class="line__size">100 g · ${rupees(p.price)}</p>
           <p class="line__price">${rupees(p.price * q)}</p>
         </div>
         <div class="ctl" data-ctl="${p.n}" data-size="sm">${ctl(p, 'sm')}</div>
@@ -296,20 +298,16 @@
     $$('[data-cart-count]').forEach((el) => (el.textContent = k));
     $$('[data-cart-word]').forEach((el) => (el.textContent = k === 1 ? 'item' : 'items'));
     $$('[data-cart-total]').forEach((el) => (el.textContent = rupees(sub + del)));
-    const btn = $('.cartbtn');
-    btn.classList.toggle('has', k > 0);
-    $('[data-cartbtn-txt]').innerHTML = k ? `<b>${k} item${k === 1 ? '' : 's'}</b><span>${rupees(sub + del)}</span>` : 'My Cart';
-    btn.setAttribute('aria-label', k ? `Open cart: ${k} item${k === 1 ? '' : 's'}, ${rupees(sub + del)}` : 'Open cart, empty');
+    $('.cartlink').classList.toggle('has', k > 0);
+    $('.cartlink').setAttribute('aria-label', k ? `Open cart: ${k} item${k === 1 ? '' : 's'}, ${rupees(sub + del)}` : 'Open cart, empty');
     $('[data-cartbar]').hidden = k === 0 || drawer.open || sheet.open;
 
-    if (!done.hidden) { $('[data-cart-foot]').hidden = true; return; } // keep the "sent" screen until a new order starts
+    if (!done.hidden) { $('[data-cart-foot]').hidden = true; return; }
     $('[data-cart-empty]').hidden = k > 0;
     $('[data-items-box]').hidden = k === 0;
     $('[data-sum]').hidden = k === 0;
     checkout.hidden = k === 0;
     $('[data-cart-foot]').hidden = k === 0;
-    $('[data-cart-items-n]').textContent = `${k} item${k === 1 ? '' : 's'}`;
-
     $('[data-subtotal]').textContent = rupees(sub);
     $('[data-delivery]').innerHTML = del ? rupees(del) : `<s>${rupees(SHOP.deliveryFee)}</s> <b class="free">FREE</b>`;
     $$('[data-total]').forEach((el) => (el.textContent = rupees(sub + del)));
@@ -317,8 +315,8 @@
     $('[data-free-hint]').textContent = sub > 0 && gap > 0 ? `Add items worth ${rupees(gap)} more for free delivery` : '';
   }
 
-  function lock(on) {
-    document.documentElement.classList.toggle('locked', on || drawer.open || sheet.open);
+  function lock() {
+    document.documentElement.classList.toggle('locked', drawer.open || sheet.open);
     renderCartState();
   }
   const openCart = () => {
@@ -326,10 +324,10 @@
     if (drawer.open) return;
     renderLines();
     drawer.showModal();
-    lock(true);
+    lock();
   };
   const closeCart = () => drawer.open && drawer.close();
-  drawer.addEventListener('close', () => lock(false));
+  drawer.addEventListener('close', lock);
   drawer.addEventListener('click', (e) => { if (e.target === drawer) closeCart(); });
   $$('[data-open-cart]').forEach((b) => b.addEventListener('click', openCart));
   $$('[data-close-cart]').forEach((b) => b.addEventListener('click', closeCart));
@@ -357,9 +355,8 @@
 
   checkout.addEventListener('submit', (e) => {
     e.preventDefault();
-    const fields = ['name', 'phone', 'address', 'pincode'].map((n) => checkout.elements[n]);
-    const bad = fields.filter((el) => !check(el));
-    if (bad.length) { bad[0].focus(); bad[0].scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' }); return; }
+    const bad = ['name', 'phone', 'address', 'pincode'].map((n) => checkout.elements[n]).filter((el) => !check(el));
+    if (bad.length) { bad[0].focus(); bad[0].scrollIntoView({ block: 'center', behavior: smooth }); return; }
     if (!count()) return;
 
     const f = checkout.elements;
@@ -405,10 +402,10 @@
     closeCart();
   });
 
-  /* ---------- Pincode checker (also the header location button) ---------- */
+  /* ---------- Pincode checker (the "Chennai" button in the search bar goes here) ---------- */
   $('[data-open-pin]').addEventListener('click', () => {
-    $('#delivery').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
-    setTimeout(() => $('#pin-input').focus({ preventScroll: true }), reduced ? 0 : 450);
+    $('#delivery').scrollIntoView({ behavior: smooth });
+    setTimeout(() => $('#pin-input').focus({ preventScroll: true }), reduced ? 0 : 500);
   });
   $('[data-pin]').addEventListener('submit', (e) => {
     e.preventDefault();
@@ -420,16 +417,6 @@
     else { out.textContent = `Sorry, ${v} is outside Chennai. We deliver to 600xxx pincodes only.`; out.classList.add('no'); }
   });
 
-  /* ---------- Photo credits ---------- */
-  const creditsDlg = $('#credits');
-  $('[data-credits-list]').innerHTML = PRODUCTS.map((p) => {
-    const c = CREDITS[p.n];
-    return c ? `<li><b>${esc(p.name)}</b>: ${esc(c[0])}, <a href="${c[2]}" target="_blank" rel="noopener">${esc(c[1])}</a></li>` : '';
-  }).join('');
-  $('[data-open-credits]').addEventListener('click', () => creditsDlg.showModal());
-  $('[data-close-credits]').addEventListener('click', () => creditsDlg.close());
-  creditsDlg.addEventListener('click', (e) => { if (e.target === creditsDlg) creditsDlg.close(); });
-
   /* ---------- Toast ---------- */
   const toastEl = $('[data-toast]');
   let toastT;
@@ -440,13 +427,16 @@
     toastT = setTimeout(() => toastEl.classList.remove('on'), 1600);
   }
 
+  /* ---------- Filters bar gets a shadow once it sticks ---------- */
+  const filters = $('.filters');
+  const onScroll = () => filters.classList.toggle('stuck', filters.getBoundingClientRect().top <= 0.5);
+  addEventListener('scroll', onScroll, { passive: true });
+
   $$('[data-free-at]').forEach((el) => (el.textContent = rupees(SHOP.freeDeliveryAt)));
   $$('[data-fee]').forEach((el) => (el.textContent = rupees(SHOP.deliveryFee)));
-  const top = $('.top');
-  const onScroll = () => top.classList.toggle('scrolled', scrollY > 4);
-  addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
   renderGrid();
   renderCartState();
+  reveal();
+  railUpdate();
+  onScroll();
 })();

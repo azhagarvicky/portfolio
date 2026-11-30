@@ -96,7 +96,7 @@ mylai-pantry/images/og.jpg the WhatsApp/social link preview
 - **Prices and products:** edit the `PRODUCTS` list at the top of `script.js` (name, Tamil name, category, price, one-line description).
 - **Where orders go:** put the shop's WhatsApp number in `SHOP.whatsapp` (e.g. `'919876543210'`). While it is
   empty, the order opens WhatsApp and the customer picks the chat to send it to.
-- **Delivery:** `SHOP.freeDeliveryAt` and `SHOP.deliveryFee`. Orders are accepted only for the pincodes in `AREAS` in `script.js` (18 Chennai areas); add or remove a line there.
+- **Delivery:** `SHOP.freeDeliveryAt` and `SHOP.deliveryFee`. Orders are accepted for every Chennai pincode (600xxx), checked by `isServed` in `script.js`. `AREAS` there only gives friendly area names for common pincodes.
 - **Current location:** the 📍 in the search bar, "Use my current location" under the pincode checker and in the
   checkout ask the phone for its location (free browser feature), look up the pincode and street with OpenStreetMap
   (free, no key), and add a Google Maps link to the WhatsApp order. If location is blocked or off, a pop-up shows how

@@ -11,7 +11,8 @@
     deliveryFee: 40,     // ₹: charged below that
   };
 
-  // The only pincodes we deliver to: pincode → area name. Add or remove a line to change the delivery area.
+  // We deliver to every Chennai pincode (600xxx). This list only gives friendly area names for common pincodes;
+  // any other 600xxx pincode is still accepted and shown as its OpenStreetMap area or simply "Chennai".
   const AREAS = {
     '600001': 'Parrys / George Town / Mannady / Sowcarpet',
     '600004': 'Mylapore / Mandaveli / Santhome',
@@ -408,12 +409,13 @@
   const digits = (el) => (el.value = el.value.replace(/\D/g, ''));
   ['#f-phone', '#f-pin', '#pin-input'].forEach((s) => $(s).addEventListener('input', (e) => digits(e.target)));
 
-  const isServed = (pin) => Object.prototype.hasOwnProperty.call(AREAS, pin);
+  const isServed = (pin) => /^600\d{3}$/.test(pin);
+  const areaName = (pin) => AREAS[pin] || (here && here.pin === pin && here.place) || 'Chennai';
   const CHECKS = {
     name: (v) => (v.trim().length >= 2 ? '' : 'Please enter your name.'),
     phone: (v) => (/^[6-9]\d{9}$/.test(v) ? '' : 'Enter a 10-digit mobile number.'),
     address: (v) => (v.trim().length >= 10 ? '' : 'Please add your full address.'),
-    pincode: (v) => (!/^\d{6}$/.test(v) ? 'Enter a 6-digit pincode.' : isServed(v) ? '' : 'Sorry, we don\'t deliver to this pincode yet.'),
+    pincode: (v) => (!/^\d{6}$/.test(v) ? 'Enter a 6-digit pincode.' : isServed(v) ? '' : 'Sorry, we deliver only within Chennai (pincodes starting with 600).'),
   };
   function check(el) {
     const msg = CHECKS[el.name] ? CHECKS[el.name](el.value) : '';
@@ -426,7 +428,7 @@
   // Show the area name as soon as a served pincode is typed in the checkout
   $('#f-pin').addEventListener('input', (e) => {
     const v = e.target.value;
-    $('[data-pin-area]').textContent = v.length === 6 && isServed(v) ? `✓ ${AREAS[v]}` : '';
+    $('[data-pin-area]').textContent = v.length === 6 && isServed(v) ? `✓ ${areaName(v)}` : '';
     if (v.length === 6) check(e.target);
   });
   $$('input[name],textarea[name]', checkout).forEach((el) => el.addEventListener('blur', () => el.value && check(el)));
@@ -453,7 +455,7 @@
       `*Total: ${rupees(sub + del)}*`, '',
       `Name: ${f.name.value.trim()}`,
       `Mobile: +91 ${f.phone.value}`,
-      `Address: ${f.address.value.trim().replace(/\s*\n\s*/g, ', ').replace(/[,\s]+$/, '')}, ${AREAS[f.pincode.value]}, Chennai ${f.pincode.value}`,
+      `Address: ${f.address.value.trim().replace(/\s*\n\s*/g, ', ').replace(/[,\s]+$/, '')}, ${areaName(f.pincode.value) === 'Chennai' ? '' : areaName(f.pincode.value) + ', '}Chennai ${f.pincode.value}`,
       here && (!here.pin || here.pin === f.pincode.value) ? `Map: ${mapLink(here)}` : null,
       `Slot: ${f.slot.value}`,
       f.note.value.trim() ? `Note: ${f.note.value.trim()}` : '',
@@ -546,7 +548,7 @@
     const a = (await r.json()).address || {};
     const pin = String(a.postcode || '').replace(/\D/g, '').slice(0, 6);
     const parts = [a.house_number, a.building, a.road, a.neighbourhood, a.suburb || a.quarter].filter((x) => x && !/^(Ward|Zone)\b/i.test(x));
-    return { pin, line: [...new Set(parts)].join(', '), place: a.suburb || a.neighbourhood || a.quarter || a.city || '' };
+    return { pin, line: [...new Set(parts)].join(', '), place: [a.neighbourhood, a.suburb, a.quarter].find((x) => x && !/^(Ward|Zone)\b|\bBlock\b/i.test(x)) || '' };
   }
 
   let locating = false;
@@ -579,11 +581,13 @@
   }
 
   const mapLink = (h) => `https://maps.google.com/?q=${h.lat},${h.lng}`;
-  const shortArea = (pin) => (AREAS[pin] || '').split(' / ')[0];
+  const shortArea = (pin) => areaName(pin).split(' / ')[0];
 
   function showHereInHeader() {
     if (!here) return;
-    $('[data-loc-label]').textContent = (here.pin && isServed(here.pin) ? shortArea(here.pin) : here.place) || 'Your location';
+    $('[data-loc-label]').textContent = here.pin && isServed(here.pin)
+      ? (areaName(here.pin) === 'Chennai' ? `Chennai ${here.pin}` : shortArea(here.pin))
+      : here.place || here.pin || 'Your location';
   }
 
   // Put the location into the checkout form (pincode, address if empty, note with a map link)
@@ -599,8 +603,8 @@
     note.innerHTML = !here.pin
       ? `📍 Location added (<a href="${mapLink(here)}" target="_blank" rel="noopener">see on map</a>). Please type your pincode.`
       : isServed(here.pin)
-        ? `📍 Location added: ${esc(AREAS[here.pin])}, ${here.pin} (<a href="${mapLink(here)}" target="_blank" rel="noopener">see on map</a>). Please add your door number. <span class="osm">Address © OpenStreetMap</span>`
-        : `Your location is in ${here.pin}${here.place ? ' (' + esc(here.place) + ')' : ''}. Sorry, we don't deliver there yet.`;
+        ? `📍 Location added: ${esc(areaName(here.pin))}, ${here.pin} (<a href="${mapLink(here)}" target="_blank" rel="noopener">see on map</a>). Please add your door number. <span class="osm">Address © OpenStreetMap</span>`
+        : `Your location is in ${here.pin}${here.place ? ' (' + esc(here.place) + ')' : ''}. Sorry, we deliver only within Chennai.`;
     if (here.line) addrEl.focus();
   }
 
@@ -615,7 +619,7 @@
     const pinIn = $('#pin-input');
     pinIn.value = h.pin;
     $('[data-pin]').requestSubmit();
-    toast(isServed(h.pin) ? `We deliver to ${shortArea(h.pin)} (${h.pin})` : `Sorry, we don't deliver to ${h.pin} yet`, 3200);
+    toast(isServed(h.pin) ? `Yes, we deliver to ${h.pin}${areaName(h.pin) === 'Chennai' ? '' : ' (' + shortArea(h.pin) + ')'}` : `Sorry, we deliver only within Chennai (${h.pin} is outside)`, 3200);
   }
   $$('[data-locate]').forEach((b) => b.addEventListener('click', () => runLocate(b.dataset.locate)));
 
@@ -626,8 +630,8 @@
     const out = $('[data-pin-out]');
     out.className = 'pin__out';
     if (!/^\d{6}$/.test(v)) { out.textContent = 'Please enter a 6-digit pincode.'; out.classList.add('no'); return; }
-    if (isServed(v)) { out.textContent = `Yes, we deliver to ${v} (${AREAS[v]}).`; out.classList.add('yes'); }
-    else { out.textContent = `Sorry, we don't deliver to ${v} yet. We deliver only to selected Chennai areas.`; out.classList.add('no'); }
+    if (isServed(v)) { out.textContent = `Yes, we deliver to ${v}${areaName(v) === 'Chennai' ? '' : ' (' + areaName(v) + ')'}.`; out.classList.add('yes'); }
+    else { out.textContent = `Sorry, ${v} is outside Chennai. We deliver to pincodes starting with 600.`; out.classList.add('no'); }
   });
 
   /* ---------- Toast ---------- */

@@ -39,5 +39,9 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      # GitHub's artifact list can lag a moment behind the upload; without this pause
+      # the deploy step sometimes finds no artifact and fails
+      - name: Wait for the upload to register
+        run: sleep 15
       - id: deployment
         uses: actions/deploy-pages@v4

@@ -363,7 +363,7 @@
     name: (v) => (v.trim().length >= 2 ? '' : 'Please enter your name.'),
     phone: (v) => (/^[6-9]\d{9}$/.test(v) ? '' : 'Enter a 10-digit mobile number.'),
     address: (v) => (v.trim().length >= 10 ? '' : 'Please add your full address.'),
-    pincode: (v) => (!/^\d{6}$/.test(v) ? 'Enter a 6-digit pincode.' : isServed(v) ? '' : 'Sorry, we don\'t deliver to this pincode yet. See the delivery areas list.'),
+    pincode: (v) => (!/^\d{6}$/.test(v) ? 'Enter a 6-digit pincode.' : isServed(v) ? '' : 'Sorry, we don\'t deliver to this pincode yet.'),
   };
   function check(el) {
     const msg = CHECKS[el.name] ? CHECKS[el.name](el.value) : '';
@@ -442,8 +442,7 @@
     out.className = 'pin__out';
     if (!/^\d{6}$/.test(v)) { out.textContent = 'Please enter a 6-digit pincode.'; out.classList.add('no'); return; }
     if (isServed(v)) { out.textContent = `Yes, we deliver to ${v} (${AREAS[v]}).`; out.classList.add('yes'); }
-    else { out.textContent = `Sorry, we don't deliver to ${v} yet. We deliver only to the ${Object.keys(AREAS).length} areas listed below.`; out.classList.add('no'); }
-    $$('[data-area]').forEach((el) => el.classList.toggle('hit', el.dataset.area === v));
+    else { out.textContent = `Sorry, we don't deliver to ${v} yet. We deliver only to selected Chennai areas.`; out.classList.add('no'); }
   });
 
   /* ---------- Toast ---------- */
@@ -461,9 +460,6 @@
   const onScroll = () => filters.classList.toggle('stuck', filters.getBoundingClientRect().top <= 0.5);
   addEventListener('scroll', onScroll, { passive: true });
 
-  $('[data-areas]').innerHTML = Object.entries(AREAS).map(([pin, name]) =>
-    `<li data-area="${pin}"><b>${pin}</b><span>${esc(name)}</span></li>`).join('');
-  $$('[data-area-count]').forEach((el) => (el.textContent = Object.keys(AREAS).length));
   $$('[data-free-at]').forEach((el) => (el.textContent = rupees(SHOP.freeDeliveryAt)));
   $$('[data-fee]').forEach((el) => (el.textContent = rupees(SHOP.deliveryFee)));
   renderGrid();

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tracker · Project &amp; task tracker by Azhagar</title>
+  <meta name="description" content="A Jira-style project and task tracker: board, list and dashboard views, subtasks, blockers with follow-up dates, and an activity log. Vibe-coded by Azhagar.">
+  <meta name="theme-color" content="#0B1220">
+  <link rel="canonical" href="https://azhagar.com/tracker/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://azhagar.com/tracker/">
+  <meta property="og:title" content="Tracker · Project &amp; task tracker">
+  <meta property="og:description" content="Board, list and dashboard views, subtasks, blockers and follow-ups, in one page.">
+  <meta property="og:image" content="https://azhagar.com/tracker/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://azhagar.com/tracker/og.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232F6BFF'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Tracker home">
+    <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8.5"/></svg></span>
+    <span class="brand__name">Tracker</span>
+  </a>
+  <label class="project-pick">
+    <span class="sr">Project</span>
+    <select id="projectPick"></select>
+  </label>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+    <input id="search" type="search" placeholder="Search issues" aria-label="Search issues" autocomplete="off">
+    <kbd>/</kbd>
+  </div>
+  <button class="btn btn--primary" id="createBtn" type="button"><span aria-hidden="true">+</span> Create</button>
+  <a class="back" href="../" title="Back to azhagar.com">← azhagar.com</a>
+</header>
+
+<div class="shell">
+  <nav class="side" aria-label="Views">
+    <p class="side__project"><span class="avatar avatar--sq" id="projAvatar">PW</span><span><strong id="projName">Product work</strong><small id="projKey">Software project</small></span></p>
+    <button class="side__item" data-view="board" type="button"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="5" height="16" rx="1.5"/><rect x="9.5" y="4" width="5" height="11" rx="1.5"/><rect x="15.5" y="4" width="5" height="7" rx="1.5"/></svg><span>Board</span></button>
+    <button class="side__item" data-view="list" type="button"><svg viewBox="0 0 24 24"><path d="M8 6.5h12M8 12h12M8 17.5h12"/><circle cx="4.5" cy="6.5" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17.5" r="1"/></svg><span>List</span></button>
+    <button class="side__item" data-view="dash" type="button"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Dashboard</span></button>
+    <hr>
+    <button class="side__item" id="newProject" type="button"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>New project</span></button>
+    <button class="side__item" id="exportBtn" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg><span>Export JSON</span></button>
+    <label class="side__item" tabindex="0"><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 19.5h14"/></svg><span>Import JSON</span><input id="importFile" type="file" accept="application/json" hidden></label>
+    <button class="side__item" id="resetBtn" type="button"><svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v3.7h3.7"/></svg><span>Reset sample data</span></button>
+    <p class="side__note">Saved in this browser only. Export to back up or move to another device.</p>
+  </nav>
+
+  <main class="main">
+    <div class="crumbs"><span>Projects</span> / <span id="crumbProj">Product work</span></div>
+    <div class="titlebar">
+      <h1 id="viewTitle">Board</h1>
+      <div class="filters">
+        <div class="people" id="people" aria-label="Filter by assignee"></div>
+        <select id="fType" aria-label="Type"><option value="">All types</option></select>
+        <select id="fPriority" aria-label="Priority"><option value="">All priorities</option></select>
+        <button class="chip" id="fBlocked" type="button" aria-pressed="false">⚑ Blocked</button>
+        <button class="chip" id="fOverdue" type="button" aria-pressed="false">Overdue</button>
+        <button class="chip" id="fMine" type="button" aria-pressed="false">Only subtasks</button>
+        <button class="link" id="clearF" type="button" hidden>Clear filters</button>
+      </div>
+    </div>
+
+    <section id="board" class="board" aria-label="Board"></section>
+    <section id="list" class="list" aria-label="List" hidden></section>
+    <section id="dash" class="dash" aria-label="Dashboard" hidden></section>
+  </main>
+</div>
+
+<!-- Issue detail -->
+<dialog id="issue" class="issue" aria-labelledby="issueTitle"></dialog>
+
+<!-- Create issue -->
+<dialog id="create" class="modal" aria-labelledby="createTitle">
+  <form method="dialog" id="createForm">
+    <h2 id="createTitle">Create issue</h2>
+    <label>Summary <input name="title" required autocomplete="off" placeholder="What needs to be done?"></label>
+    <div class="grid2">
+      <label>Type <select name="type"></select></label>
+      <label>Priority <select name="priority"></select></label>
+      <label>Assignee <input name="assignee" list="assignees" autocomplete="off" placeholder="Name or team"></label>
+      <label>Status <select name="status"></select></label>
+      <label>Start date <input name="start" type="date"></label>
+      <label>Due date <input name="due" type="date"></label>
+    </div>
+    <label>Description <textarea name="description" rows="3"></textarea></label>
+    <div class="modal__foot">
+      <button class="btn" value="cancel" formnovalidate>Cancel</button>
+      <button class="btn btn--primary" value="ok">Create</button>
+    </div>
+  </form>
+</dialog>
+<datalist id="assignees"></datalist>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

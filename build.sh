@@ -22,7 +22,7 @@ COMMIT="$(git -C "$ROOT" rev-parse --short HEAD)"
 
 # Every page on the site, as a path under the domain. Add new pages here.
 # Plain HTML/CSS/JS project pages, copied as they are.
-STATIC_PAGES=("mylai-pantry/")
+STATIC_PAGES=("mylai-pantry/" "tracker/")
 PAGES=("" "aruvi-ice-cream/" "${STATIC_PAGES[@]}")
 # Personal pages: shared by link only, so they stay out of the sitemap and carry
 # noindex in production too (it is written into their own index.html).

@@ -153,19 +153,49 @@
   }
 
   // ---------- render: board ----------
+  // A parent card's subtask breakdown: coloured bar, counts, and each subtask with its status
+  function subSummary(it, k) {
+    const n = s => k.filter(x => x.status === s).length;
+    const done = n('done'), pending = k.length - done;
+    const blocked = k.filter(x => x.blockers.some(b => b.status === 'Open')).length;
+    const pct = Math.round(done / k.length * 100);
+    const seg = STATUSES.slice().reverse().map(s => n(s.id) ? `<i class="seg--${s.id}" style="width:${n(s.id) / k.length * 100}%" title="${s.name}: ${n(s.id)}"></i>` : '').join('');
+    const cnt = (cls, num, label) => num ? `<span class="cnt cnt--${cls}">${num} ${label}</span>` : '';
+    return `<div class="subsum">
+      <div class="subsum__head"><span>${k.length} subtask${k.length > 1 ? 's' : ''}</span><b>${pct}% done</b></div>
+      <div class="segbar">${seg}</div>
+      <div class="subsum__counts">
+        ${cnt('done', done, 'done')}${cnt('pending', pending, 'pending')}${cnt('blocked', blocked, 'blocked')}
+      </div>
+      <ul class="sublist">${k.map(s => {
+        const sb = s.blockers.some(b => b.status === 'Open');
+        return `<li data-sub="${s.id}" class="${s.status === 'done' ? 'is-done' : ''}" title="Open ${esc(s.key)}">
+          <i class="dot dot--${s.status}" aria-hidden="true"></i>
+          <span class="sublist__name">${esc(s.title || 'Untitled')}</span>
+          ${sb ? '<span class="pill flag" title="Blocked">⚑</span>' : ''}
+          <span class="pill st--${s.status}">${statusName(s.status)}</span>
+        </li>`;
+      }).join('')}</ul>
+    </div>`;
+  }
+
   function cardHTML(it) {
     const parent = it.parentId ? byId(it.parentId) : null;
-    const pr = progress(it), b = openBlocks(it);
-    return `<div class="card" data-id="${it.id}" tabindex="0" role="button" aria-label="${esc(it.key + ' ' + it.title)}">
+    const b = openBlocks(it), k = kids(it);
+    const health = k.length && k.every(x => x.status === 'done') ? 'is-complete' : b ? 'is-blocked' : '';
+    return `<div class="card ${health}" data-id="${it.id}" tabindex="0" role="button" aria-label="${esc(it.key + ' ' + it.title)}">
       ${parent ? `<span class="card__parent">↳ ${esc(parent.key)} ${esc(parent.title)}</span>` : ''}
       <span class="card__title">${esc(it.title || 'Untitled')}</span>
-      ${pr !== null ? `<div class="bar"><i style="width:${pr}%"></i></div><p class="bar__txt">${kids(it).filter(k => k.status === 'done').length}/${kids(it).length} subtasks done</p>` : ''}
-      <span class="card__tags">${b ? `<span class="pill flag">⚑ ${b} blocker${b > 1 ? 's' : ''}</span>` : ''}${isLate(it) ? '<span class="pill late">Overdue</span>' : ''}</span>
+      ${k.length ? subSummary(it, k) : ''}
+      <span class="card__tags">${b ? `<span class="pill flag">⚑ ${b} open blocker${b > 1 ? 's' : ''}</span>` : ''}${isLate(it) ? '<span class="pill late">Overdue</span>' : ''}</span>
       <span class="card__foot">${typeIcon(it.type)}<span class="key">${esc(it.key)}</span>${it.due ? `<span class="card__due ${isLate(it) ? 'is-late' : ''}">${fmtDate(it.due)}</span>` : ''}${prioIcon(it.priority)}${avatar(it.assignee)}</span>
     </div>`;
   }
   function renderBoard() {
-    const v = visible();
+    // Subtasks appear inside their parent's card. They get a card of their own only when
+    // "Only subtasks" is on, or when a filter keeps the subtask but hides its parent.
+    const all = visible(), ids = new Set(all.map(i => i.id));
+    const v = all.filter(i => !i.parentId || F.subs || !ids.has(i.parentId));
     $('#board').innerHTML = STATUSES.map(s => {
       const items = v.filter(i => i.status === s.id);
       return `<div class="col" data-status="${s.id}">
@@ -446,7 +476,7 @@
   });
   $('#board').addEventListener('pointerdown', e => {
     const c = e.target.closest('.card'); if (!c || e.button > 0) return;
-    drag = { card: c, id: c.dataset.id, x: e.clientX, y: e.clientY, on: false, armed: e.pointerType !== 'touch', pid: e.pointerId };
+    drag = { card: c, id: c.dataset.id, open: e.target.closest('[data-sub]')?.dataset.sub || c.dataset.id, x: e.clientX, y: e.clientY, on: false, armed: e.pointerType !== 'touch', pid: e.pointerId };
     if (!drag.armed) drag.timer = setTimeout(() => { if (drag) { drag.armed = true; navigator.vibrate?.(15); start(e.clientX, e.clientY); } }, 280);
   });
   function start(x, y) {
@@ -478,7 +508,7 @@
     if (!drag || (e && e.pointerId !== drag.pid)) return;
     clearTimeout(drag.timer);
     const d = drag; drag = null;
-    if (!d.on) { if (!cancel) openIssue(d.id); return; }
+    if (!d.on) { if (!cancel) openIssue(d.open); return; }
     d.ghost.remove(); d.card.classList.remove('is-dragging'); $$('.col').forEach(c => c.classList.remove('is-over'));
     if (!cancel && d.over) {
       const it = byId(d.id), s = d.over.dataset.status;

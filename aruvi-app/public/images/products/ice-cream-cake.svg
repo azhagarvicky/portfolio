@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Illustration of a chocolate ice cream cake with cream swirls and a cherry</title>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="70%">
+      <stop offset="0" stop-color="#FBF4E8"/>
+      <stop offset="1" stop-color="#EFE3D0"/>
+    </radialGradient>
+    <linearGradient id="sponge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6B3A2A"/>
+      <stop offset="1" stop-color="#4A2519"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFDF8"/>
+      <stop offset="1" stop-color="#F1E6D4"/>
+    </linearGradient>
+    <linearGradient id="cherry" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A3283A"/>
+      <stop offset="1" stop-color="#6E1726"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <!-- plate -->
+  <ellipse cx="200" cy="318" rx="138" ry="22" fill="#E2D2BA"/>
+  <ellipse cx="200" cy="312" rx="132" ry="18" fill="#FBF6EE" stroke="#C9A76C" stroke-width="1.5"/>
+  <!-- cake body -->
+  <path d="M96 196h208v104c0 12-46.6 20-104 20S96 312 96 300z" fill="url(#sponge)"/>
+  <!-- cream layer band -->
+  <path d="M96 246c0 8 46.6 14 104 14s104-6 104-14v12c0 8-46.6 14-104 14s-104-6-104-14z" fill="url(#cream)" opacity=".95"/>
+  <!-- top -->
+  <ellipse cx="200" cy="196" rx="104" ry="22" fill="#5A2D20"/>
+  <!-- chocolate drip -->
+  <path d="M96 196c0 12 8 16 12 30 3 10 12 10 14-2 3-14 10-18 18-10 6 6 6 22 14 22s9-16 14-22 14-4 18 6 2 26 12 26 10-16 14-26 12-12 18-2 4 18 12 18 10-12 14-20 10-8 16 0 4 16 12 14 6-14 8-24 6-10 8-12V196c0 12-46.6 22-104 22S96 208 96 196z" fill="#3E1E14"/>
+  <!-- cream swirls -->
+  <g fill="url(#cream)" stroke="#E4D3B8" stroke-width="1">
+    <path d="M130 186c-8 0-12-6-8-12 3-5 10-6 14-3 1-6 8-9 13-5 4 3 4 9 0 12 3 5-2 9-7 8z"/>
+    <path d="M178 178c-8 0-12-6-8-12 3-5 10-6 14-3 1-6 8-9 13-5 4 3 4 9 0 12 3 5-2 9-7 8z"/>
+    <path d="M226 178c-8 0-12-6-8-12 3-5 10-6 14-3 1-6 8-9 13-5 4 3 4 9 0 12 3 5-2 9-7 8z"/>
+    <path d="M268 186c-8 0-12-6-8-12 3-5 10-6 14-3 1-6 8-9 13-5 4 3 4 9 0 12 3 5-2 9-7 8z"/>
+  </g>
+  <!-- cherry -->
+  <path d="M206 120c6 10 6 22 1 34" fill="none" stroke="#6B4A2A" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="200" cy="160" r="16" fill="url(#cherry)"/>
+  <ellipse cx="194" cy="154" rx="4" ry="3" fill="#fff" opacity=".55"/>
+  <!-- gold flakes -->
+  <g fill="#C9A76C">
+    <rect x="150" y="196" width="5" height="3" rx="1" transform="rotate(20 152 197)"/>
+    <rect x="246" y="198" width="5" height="3" rx="1" transform="rotate(-25 248 199)"/>
+    <rect x="184" y="204" width="4" height="3" rx="1" transform="rotate(10 186 205)"/>
+    <rect x="222" y="190" width="4" height="3" rx="1" transform="rotate(-10 224 191)"/>
+  </g>
+</svg>

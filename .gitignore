@@ -2,4 +2,10 @@
 .claude/
 dist/
 media-src/
+.tools/
+aruvi-app/node_modules/
+aruvi-app/dist/
+aruvi-app/dist-ssr/
+aruvi-app/src/content.generated.json
+private/
 promo/frames/

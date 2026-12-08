@@ -23,11 +23,25 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: aruvi-app/.nvmrc
+          cache: npm
+          cache-dependency-path: aruvi-app/package-lock.json
+      - name: Build the Aruvi React app (content from SQLite)
+        working-directory: aruvi-app
+        run: |
+          npm ci
+          npm run build
       - name: Build UAT
         run: bash build.sh uat _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      # GitHub's artifact list can lag a moment behind the upload; without this pause
+      # the deploy step sometimes finds no artifact and fails
+      - name: Wait for the upload to register
+        run: sleep 15
       - id: deployment
         uses: actions/deploy-pages@v4

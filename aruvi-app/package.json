@@ -1,0 +1,27 @@
+{
+  "name": "aruvi-ice-cream",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Aruvi Ice Cream & Aari Works page: food-delivery style React app (styles in src/index.css on Tailwind CSS), content in SQLite, pre-rendered at build time.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "db:reset": "node scripts/db-reset.mjs",
+    "content": "node scripts/export-content.mjs",
+    "dev": "npm run content && vite",
+    "build": "npm run content && vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.0"
+  }
+}

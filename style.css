@@ -1041,6 +1041,86 @@ button { font: inherit; color: inherit; }
 }
 .footer__bar a { text-decoration: none; color: var(--paper); }
 
+/* Link columns */
+.footer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)) minmax(0, 1.35fr);
+  gap: 40px 32px;
+  padding: clamp(44px, 6vw, 72px) var(--gutter) clamp(40px, 5vw, 60px);
+  border-top: 1px solid var(--line);
+}
+.footer__logo { font-weight: 900; font-stretch: 80%; font-size: 28px; letter-spacing: -.01em; text-transform: uppercase; text-decoration: none; color: var(--paper); }
+.footer__logo sup { font-size: .4em; font-weight: 500; }
+.footer__tag { max-width: 34ch; margin: 14px 0 18px; font-size: 15px; line-height: 1.5; color: var(--mute); }
+.footer__mail { font: 400 italic 22px/1.2 var(--serif); color: var(--paper); text-decoration: none; border-bottom: 1px solid var(--line); transition: border-color .3s, color .3s; overflow-wrap: anywhere; }
+.footer__mail:hover { color: var(--lav); border-color: var(--lav); }
+.footer__head { margin: 0 0 16px; font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--lav); }
+.footer__col ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.footer__col a { color: var(--paper); text-decoration: none; font-size: 15px; line-height: 1.35; opacity: .82; transition: opacity .25s, color .25s; }
+.footer__col a:hover { opacity: 1; color: var(--lav); }
+
+/* Wedding button: opens the secret-code gate */
+.wed-cta {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px;
+  width: 100%; padding: 14px 16px;
+  border: 1px solid rgba(179, 164, 255, .35); border-radius: 18px;
+  background: linear-gradient(135deg, rgba(179, 164, 255, .12), rgba(255, 140, 160, .07));
+  color: var(--paper); text-align: left; font: inherit;
+  transition: border-color .35s, background-color .35s, transform .35s var(--ease);
+}
+.wed-cta:hover { border-color: var(--lav); transform: translateY(-2px); }
+.wed-cta:focus-visible { outline: 2px solid var(--lav); outline-offset: 3px; }
+.wed-cta__icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: rgba(239, 235, 247, .08); color: var(--lav); }
+.wed-cta__icon svg { width: 20px; height: 20px; }
+.wed-cta__text { display: grid; gap: 5px; }
+.wed-cta__title { font: 400 italic 26px/1 var(--serif); }
+.wed-cta__sub { font: 500 10.5px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.wed-cta__arrow { font-style: normal; color: var(--lav); transition: transform .4s var(--ease); }
+.wed-cta:hover .wed-cta__arrow { transform: translate(3px, -3px); }
+
+@media (max-width: 1024px) {
+  .footer__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .footer__brand, .footer__private { grid-column: 1 / -1; }
+  .footer__private { max-width: 420px; }
+}
+@media (max-width: 600px) {
+  .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 20px; }
+  .footer__private { max-width: none; }
+}
+
+/* ---------- WEDDING GATE (shares the projects panel look) ---------- */
+.gate { width: min(480px, calc(100vw - 32px)); }
+.gate__title { margin: 18px 0 10px; font-weight: 900; font-stretch: 62%; font-size: clamp(40px, 9vw, 60px); line-height: .9; text-transform: uppercase; }
+.gate__title em { font: 400 italic .78em/1 var(--serif); text-transform: none; color: var(--lav); }
+.gate__lede { margin: 0 0 22px; font-size: 15px; line-height: 1.5; color: var(--mute); }
+.gate__field { display: grid; gap: 10px; }
+.gate__label { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--lav); }
+.gate__input {
+  width: 100%; padding: 15px 18px;
+  border: 1px solid var(--line); border-radius: 14px;
+  background: var(--ink-3); color: var(--paper);
+  font: 500 20px/1.2 var(--mono); letter-spacing: .22em;
+  cursor: text !important;
+  transition: border-color .25s, box-shadow .25s;
+}
+.gate__input::placeholder { color: rgba(142, 136, 164, .6); letter-spacing: .08em; font-size: 16px; }
+.gate__input:focus { outline: none; border-color: var(--lav); box-shadow: 0 0 0 4px rgba(179, 164, 255, .18); }
+.gate__input.is-wrong { border-color: var(--rec); animation: gate-shake .42s; }
+@keyframes gate-shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+.gate__error { margin: 10px 0 0; font-size: 14px; color: #FF8A80; }
+.gate__go {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; min-height: 54px; margin-top: 18px;
+  border: 0; border-radius: 999px;
+  background: var(--paper); color: var(--ink);
+  font: 500 13px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+  transition: background-color .3s, transform .3s var(--ease);
+}
+.gate__go:hover { background: var(--lav); }
+.gate__go:disabled { opacity: .6; }
+.gate__go i { font-style: normal; }
+@media (prefers-reduced-motion: reduce) { .gate__input.is-wrong { animation: none; } }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
   .skills__grid--primary { grid-template-columns: repeat(2, minmax(0, 1fr)); }

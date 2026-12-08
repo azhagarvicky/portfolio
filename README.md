@@ -40,25 +40,145 @@ It plays on hover (desktop) or when visible (phone). An `<img>` works too.
 
 ## Aruvi Ice Cream & Aari Works page
 
-A separate shop website lives in `aruvi-ice-cream/` and is served at `/aruvi-ice-cream/`
+A separate shop website served at `/aruvi-ice-cream/`
 (UAT: https://uat.azhagar.com/aruvi-ice-cream/ · production: https://azhagar.com/aruvi-ice-cream/).
-It has its own CSS, JS and images, so it never touches the portfolio.
+Built with **React** (food-delivery layout like Mylai Pantry: search, filters, ADD buttons and a list sent on
+WhatsApp; no prices, payments or delivery), content stored in **SQLite**, pre-rendered to static HTML at build time.
 
 ```
-aruvi-ice-cream/index.html   all text, products, brands and contact details
-aruvi-ice-cream/css/         styles (scoped to this page)
-aruvi-ice-cream/js/main.js   filters, gallery, menu, WhatsApp/call buttons
-aruvi-ice-cream/images/      product, shop and Aari pictures
+aruvi-app/data/aruvi.db        the content database (shop details, brands, products, services, gallery)
+aruvi-app/data/schema.sql      table definitions, with the rules each row must follow
+aruvi-app/data/seed.sql        the starting content (used only by `npm run db:reset`)
+aruvi-app/src/components/      the page: TopBar, ShopHead, Catalogue, Sections, ListUI, Overlays, Footer
+aruvi-app/src/lib/list.js      the customer's list (kept in their browser) and the WhatsApp message
+aruvi-app/src/index.css        all styles: colours, fonts, layout
+aruvi-app/public/images/       product, shop and Aari pictures
+aruvi-app/scripts/             SQLite export, pre-render, database reset
 ```
 
-- **Contact details:** in the Visit section of `index.html`, replace each `To be added` placeholder.
-  The Call and WhatsApp buttons switch on by themselves from the numbers written there. Also add
-  the confirmed details to the JSON-LD block in `<head>`.
-- **Products:** copy a `<li class="product">` block in the catalogue. The comment above it lists the
-  category and brand values the filters understand. Remove `<span class="img-tag">` when the picture
-  is a real photo of the pack.
+How a build works: `npm run build` reads `aruvi.db` (failing on any broken row or missing picture),
+builds the React app with Vite, renders it to HTML, and writes `aruvi-app/dist/`. `build.sh` then
+places that at `/aruvi-ice-cream/`. GitHub Actions does all of this on every push, so UAT updates itself.
+
+**Change content (no code):** open `aruvi-app/data/aruvi.db` in the free
+[DB Browser for SQLite](https://sqlitebrowser.org), edit rows, *Write Changes*, then commit and push.
+Or ask Claude to change it.
+- **Shop location (filled in):** `address`, `locality`, `street`, `postal_code`, `latitude`/`longitude`,
+  `hours`, `opens`/`closes` and `maps_url` come from the shop's Google Business Profile
+  (https://share.google/196c9OygGvQRs9rBi). They drive the map, Get directions, "Open now" and the
+  Google business data. Keep them identical to the Google listing.
+- **Contact details:** fill `phone` and `whatsapp` in the `shop` table
+  (numbers with +91). The WhatsApp, Call and Directions buttons, "Send on WhatsApp" for the list,
+  the "Being added" labels and the Google business data all switch over by themselves.
+- **Brands:** each row in `brands` is a round "Shop by brand" tile (`blurb`, `image`) and a filter chip.
+- **Products:** add a row to `products`. `group_slug` decides the filter (`ice-cream` or `dairy`);
+  set `active = 0` to hide one without deleting it. Use the exact name printed on the pack, and set
+  `image_kind = 'photo'` once the picture is a real photo of the pack (the "Representative" label goes away).
+
+**Run it on this Mac** (Node.js lives in `.tools/`, not installed system-wide):
+```bash
+export PATH="$PWD/.tools/node/bin:$PATH"; cd aruvi-app && npm ci && npm run dev
+```
+
 - **Search:** `build.sh` adds `noindex` to every UAT page and lists every page in the production
   sitemap. A new page has to be added to `PAGES` in `build.sh`.
+
+## Mylai Pantry (Chennai home-foods shop)
+
+An online-order website for a friend's home-food kitchen, served at `/mylai-pantry/`
+(UAT: https://uat.azhagar.com/mylai-pantry/ · production: https://azhagar.com/mylai-pantry/).
+"Mylai Pantry" is a placeholder brand name. Plain HTML/CSS/JS, no build step.
+
+```
+mylai-pantry/index.html    page text: hero, how to order, delivery, FAQ
+mylai-pantry/script.js     THE SHOP DATA at the top: WhatsApp number, delivery charges, categories, products
+mylai-pantry/style.css     colours, fonts, layout
+mylai-pantry/images/products/<n>.webp  one square photo per product (800×800), numbered as in the price list
+mylai-pantry/images/og.jpg the WhatsApp/social link preview
+```
+
+- **Photos:** one square photo per product in `images/products/<n>.webp` (800×800), numbered as in the price list.
+  Tapping a product opens it large. To change one, replace that file. `PICKS` and `COVER` in `script.js` choose
+  which photos appear in the round "Inspiration" row and on the category tiles.
+- **Prices and products:** edit the `PRODUCTS` list at the top of `script.js` (name, Tamil name, category, price, one-line description).
+- **Where orders go:** put the shop's WhatsApp number in `SHOP.whatsapp` (e.g. `'919876543210'`). While it is
+  empty, the order opens WhatsApp and the customer picks the chat to send it to.
+- **Delivery:** `SHOP.freeDeliveryAt` and `SHOP.deliveryFee`. Orders are accepted for every Chennai pincode (600xxx), checked by `isServed` in `script.js`. `AREAS` there only gives friendly area names for common pincodes.
+- **Current location:** the 📍 in the search bar, "Use my current location" under the pincode checker and in the
+  checkout ask the phone for its location (free browser feature), look up the pincode and street with OpenStreetMap
+  (free, no key), and add a Google Maps link to the WhatsApp order. If location is blocked or off, a pop-up shows how
+  to turn it on. Nothing about the location is stored.
+- The cart lives in the visitor's browser; nothing is charged on the site. Payment is agreed on WhatsApp.
+
+## Wedding page (Azhagarsamy ❤ Ramila)
+
+The engagement invitation at `/azhagar-weds-ramila/`
+(UAT: https://uat.azhagar.com/azhagar-weds-ramila/ · production: https://azhagar.com/azhagar-weds-ramila/).
+The old `/wedding/` address forwards there (`wedding/index.html` is only a redirect).
+Plain HTML/CSS/JS like the main page, **locked behind a secret code**.
+
+The invitation is encrypted (AES-256-GCM, key from the code via PBKDF2-SHA256, 600,000 rounds).
+The published page holds only a code screen and the encrypted invitation, so without the code
+nobody can read it, not even in the page source or on GitHub. The code itself is stored nowhere.
+Still readable without the code: the link-preview title, tagline and `assets/og.jpg` (names only).
+
+```
+private/azhagar-weds-ramila.html  THE READABLE INVITATION: edit this one. Lives only on this Mac
+                                  (git ignores private/), never on GitHub.
+private/couple.webp               the couple photo; embedded in the encrypted page when locked
+tools/lock-invite.mjs             encrypts it into azhagar-weds-ramila/index.html
+azhagar-weds-ramila/index.html    generated: code screen + encrypted invitation (don't edit)
+azhagar-weds-ramila/style.css     colours, fonts, layout
+azhagar-weds-ramila/script.js     countdown, calendar, WhatsApp RSVP, kolam, thoranam, petals
+azhagar-weds-ramila/assets/       og.jpg (the WhatsApp link preview) and any photo you add
+```
+
+**Change the date, venue or story:** edit the JSON block marked `EDIT YOUR DETAILS HERE` in
+`private/azhagar-weds-ramila.html`, then lock it and push:
+
+```bash
+.tools/node/bin/node tools/lock-invite.mjs
+```
+
+It asks for the secret code (or reads `WEDDING_CODE`). Every place on the page that shows the date,
+time, venue, map button, calendar invite and RSVP message reads from that block. Set `"draft": false`
+once the details are final to remove the "sample details" note. Add parents' names under `families`
+to show the "With the blessings of" section. `"photo": "private/couple.webp"` shows the framed photo
+between the event and the story; the lock script embeds it inside the encrypted page, so it is never a
+public file. To change the photo, replace `private/couple.webp` and lock again.
+
+- **New computer, or the private copy is lost:** `.tools/node/bin/node tools/lock-invite.mjs --unlock`
+  rebuilds `private/azhagar-weds-ramila.html` from the published page (needs the code).
+- **Change the code:** run the lock command with the new code. The footer button and the invitation
+  both check against the encrypted page, so nothing else needs changing.
+- **Footer Wedding button:** on the main page, the footer's *Wedding* button asks for the code, checks
+  it by decrypting the invitation, and opens it without asking again in that browser tab.
+- The page is listed in `PRIVATE_PAGES` in `build.sh`: it carries `noindex` and stays out of the sitemap.
+- An 8-digit code is fine against anyone casually opening the link. Someone determined who guesses
+  it is a date could try codes offline, so use a longer code if the details ever become sensitive.
+
+### Guest replies and reminders (Google Sheet)
+
+The invitation's form ("Will you join us?") saves each guest to the Google Sheet
+**Azhagarsamy ❤ Ramila · Engagement guests** in your Google Drive, through a small Google Apps
+Script attached to that sheet (`tools/reminders.gs`, a copy of what is pasted there).
+
+- **Guests tab:** name, attending, guest count, email or WhatsApp number, note. Submitting again with the
+  same email or number updates that row.
+- **Settings tab:** event date/time, venue, map link, reminder hours, the on/off switch, and the form key
+  (which must match `reminders.key` in the private invitation).
+- Guests who choose **email** get a confirmation, then reminders before the event (default: 24 hours
+  and 3 hours before), sent from your Gmail (about 100 emails a day allowed).
+- For guests who choose **WhatsApp**, you get an email at reminder time with a "Send on WhatsApp"
+  button per guest: tap it on your phone and press send.
+- Every note or question a guest leaves is emailed to you straight away.
+- Reminders only go out while **Reminders on** is `TRUE` in Settings (it starts `FALSE` while the date is a sample).
+
+**One-time setup (in the sheet):** Extensions → Apps Script → paste `tools/reminders.gs` over the
+sample code → Save → choose `setup` and press Run (approve with your Google account; on "Google hasn't
+verified this app" choose Advanced → Go to …) → Deploy → New deployment → type **Web app**, Execute as
+**Me**, Who has access **Anyone** → Deploy. Put the web-app URL in `reminders.endpoint` in the private
+invitation and lock it again.
 
 ## UAT and production
 

@@ -49,6 +49,91 @@
     if (location.hash === '#projects') addEventListener('load', () => openProjects(), { once: true });
   }
 
+  // Wedding gate: the footer's Wedding button asks for the secret code. The invitation page is
+  // encrypted with that code (tools/lock-invite.mjs), so the code is checked by actually decrypting
+  // it here; nothing about the code is stored in this file. On success the decryption key is kept
+  // for this tab only, so the invitation opens without asking a second time.
+  const WEDDING_URL = 'azhagar-weds-ramila/';
+  const WEDDING_KEY = 'wedding-key';
+  const gate = $('#gate');
+  if (gate && typeof gate.showModal === 'function') {
+    const form = $('.gate__form', gate);
+    const input = $('.gate__input', gate);
+    const error = $('.gate__error', gate);
+    const go = $('.gate__go', gate);
+    const showError = (msg) => {
+      error.textContent = msg;
+      error.hidden = false;
+      input.classList.remove('is-wrong');
+      void input.offsetWidth; // restart the shake
+      input.classList.add('is-wrong');
+      input.select();
+    };
+    const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+    // Returns the invitation's decryption key if the code opens it, otherwise null
+    const unlockKey = async (code) => {
+      const page = await (await fetch(WEDDING_URL, { cache: 'no-store' })).text();
+      const m = page.match(/<script id="sealed" type="application\/json">([\s\S]*?)<\/script>/);
+      if (!m) throw new Error('sealed invitation not found');
+      const sealed = JSON.parse(m[1]);
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: bytes(sealed.salt), iterations: sealed.iter, hash: 'SHA-256' },
+        base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
+      try {
+        await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(sealed.iv) }, key, bytes(sealed.data));
+      } catch {
+        return null; // wrong code: the encryption's built-in check fails
+      }
+      return key;
+    };
+    const setBusy = (on) => { go.disabled = on; $('span', go).textContent = on ? 'Checking…' : 'Open invitation'; };
+
+    $$('[data-open-gate]').forEach((el) => el.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (gate.open) return;
+      form.reset();
+      error.hidden = true;
+      input.classList.remove('is-wrong');
+      gate.showModal();
+      if (lenisRef) lenisRef.stop();
+      input.focus();
+    }));
+    $$('[data-close-gate]', gate).forEach((el) => el.addEventListener('click', () => gate.close()));
+    gate.addEventListener('click', (e) => { if (e.target === gate) gate.close(); }); // backdrop
+    gate.addEventListener('close', () => { if (lenisRef) lenisRef.start(); });
+    input.addEventListener('input', () => { error.hidden = true; input.classList.remove('is-wrong'); });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code = input.value.replace(/\s+/g, '').toLowerCase();
+      if (!code) { showError('Please enter the secret code.'); return; }
+      if (!window.crypto || !crypto.subtle) { showError('Please open this site over https to continue.'); return; }
+      setBusy(true);
+      let key;
+      try {
+        key = await unlockKey(code);
+      } catch {
+        setBusy(false);
+        showError('Couldn’t reach the invitation. Please check your connection and try again.');
+        return;
+      }
+      if (!key) { setBusy(false); showError('That code doesn’t match. Please check it and try again.'); return; }
+      try {
+        const raw = new Uint8Array(await crypto.subtle.exportKey('raw', key));
+        sessionStorage.setItem(WEDDING_KEY, btoa(String.fromCharCode(...raw)));
+      } catch { /* storage blocked: the invitation will simply ask for the code once more */ }
+      $('span', go).textContent = 'Opening…';
+      location.href = WEDDING_URL;
+    });
+    // Coming back with the browser's Back button: start fresh
+    addEventListener('pageshow', (e) => {
+      if (!e.persisted) return;
+      setBusy(false);
+      if (gate.open) gate.close();
+    });
+  }
+
   $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
   const clocks = $$('[data-clock]');

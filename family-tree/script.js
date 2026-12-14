@@ -9,7 +9,7 @@
 
   /* ---------- 1. GATE: who this tree belongs to, and the date that opens it ---------- */
   const GATE = {
-    customer: 'AZHAGARSAMY',   // shown frozen in the Name box
+    customer: 'AZHAGARSAMY',   // shown frozen in the Owner Name box
     who: 'Azhagarsamy',        // used in "enter your relation with …"
     dob: '07-10-1998',         // the date of birth that opens the tree (DD-MM-YYYY)
   };
@@ -156,7 +156,7 @@
       const typed = maskDob(dob.value);
       dob.value = typed;
       if (!parseDob(typed)) return fail('That date does not look right. Type it as eight digits — day, month, year.'), dob.focus();
-      if (typed !== GATE.dob) return fail('That date of birth does not match this name.'), dob.select();
+      if (typed !== GATE.dob) return fail('That date of birth does not match the owner name.'), dob.select();
       if (rel.value.trim().length < 2) return fail('Please say how you are related, so the tree knows who is looking.'), rel.focus();
       const relation = rel.value.trim().replace(/\s+/g, ' ');
       try { sessionStorage.setItem(SEEN, relation); } catch {}

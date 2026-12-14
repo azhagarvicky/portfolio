@@ -194,7 +194,7 @@ family-tree/style.css    colours, fonts, layout
 family-tree/photos/      permanent photos, e.g. photos/appa.jpg
 ```
 
-**The code screen.** Before the tree opens it asks for three things: the name (frozen on
+**The code screen.** Before the tree opens it asks for three things: the owner name (frozen on
 `AZHAGARSAMY`), the date of birth, and *"enter your relation with Azhagarsamy"* in free text. The date
 can be typed as eight digits (`07101998`) or picked from a calendar. The relation is shown back at the
 top of the tree ("Viewing as Brother"), so you know who was looking. Once opened it does not ask again

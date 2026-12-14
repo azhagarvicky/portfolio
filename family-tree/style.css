@@ -227,10 +227,17 @@ dialog::backdrop { background: rgba(6, 5, 10, .72); backdrop-filter: blur(3px); 
 .fact strong.none { color: var(--mute); font-weight: 400; font-style: italic; }
 .fact__link { display: block; margin-top: 4px; font-weight: 600; font-size: 15.5px; letter-spacing: -.012em; font-variant-numeric: tabular-nums; color: var(--lav); text-decoration: none; overflow-wrap: anywhere; }
 .fact__link:hover { text-decoration: underline; text-underline-offset: 3px; }
-.addr { margin-top: 12px; }
-.addr:first-of-type { margin-top: 0; }
-.addr__h { margin: 0 0 8px; font: 500 12px/1.3 var(--display); letter-spacing: -.005em; color: var(--mute); }
-.addr__h .ta { font-family: var(--tamil); font-size: 13px; color: var(--lav); }
+.addrbox { padding: 2px 14px 4px; border: 1px solid var(--line); border-radius: 14px; background: var(--ink-3); }
+.addrbox + .addrbox { margin-top: 10px; }
+.addrbox__h { margin: 12px 0 2px; font: 500 12.5px/1.3 var(--display); letter-spacing: -.005em; color: var(--mute); }
+.addrbox__h .ta { font-family: var(--tamil); font-size: 13.5px; color: var(--lav); }
+.addrrow { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; padding: 11px 0; border-top: 1px solid var(--line); }
+.addrrow:first-child { border-top: 0; }
+.addrbox__h + .addrrow { border-top: 1px solid var(--line); margin-top: 10px; }
+.addrrow span { flex: none; font: 500 10px/1.3 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--mute); }
+.addrrow strong { min-width: 0; font-weight: 600; font-size: 15.5px; letter-spacing: -.012em; font-variant-numeric: tabular-nums; text-align: right; overflow-wrap: anywhere; }
+.addrrow strong.none { color: var(--mute); font-weight: 400; font-style: italic; }
+.addrrow--lead strong { font-size: 17.5px; color: var(--paper); }
 .note { margin: 0; padding: 12px 14px; border-left: 2px solid var(--lav); background: var(--ink-3); border-radius: 0 12px 12px 0; font-size: 14px; color: var(--paper); }
 .sheet__foot { display: flex; justify-content: center; gap: 9px; flex-wrap: wrap; align-items: center; padding: 4px 0 0; }
 .btn { display: inline-flex; align-items: center; gap: 7px; padding: 11px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--ink-3); font-weight: 600; font-size: 14px; }

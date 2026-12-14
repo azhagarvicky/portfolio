@@ -442,28 +442,33 @@
     return f;
   }
 
-  // one address: the place first, then the rest of it
-  function addrFacts(a) {
-    const g = el('div', 'facts');
-    g.append(
-      fact('Place · ஊர்', a.village),
-      fact('City / town', a.city),
-      fact('State', a.state),
-      fact('Country', a.country),
-      fact('PIN code', a.pin),
-    );
-    return g;
+  // one address, read straight down: the place, then the rest of it
+  function addrFacts(a, tamil, english) {
+    const box = el('div', 'addrbox');
+    if (tamil) {
+      const h = el('div', 'addrbox__h');
+      h.append(el('span', 'ta', tamil));
+      h.append(document.createTextNode(' · ' + english));
+      box.append(h);
+    }
+    const rows = [
+      ['Place · ஊர்', a.village],
+      ['City / town', a.city],
+      ['State', a.state],
+      ['Country', a.country],
+      ['PIN code', a.pin],
+    ];
+    rows.forEach(([label, value], i) => {
+      const r = el('div', i === 0 ? 'addrrow addrrow--lead' : 'addrrow');
+      r.append(el('span', null, label));
+      r.append(el('strong', value ? null : 'none', value || 'Not added'));
+      box.append(r);
+    });
+    return box;
   }
 
   // a named address, for someone who has two
-  function addrBlock(tamil, english, a) {
-    const box = el('div', 'addr');
-    const h = el('h4', 'addr__h');
-    h.append(el('span', 'ta', tamil));
-    h.append(document.createTextNode(' · ' + english));
-    box.append(h, addrFacts(a));
-    return box;
-  }
+  function addrBlock(tamil, english, a) { return addrFacts(a, tamil, english); }
 
   function openSheet(key) {
     const p = person(key);

@@ -211,7 +211,7 @@ refuses dates still to come. Once opened it does not ask again in that browser t
 - `moved` — only for someone who married into another place. Give them
   `moved: { village: 'Ponnamaravathi', city: '', state: 'Tamil Nadu', country: 'India', pin: '' }`
   and their pop-up shows two addresses under **Address** — **பிறந்த வீடு · Born home** (the fields
-  above) and **புகுந்த வீடு · Married home** — while their card reads
+  above) and **புகுந்த வீடு · Married home**, each one box read straight down — while their card reads
   `Panangulam → Ponnamaravathi`. Both places are searchable.
 - `TREE` — the shape: a `couple` sits side by side and everyone under its `children` hangs below.
   Add a person to `PEOPLE`, then put their key in `TREE`.

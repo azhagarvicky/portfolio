@@ -100,20 +100,117 @@
       onChange && onChange(input.value);
     });
   }
-  function wireDatePicker(btn, native, input, onChange) {
-    if (!btn || !native) return;
-    btn.addEventListener('click', () => {
-      const dt = parseDob(input.value);
-      if (dt) native.value = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
-      if (native.showPicker) { try { native.showPicker(); return; } catch {} }
-      native.click();
+  /* ---------- the calendar ----------
+     The browser's own date picker starts at today and is a long way from a
+     year of birth, so this one has month and year menus and matches the page. */
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const DOWS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+  const FIRST_YEAR = 1900;
+  let openCal = null;
+
+  function closeCal() {
+    if (!openCal) return;
+    openCal.pop.remove();
+    document.removeEventListener('click', openCal.away, true);
+    document.removeEventListener('keydown', openCal.esc);
+    openCal = null;
+  }
+
+  function wirePicker(btn, input, onChange) {
+    if (!btn || !input) return;
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      if (openCal && openCal.input === input) { closeCal(); return; }
+      buildCal(btn, input, onChange);
     });
-    native.addEventListener('change', () => {
-      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(native.value || '');
-      if (!m) return;
-      input.value = `${m[3]}-${m[2]}-${m[1]}`;
-      onChange && onChange(input.value);
-    });
+  }
+
+  function buildCal(btn, input, onChange) {
+    closeCal();
+    const host = btn.parentNode;                 // .field__row, which is positioned
+    const today = new Date();
+    const chosen = parseDob(input.value);
+    const view = chosen ? new Date(chosen.getFullYear(), chosen.getMonth(), 1)
+                        : new Date(1990, 0, 1); // a year of birth is a better guess than today
+
+    const pop = el('div', 'cal');
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-label', 'Choose a date of birth');
+
+    const head = el('div', 'cal__head');
+    const prev = el('button', 'cal__nav', '‹'); prev.type = 'button'; prev.setAttribute('aria-label', 'Previous month');
+    const next = el('button', 'cal__nav', '›'); next.type = 'button'; next.setAttribute('aria-label', 'Next month');
+    const mSel = el('select', 'cal__sel'); mSel.setAttribute('aria-label', 'Month');
+    MONTHS.forEach((m, i) => { const o = el('option', null, m); o.value = String(i); mSel.append(o); });
+    const ySel = el('select', 'cal__sel cal__sel--y'); ySel.setAttribute('aria-label', 'Year');
+    for (let y = today.getFullYear(); y >= FIRST_YEAR; y--) { const o = el('option', null, String(y)); o.value = String(y); ySel.append(o); }
+    head.append(prev, mSel, ySel, next);
+
+    const dows = el('div', 'cal__dows');
+    DOWS.forEach((d, i) => { const s = el('span', null, d); s.setAttribute('aria-hidden', 'true'); dows.append(s); });
+
+    const grid = el('div', 'cal__grid');
+
+    const foot = el('div', 'cal__foot');
+    const clear = el('button', 'cal__clear', 'Clear'); clear.type = 'button';
+    const hint = el('span', 'cal__hint', 'Tap a day');
+    foot.append(clear, hint);
+
+    pop.append(head, dows, grid, foot);
+    host.append(pop);
+
+    function draw() {
+      mSel.value = String(view.getMonth());
+      ySel.value = String(view.getFullYear());
+      grid.textContent = '';
+      const first = new Date(view.getFullYear(), view.getMonth(), 1).getDay();
+      const days = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+      for (let i = 0; i < first; i++) grid.append(el('span', 'cal__pad'));
+      for (let d = 1; d <= days; d++) {
+        const when = new Date(view.getFullYear(), view.getMonth(), d);
+        const b = el('button', 'cal__day', String(d));
+        b.type = 'button';
+        if (when > today) { b.disabled = true; b.title = 'Still to come'; }
+        if (chosen && when.getTime() === chosen.getTime()) b.classList.add('is-on');
+        if (when.toDateString() === today.toDateString()) b.classList.add('is-today');
+        b.setAttribute('aria-label', `${d} ${MONTHS[view.getMonth()]} ${view.getFullYear()}`);
+        b.addEventListener('click', () => {
+          input.value = `${String(d).padStart(2, '0')}-${String(view.getMonth() + 1).padStart(2, '0')}-${view.getFullYear()}`;
+          onChange && onChange(input.value);
+          closeCal();
+          input.focus();
+        });
+        grid.append(b);
+      }
+      // a month with six rows must not spill out of the sheet
+      pop.classList.toggle('cal--tall', first + days > 35);
+    }
+
+    const step = n => { view.setMonth(view.getMonth() + n); draw(); };
+    prev.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+    mSel.addEventListener('change', () => { view.setMonth(+mSel.value); draw(); });
+    ySel.addEventListener('change', () => { view.setFullYear(+ySel.value); draw(); });
+    clear.addEventListener('click', () => { input.value = ''; onChange && onChange(''); closeCal(); input.focus(); });
+
+    const away = e => { if (!pop.contains(e.target) && e.target !== btn && !btn.contains(e.target)) closeCal(); };
+    const esc = e => { if (e.key === 'Escape') { e.stopPropagation(); closeCal(); btn.focus(); } };
+    document.addEventListener('click', away, true);
+    document.addEventListener('keydown', esc);
+    openCal = { pop, input, away, esc };
+
+    draw();
+    place();
+    (grid.querySelector('.is-on') || mSel).focus();
+
+    // below the field if it fits, else above it, else centred on the screen
+    function place() {
+      pop.classList.remove('cal--up', 'cal--mid');
+      const h = pop.offsetHeight, r = btn.getBoundingClientRect();
+      const below = window.innerHeight - r.bottom - 12, above = r.top - 12;
+      if (h <= below) return;
+      pop.classList.add(h <= above ? 'cal--up' : 'cal--mid');
+    }
   }
 
   // ---------- toast ----------
@@ -147,7 +244,7 @@
     const dob = $('#dob'), rel = $('#relation'), err = $('#gateError');
 
     wireDobField(dob);
-    wireDatePicker($('#dobPick'), $('#dobNative'), dob);
+    wirePicker($('#dobPick'), dob);
 
     const fail = msg => { err.textContent = msg; err.hidden = false; };
     $('#gateForm').addEventListener('submit', e => {
@@ -396,13 +493,12 @@
     const dobI = el('input'); dobI.name = 'dob'; dobI.value = p.dob || ''; dobI.placeholder = 'DD-MM-YYYY'; dobI.inputMode = 'numeric'; dobI.maxLength = 10; dobI.autocomplete = 'off';
     const dobBtn = el('button', 'field__icon'); dobBtn.type = 'button'; dobBtn.setAttribute('aria-label', 'Pick the date from a calendar');
     dobBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4"/></svg>';
-    const dobNat = el('input'); dobNat.type = 'date'; dobNat.className = 'sr'; dobNat.tabIndex = -1;
-    dobRow.append(dobI, dobBtn, dobNat);
+    dobRow.append(dobI, dobBtn);
     dobL.append(dobRow);
     const showAge = v => { const a = ageFrom(v); live.textContent = a == null ? '' : `→ ${a} years old`; };
     showAge(p.dob);
     wireDobField(dobI, showAge);
-    wireDatePicker(dobBtn, dobNat, dobI, showAge);
+    wirePicker(dobBtn, dobI, showAge);
     grid.append(dobL);
 
     grid.append(field('ஊர் · Village', 'village', p.village, 'text', true));
@@ -450,6 +546,7 @@
     body.append(form);
     sheet.append(head, body);
     if (!sheet.open) sheet.showModal();
+    sheet.addEventListener('close', closeCal, { once: true });
   }
 
   // square-crop and shrink a chosen photo, so it fits in this browser's storage

@@ -182,6 +182,8 @@ dialog::backdrop { background: rgba(6, 5, 10, .72); backdrop-filter: blur(3px); 
 .sheet__title h2 { margin: 0; font: 400 25px/1.15 var(--serif); overflow-wrap: anywhere; }
 .sheet__title p { margin: 3px 0 0; font-size: 13px; color: var(--mute); }
 .sheet__title p .ta { color: var(--lav); }
+.sheet__id { margin-right: 8px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--ink-3); color: var(--mute); font: 500 10.5px/1.6 var(--mono); letter-spacing: .1em; vertical-align: 1px; }
+.sheet__id:hover { border-color: var(--lav); color: var(--lav); }
 .sheet__close { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--mute); font-size: 15px; line-height: 1; }
 .sheet__close:hover { color: var(--paper); border-color: var(--lav); }
 .sheet__body { padding: 16px 18px 20px; display: grid; gap: 18px; }

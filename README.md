@@ -204,12 +204,19 @@ in that browser tab.
 **Change who is in the tree:** edit the three blocks at the top of `script.js`.
 
 - `GATE` — the customer name and the date of birth that opens it.
-- `PEOPLE` — one entry per person: `name`, `relation` (free text, e.g. `Father`), `ta` (the Tamil word,
+- `PEOPLE` — one entry per person: `id` (fixed, e.g. `FT-07` — see below), `name`, `relation`
+  (free text, e.g. `Father`), `ta` (the Tamil word,
   e.g. `அப்பா`), `gender`, `dob` as `DD-MM-YYYY`, `photo`, `mobile`, and country / state / city / pin /
   village. **The age is never typed** — it is worked out from `dob`, so it is right every year. The
   mobile number shows in the pop-up as a tap-to-call link.
 - `TREE` — the shape: a `couple` sits side by side and everyone under its `children` hangs below.
   Add a person to `PEOPLE`, then put their key in `TREE`.
+
+**Every person has an ID.** `FT-01` at the top of the tree down to `FT-11`, shown as a chip in their
+pop-up (tap it to copy) and searchable from the header. It is the way to ask for a correction without
+ambiguity — "FT-05 is called Revathi, born 12-03-1994" — because two relatives can share a name but
+not an ID. IDs are fixed in `PEOPLE` and never change when people are added; give a new person the
+next free number.
 
 **Photos.** Put a square photo (about 600×600) in `family-tree/photos/` and point a `photo` at it,
 e.g. `photo: 'photos/appa.jpg'`. Photos come only from there — the pop-up has no upload button, so a

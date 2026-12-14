@@ -15,6 +15,7 @@
   };
 
   /* ---------- 2. PEOPLE: one entry per person ----------
+     id       their fixed ID, shown in the pop-up — quote it when asking for a correction
      name     as they are called
      relation how they relate to Azhagarsamy (free text, shown on the card)
      ta       the Tamil word for that relation
@@ -24,22 +25,22 @@
      mobile   their phone number, shown as a tap-to-call link
      country/state/city/pin/village/note  filled in from the pop-up                     */
   const PEOPLE = {
-    thatha:  { name: '', relation: 'Grandfather',      ta: 'தாத்தா',      gender: 'male',   dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
-    paatti:  { name: '', relation: 'Grandmother',      ta: 'பாட்டி',      gender: 'female', dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    thatha:  { id: 'FT-01', name: '', relation: 'Grandfather',      ta: 'தாத்தா',      gender: 'male',   dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    paatti:  { id: 'FT-02', name: '', relation: 'Grandmother',      ta: 'பாட்டி',      gender: 'female', dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
 
-    appa:    { name: 'Subburaj', relation: 'Father',   ta: 'அப்பா',       gender: 'male',   dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
-    amma:    { name: '', relation: 'Mother',           ta: 'அம்மா',       gender: 'female', dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    appa:    { id: 'FT-03', name: 'Subburaj', relation: 'Father',   ta: 'அப்பா',       gender: 'male',   dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    amma:    { id: 'FT-04', name: '', relation: 'Mother',           ta: 'அம்மா',       gender: 'female', dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
 
     // 'maama' is kept as the key for the athai's husband; the Tamil word for him is அத்திம்பேர்
-    athai:   { name: '', relation: "Father's sister",  ta: 'அத்தை',       gender: 'female', dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
-    maama:   { name: '', relation: "Athai's husband",  ta: 'அத்திம்பேர்', gender: 'male',   dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    athai:   { id: 'FT-08', name: '', relation: "Father's sister",  ta: 'அத்தை',       gender: 'female', dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    maama:   { id: 'FT-09', name: '', relation: "Athai's husband",  ta: 'அத்திம்பேர்', gender: 'male',   dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
 
-    sister:  { name: '', relation: 'Sister',           ta: 'அக்கா',       gender: 'female', dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
-    brother: { name: '', relation: 'Brother',          ta: 'அண்ணா',       gender: 'male',   dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
-    me:      { name: 'Azhagarsamy', relation: 'Me',    ta: '',            gender: 'male',   dob: '07-10-1998', photo: '', mobile: '', country: 'India', state: 'Tamil Nadu', city: '', pin: '', village: '', note: '' },
+    sister:  { id: 'FT-05', name: '', relation: 'Sister',           ta: 'அக்கா',       gender: 'female', dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    brother: { id: 'FT-06', name: '', relation: 'Brother',          ta: 'அண்ணா',       gender: 'male',   dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    me:      { id: 'FT-07', name: 'Azhagarsamy', relation: 'Me',    ta: '',            gender: 'male',   dob: '07-10-1998', photo: '', mobile: '', country: 'India', state: 'Tamil Nadu', city: '', pin: '', village: '', note: '' },
 
-    cousin1: { name: '', relation: "Athai's daughter", ta: 'மச்சினிச்சி', gender: 'female', dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
-    cousin2: { name: '', relation: "Athai's son",      ta: 'மச்சான்',     gender: 'male',   dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    cousin1: { id: 'FT-10', name: '', relation: "Athai's daughter", ta: 'மச்சினிச்சி', gender: 'female', dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    cousin2: { id: 'FT-11', name: '', relation: "Athai's son",      ta: 'மச்சான்',     gender: 'male',   dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
   };
 
   /* ---------- 3. TREE: the shape of the family ----------
@@ -376,7 +377,7 @@
     if (!q) { cards.forEach(c => c.classList.remove('card--hit', 'card--dim')); return; }
     cards.forEach(c => {
       const p = person(c.dataset.key);
-      const hay = [p.name, p.relation, p.ta, p.mobile, p.village, p.city, p.state, p.country].filter(Boolean).join(' ').toLowerCase();
+      const hay = [p.id, p.name, p.relation, p.ta, p.mobile, p.village, p.city, p.state, p.country].filter(Boolean).join(' ').toLowerCase();
       const hit = hay.includes(q);
       c.classList.toggle('card--hit', hit);
       c.classList.toggle('card--dim', !hit);
@@ -410,6 +411,17 @@
     const title = el('div', 'sheet__title');
     const h2 = el('h2'); h2.id = 'sheetName'; h2.textContent = p.name || p.relation || 'This person';
     const sub = el('p');
+    if (p.id) {
+      const chip = el('button', 'sheet__id', p.id);
+      chip.type = 'button';
+      chip.title = 'Copy this ID';
+      chip.setAttribute('aria-label', `ID ${p.id}. Copy it.`);
+      chip.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(p.id); toast(`${p.id} copied`); }
+        catch { toast(`This person is ${p.id}`); }
+      });
+      sub.append(chip);
+    }
     sub.append(document.createTextNode(p.relation || ''));
     if (p.ta) { sub.append(document.createTextNode(' · ')); sub.append(el('span', 'ta', p.ta)); }
     title.append(h2, sub);

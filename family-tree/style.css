@@ -198,7 +198,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
 .sheet--gone .sheet__head { background: linear-gradient(180deg, rgba(230, 179, 92, .08), transparent), var(--ink-2); }
 .sheet__pic--gone { filter: grayscale(1) brightness(.95); box-shadow: 0 0 0 1px rgba(230, 179, 92, .45), 0 14px 34px rgba(0, 0, 0, .45); }
 .sheet__gone { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 10px 0 0; padding: 6px 14px; border: 1px solid rgba(230, 179, 92, .35); border-radius: 999px; background: rgba(230, 179, 92, .08); color: var(--knot); font: 500 11.5px/1.4 var(--mono); letter-spacing: .06em; }
-.sheet__gone__mark { font-size: 12px; }
+.sheet__gone__mark { margin-right: 8px; font-size: 12px; }
 .sheet__gone small { font: 400 11.5px/1.4 var(--display); letter-spacing: 0; color: var(--mute); }
 .sheet__gone span { white-space: nowrap; }
 

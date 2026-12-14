@@ -35,7 +35,7 @@
     thatha:  { id: 'FT-01', name: '', relation: 'Grandfather',      ta: 'தாத்தா',      gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
     paatti:  { id: 'FT-02', name: '', relation: 'Grandmother',      ta: 'பாட்டி',      gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
 
-    appa:    { id: 'FT-03', name: 'Subburaj', relation: 'Father',   ta: 'அப்பா',       gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    appa:    { id: 'FT-03', name: 'Subburaj', relation: 'Father',   ta: 'அப்பா',       gender: 'male',   dob: '', died: '', gone: true, photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
     amma:    { id: 'FT-04', name: 'Lakshmi', relation: 'Mother',    ta: 'அம்மா',       gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
 
     // 'maama' is kept as the key for the athai's husband; the Tamil word for him is அத்திம்பேர்
@@ -44,7 +44,7 @@
 
     sister:  { id: 'FT-05', name: 'Manjula', relation: 'Elder sister', ta: 'அக்கா',       gender: 'female', dob: '', died: '', photo: 'photos/ft-05.jpg', mobile: '', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', pin: '614612', village: 'Panangulam', note: '',
                  moved: { village: 'Ponnamaravathi', city: '', state: 'Tamil Nadu', country: 'India', pin: '' } },
-    brother: { id: 'FT-06', name: 'Manikandan', relation: 'Elder brother', ta: 'அண்ணன்',      gender: 'male',   dob: '07-05-1995', died: '', photo: '', mobile: '', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', pin: '614612', village: 'Panangulam', note: '' },
+    brother: { id: 'FT-06', name: 'Manikandan', relation: 'Elder brother', ta: 'அண்ணன்',      gender: 'male',   dob: '07-05-1995', died: '', photo: '', mobile: '8667433606', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', pin: '614612', village: 'Panangulam', note: '' },
     me:      { id: 'FT-07', name: 'Azhagarsamy', relation: 'Me',    ta: 'நான்',            gender: 'male',   dob: '07-10-1998', died: '', photo: 'photos/ft-07.jpg', mobile: '8098122853', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', pin: '614612', village: 'Panangulam', note: '' },
 
     // Akka married into Amma's side: Raja is Narayanan's son, and Narayanan is Amma's brother
@@ -601,7 +601,7 @@
       box.append(r);
     });
     const line = addrLine(a);
-    if (line) {
+    if (line && (a.village || a.city)) {   // a country on its own is no use on a map
       const go = el('a', 'addrbox__map');
       go.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(line);
       go.target = '_blank';

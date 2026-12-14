@@ -10,7 +10,6 @@
   /* ---------- 1. GATE: who this tree belongs to, and the date that opens it ---------- */
   const GATE = {
     customer: 'AZHAGARSAMY',   // shown frozen in the Owner Name box
-    who: 'Azhagarsamy',        // used in "enter your relation with …"
     dob: '07-10-1998',         // the date of birth that opens the tree (DD-MM-YYYY)
   };
 
@@ -226,21 +225,17 @@
   /* ================= the gate ================= */
   const gate = $('#gate'), app = $('#app');
 
-  function openApp(relation) {
+  function openApp() {
     gate.hidden = true;
     app.hidden = false;
     document.body.classList.remove('is-locked');
-    const as = $('#viewingAs');
-    if (relation) { as.innerHTML = 'Viewing as <b></b>'; as.querySelector('b').textContent = relation; }
-    else as.hidden = true;
     buildTree();
     requestAnimationFrame(fit);
   }
 
   function initGate() {
     $('#customer').value = GATE.customer;
-    $('#relWho').textContent = GATE.who;
-    const dob = $('#dob'), rel = $('#relation'), err = $('#gateError');
+    const dob = $('#dob'), err = $('#gateError');
 
     wireDobField(dob);
     wirePicker($('#dobPick'), dob);
@@ -253,16 +248,14 @@
       dob.value = typed;
       if (!parseDob(typed)) return fail('That date does not look right. Type it as eight digits — day, month, year.'), dob.focus();
       if (typed !== GATE.dob) return fail('That date of birth does not match the owner name.'), dob.select();
-      if (rel.value.trim().length < 2) return fail('Please say how you are related, so the tree knows who is looking.'), rel.focus();
-      const relation = rel.value.trim().replace(/\s+/g, ' ');
-      try { sessionStorage.setItem(SEEN, relation); } catch {}
-      openApp(relation);
+      try { sessionStorage.setItem(SEEN, '1'); } catch {}
+      openApp();
     });
 
     // already opened in this tab? don't ask again
     let seen = null;
     try { seen = sessionStorage.getItem(SEEN); } catch {}
-    if (seen) openApp(seen); else dob.focus({ preventScroll: true });
+    if (seen) openApp(); else dob.focus({ preventScroll: true });
   }
 
   /* ================= the tree ================= */

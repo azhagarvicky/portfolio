@@ -194,16 +194,14 @@ family-tree/style.css    colours, fonts, layout
 family-tree/photos/      permanent photos, e.g. photos/appa.jpg
 ```
 
-**The code screen.** Before the tree opens it asks for three things: the owner name (frozen on
-`AZHAGARSAMY`), the date of birth, and *"enter your relation with Azhagarsamy"* in free text. The date
-can be typed as eight digits (`07101998`) or picked from the page's own calendar, which has
-month and year menus so a year of birth is two taps away, and refuses dates still to come. The relation is shown back at the
-top of the tree ("Viewing as Brother"), so you know who was looking. Once opened it does not ask again
-in that browser tab.
+**The code screen.** Before the tree opens it asks for two things: the owner name (frozen on
+`AZHAGARSAMY`) and the date of birth. The date can be typed as eight digits (`07101998`) or picked
+from the page's own calendar, which has month and year menus so a year of birth is two taps away, and
+refuses dates still to come. Once opened it does not ask again in that browser tab.
 
 **Change who is in the tree:** edit the three blocks at the top of `script.js`.
 
-- `GATE` — the customer name and the date of birth that opens it.
+- `GATE` — the owner name and the date of birth that opens it.
 - `PEOPLE` — one entry per person: `id` (fixed, e.g. `FT-07` — see below), `name`, `relation`
   (free text, e.g. `Father`), `ta` (the Tamil word,
   e.g. `அப்பா`), `gender`, `dob` as `DD-MM-YYYY`, `photo`, `mobile`, `village` (their place, shown as

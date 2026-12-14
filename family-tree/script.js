@@ -37,7 +37,7 @@
 
     sister:  { id: 'FT-05', name: '', relation: 'Sister',           ta: 'அக்கா',       gender: 'female', dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
     brother: { id: 'FT-06', name: '', relation: 'Brother',          ta: 'அண்ணா',       gender: 'male',   dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
-    me:      { id: 'FT-07', name: 'Azhagarsamy', relation: 'Me',    ta: '',            gender: 'male',   dob: '07-10-1998', photo: '', mobile: '', country: 'India', state: 'Tamil Nadu', city: '', pin: '', village: '', note: '' },
+    me:      { id: 'FT-07', name: 'Azhagarsamy', relation: 'Me',    ta: '',            gender: 'male',   dob: '07-10-1998', photo: '', mobile: '8098122853', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', pin: '614612', village: 'Panangulam', note: '' },
 
     cousin1: { id: 'FT-10', name: '', relation: "Athai's daughter", ta: 'மச்சினிச்சி', gender: 'female', dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
     cousin2: { id: 'FT-11', name: '', relation: "Athai's son",      ta: 'மச்சான்',     gender: 'male',   dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
@@ -55,17 +55,13 @@
 
   /* ================= nothing below here needs editing ================= */
 
-  const STORE = 'family-tree-v1';
   const SEEN = 'family-tree-seen';
   const $ = (s, r = document) => r.querySelector(s);
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
 
-  // ---------- what the visitor has changed, kept in their browser ----------
-  let edits = {};
-  try { edits = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch { edits = {}; }
-  const saveEdits = () => { try { localStorage.setItem(STORE, JSON.stringify(edits)); } catch { toast('This browser would not save the change'); } };
-  const person = k => Object.assign({}, PEOPLE[k], edits[k] || {});
+  // the page only shows what PEOPLE holds — nothing is stored in the visitor's browser
+  const person = k => Object.assign({}, PEOPLE[k]);
 
   // ---------- dates and age ----------
   function parseDob(s) {
@@ -449,92 +445,15 @@
     body.append(factWrap);
     if (p.note) { const n = el('div'); n.append(el('h3', null, 'Note'), el('p', 'note', p.note)); body.append(n); }
 
-    // edit form
-    const form = el('form', 'editform');
-    form.noValidate = true;
-    const grid = el('div', 'editgrid');
-    const field = (label, name, value, type, full) => {
-      const l = el('label', full ? 'full' : null);
-      l.append(document.createTextNode(label));
-      const i = el('input');
-      i.name = name; i.value = value || ''; i.type = type || 'text'; i.autocomplete = 'off';
-      l.append(i);
-      return l;
-    };
-
-    grid.append(field('Name', 'name', p.name, 'text', true));
-    grid.append(field('Relation', 'relation', p.relation));
-
-    const sexL = el('label');
-    sexL.append(document.createTextNode('Man or woman'));
-    const sexS = el('select'); sexS.name = 'gender';
-    [['male', 'Man'], ['female', 'Woman']].forEach(([v, t]) => { const o = el('option', null, t); o.value = v; if (p.gender === v) o.selected = true; sexS.append(o); });
-    sexL.append(sexS);
-    grid.append(sexL);
-
-    // date of birth, with the age worked out as it is typed
-    const dobL = el('label', 'full');
-    dobL.append(document.createTextNode('Date of birth (DD-MM-YYYY) '));
-    const live = el('span', 'age-live');
-    dobL.append(live);
-    const dobRow = el('div', 'field__row');
-    const dobI = el('input'); dobI.name = 'dob'; dobI.value = p.dob || ''; dobI.placeholder = 'DD-MM-YYYY'; dobI.inputMode = 'numeric'; dobI.maxLength = 10; dobI.autocomplete = 'off';
-    const dobBtn = el('button', 'field__icon'); dobBtn.type = 'button'; dobBtn.setAttribute('aria-label', 'Pick the date from a calendar');
-    dobBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4"/></svg>';
-    dobRow.append(dobI, dobBtn);
-    dobL.append(dobRow);
-    const showAge = v => { const a = ageFrom(v); live.textContent = a == null ? '' : `→ ${a} years old`; };
-    showAge(p.dob);
-    wireDobField(dobI, showAge);
-    wirePicker(dobBtn, dobI, showAge);
-    grid.append(dobL);
-
-    grid.append(field('Mobile number', 'mobile', p.mobile, 'tel', true));
-    grid.append(field('ஊர் · Village', 'village', p.village, 'text', true));
-    grid.append(field('City / town', 'city', p.city));
-    grid.append(field('PIN code', 'pin', p.pin));
-    grid.append(field('State', 'state', p.state));
-    grid.append(field('Country', 'country', p.country));
-
-    const noteL = el('label', 'full');
-    noteL.append(document.createTextNode('Note'));
-    const noteT = el('textarea'); noteT.name = 'note'; noteT.rows = 2; noteT.value = p.note || '';
-    noteL.append(noteT);
-    grid.append(noteL);
-
-    const formWrap = el('div');
-    formWrap.append(el('h3', null, 'Edit details'), grid);
-    form.append(formWrap);
-
     const foot = el('div', 'sheet__foot');
-    const save = el('button', 'btn btn--primary', 'Save details');
-    save.type = 'submit';
-    const cancel = el('button', 'btn btn--ghost', 'Close');
-    cancel.type = 'button';
-    cancel.addEventListener('click', () => sheet.close());
-    foot.append(save, cancel);
-    form.append(foot);
+    const close2 = el('button', 'btn btn--primary', 'Close');
+    close2.type = 'button';
+    close2.addEventListener('click', () => sheet.close());
+    foot.append(close2);
+    body.append(foot);
 
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      const data = new FormData(form);
-      const next = {};
-      ['name', 'relation', 'gender', 'dob', 'mobile', 'village', 'city', 'pin', 'state', 'country', 'note'].forEach(k => {
-        next[k] = String(data.get(k) ?? '').trim();
-      });
-      next.dob = maskDob(next.dob);
-      if (next.dob && !parseDob(next.dob)) { toast('That date of birth does not look right'); dobI.focus(); return; }
-      edits[key] = Object.assign({}, edits[key], next);
-      saveEdits();
-      buildTree();
-      toast('Saved on this device');
-      sheet.close();
-    });
-
-    body.append(form);
     sheet.append(head, body);
     if (!sheet.open) sheet.showModal();
-    sheet.addEventListener('close', closeCal, { once: true });
   }
 
 
@@ -551,44 +470,7 @@
     document.addEventListener('click', e => { if (!pop.hidden && !pop.contains(e.target) && e.target !== menuBtn) setMenu(false); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-    $('#dlBtn').addEventListener('click', () => {
-      setMenu(false);
-      const blob = new Blob([JSON.stringify(edits, null, 2)], { type: 'application/json' });
-      const a = el('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'family-tree-changes.json';
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-      toast('Downloaded family-tree-changes.json');
-    });
-
-    $('#upBtn').addEventListener('change', e => {
-      const f = e.target.files && e.target.files[0];
-      if (!f) return;
-      const fr = new FileReader();
-      fr.onload = () => {
-        try {
-          const data = JSON.parse(fr.result);
-          if (!data || typeof data !== 'object' || Array.isArray(data)) throw 0;
-          Object.keys(data).forEach(k => { if (PEOPLE[k]) edits[k] = Object.assign({}, edits[k], data[k]); });
-          saveEdits(); buildTree(); setMenu(false);
-          toast('Changes loaded');
-        } catch { toast('That file could not be read'); }
-      };
-      fr.readAsText(f);
-      e.target.value = '';
-    });
-
     $('#printBtn').addEventListener('click', () => { setMenu(false); window.print(); });
-
-    $('#wipeBtn').addEventListener('click', () => {
-      setMenu(false);
-      if (!confirm('Undo every change made in this browser? Photos and details you added here will be removed.')) return;
-      edits = {};
-      saveEdits();
-      buildTree();
-      toast('Back to the original tree');
-    });
 
     let rt;
     window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(fit, 150); });

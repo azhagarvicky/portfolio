@@ -188,7 +188,7 @@ Plain HTML/CSS/JS, no build step. It exists so that when you meet a relative you
 them straight away: who they are, how they are related, and which ஊர் they are from.
 
 ```
-family-tree/index.html   the code screen, the tree and the person pop-up
+family-tree/index.html   the code screen, the tree and the person pop-up (read only)
 family-tree/script.js    GATE, PEOPLE and TREE at the top — edit those; behaviour below
 family-tree/style.css    colours, fonts, layout
 family-tree/photos/      permanent photos, e.g. photos/appa.jpg
@@ -222,16 +222,15 @@ next free number.
 e.g. `photo: 'photos/appa.jpg'`. Photos come only from there — the pop-up has no upload button, so a
 relative cannot put a picture of themselves into someone else's browser by accident.
 
-- **What a visitor changes stays with them.** Every edit from the pop-up is saved in their own browser
-  (localStorage) — it never reaches the site or you. `⋯ → Download my changes` writes
-  `family-tree-changes.json`, which another browser can load back. To make something permanent for
-  everyone it has to go into `PEOPLE` in `script.js` and be pushed. If relatives should be able to send
-  photos and details for real, that needs a backend — the Google Apps Script + Sheet behind the wedding
-  RSVP (`tools/reminders.gs`) is the pattern already used in this repo.
+- **The page is read only.** Tapping a person shows their details; nobody can change anything from the
+  page, and nothing is stored in the visitor's browser. Corrections come to you by message, quoting the
+  ID — "FT-05 is Revathi, born 12-03-1994" — and go into `PEOPLE` in `script.js`. If relatives should
+  be able to send photos and details themselves one day, that needs a backend: the Google Apps Script +
+  Sheet behind the wedding RSVP (`tools/reminders.gs`) is the pattern already used in this repo.
 - **The code screen is a doorbell, not a lock.** `PEOPLE` is part of the published page, so anyone with
-  the link can read the names in the page source without the date of birth. That is fine while the names
-  are placeholders. Before real dates of birth and villages go in, encrypt it the way the wedding
-  invitation is (`tools/lock-invite.mjs`, AES-256-GCM, key from a code).
+  the link can read every name, date of birth, mobile number and ஊர் in the page source without typing
+  the date of birth. Real details are in there now (FT-07), so this is the next thing worth doing:
+  encrypt it the way the wedding invitation is (`tools/lock-invite.mjs`, AES-256-GCM, key from a code).
 - The page is listed in `PRIVATE_PAGES` in `build.sh`: it carries `noindex` and stays out of the sitemap.
 
 ## UAT and production

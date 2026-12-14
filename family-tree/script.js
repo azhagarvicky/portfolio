@@ -26,7 +26,11 @@
      photo    'photos/appa.jpg' for a photo kept with the site, or left empty
      mobile   their phone number, shown as a tap-to-call link
      village  their place (ஊர்) — shown as Place
-     country/state/city/pin/note          the rest of where they are                */
+     country/state/city/pin/note          the rest of where they are
+     moved    for someone who married into another place: their second home, as
+              { village, city, state, country, pin }. The pop-up then shows two
+              addresses — பிறந்த வீடு (born home) and புகுந்த வீடு (married home) —
+              and the card reads "Panangulam → Ponnamaravathi"                      */
   const PEOPLE = {
     thatha:  { id: 'FT-01', name: '', relation: 'Grandfather',      ta: 'தாத்தா',      gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
     paatti:  { id: 'FT-02', name: '', relation: 'Grandmother',      ta: 'பாட்டி',      gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
@@ -38,8 +42,9 @@
     athai:   { id: 'FT-08', name: '', relation: "Father's sister",  ta: 'அத்தை',       gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
     maama:   { id: 'FT-09', name: '', relation: "Athai's husband",  ta: 'அத்திம்பேர்', gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
 
-    sister:  { id: 'FT-05', name: '', relation: 'Sister',           ta: 'அக்கா',       gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
-    brother: { id: 'FT-06', name: '', relation: 'Brother',          ta: 'அண்ணா',       gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    sister:  { id: 'FT-05', name: 'Manjula', relation: 'Sister',    ta: 'அக்கா',       gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', pin: '614612', village: 'Panangulam', note: '',
+                 moved: { village: 'Ponnamaravathi', city: '', state: 'Tamil Nadu', country: 'India', pin: '' } },
+    brother: { id: 'FT-06', name: 'Manigandan', relation: 'Brother', ta: 'அண்ணா',      gender: 'male',   dob: '07-05-1995', died: '', photo: '', mobile: '', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', pin: '614612', village: 'Panangulam', note: '' },
     me:      { id: 'FT-07', name: 'Azhagarsamy', relation: 'Me',    ta: '',            gender: 'male',   dob: '07-10-1998', died: '', photo: 'photos/ft-07.jpg', mobile: '8098122853', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', pin: '614612', village: 'Panangulam', note: '' },
 
     cousin1: { id: 'FT-10', name: '', relation: "Athai's daughter", ta: 'மச்சினிச்சி', gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
@@ -311,7 +316,9 @@
     relLine.append(document.createTextNode(p.relation || ''));
     if (p.ta) { relLine.append(document.createTextNode(' · ')); relLine.append(el('span', 'ta', p.ta)); }
     who.append(name, relLine);
-    const where = [p.village, p.city].filter(Boolean).join(' · ');
+    const where = p.moved && p.moved.village
+      ? `${p.village || '—'} → ${p.moved.village}`
+      : [p.village, p.city].filter(Boolean).join(' · ');
     if (where) who.append(el('span', 'card__where', where));
 
     const ageBox = el('span', age == null ? 'card__age card__age--none' : 'card__age');
@@ -409,7 +416,10 @@
     if (!q) { cards.forEach(c => c.classList.remove('card--hit', 'card--dim')); return; }
     cards.forEach(c => {
       const p = person(c.dataset.key);
-      const hay = [p.id, p.name, p.relation, p.ta, p.mobile, p.village, p.city, p.state, p.country, isGone(p) ? 'late passed away' : 'living'].filter(Boolean).join(' ').toLowerCase();
+      const m = p.moved || {};
+      const hay = [p.id, p.name, p.relation, p.ta, p.mobile, p.village, p.city, p.state, p.country,
+                   m.village, m.city, m.state, m.country,
+                   isGone(p) ? 'late passed away' : 'living'].filter(Boolean).join(' ').toLowerCase();
       const hit = hay.includes(q);
       c.classList.toggle('card--hit', hit);
       c.classList.toggle('card--dim', !hit);
@@ -430,6 +440,29 @@
       f.append(el('strong', value ? null : 'none', value || 'Not added'));
     }
     return f;
+  }
+
+  // one address: the place first, then the rest of it
+  function addrFacts(a) {
+    const g = el('div', 'facts');
+    g.append(
+      fact('Place · ஊர்', a.village),
+      fact('City / town', a.city),
+      fact('State', a.state),
+      fact('Country', a.country),
+      fact('PIN code', a.pin),
+    );
+    return g;
+  }
+
+  // a named address, for someone who has two
+  function addrBlock(tamil, english, a) {
+    const box = el('div', 'addr');
+    const h = el('h4', 'addr__h');
+    h.append(el('span', 'ta', tamil));
+    h.append(document.createTextNode(' · ' + english));
+    box.append(h, addrFacts(a));
+    return box;
   }
 
   function openSheet(key) {
@@ -485,15 +518,20 @@
       fact('Date of birth', prettyDob(p.dob)),
       ...(gone ? [fact('Passed away', prettyDob(p.died))] : []),
       ...(gone ? [] : [fact('Mobile', p.mobile, p.mobile ? 'tel:' + p.mobile.replace(/[^\d+]/g, '') : '')]),
-      fact('Place · ஊர்', p.village),
-      fact('City / town', p.city),
-      fact('State', p.state),
-      fact('Country', p.country),
-      fact('PIN code', p.pin),
     );
     const factWrap = el('div');
     factWrap.append(el('h3', null, 'Details'), facts);
     body.append(factWrap);
+
+    const addr = el('div');
+    addr.append(el('h3', null, 'Address'));
+    if (p.moved) {
+      addr.append(addrBlock('பிறந்த வீடு', 'Born home', p));
+      addr.append(addrBlock('புகுந்த வீடு', 'Married home', p.moved));
+    } else {
+      addr.append(addrFacts(p));
+    }
+    body.append(addr);
     if (p.note) { const n = el('div'); n.append(el('h3', null, 'Note'), el('p', 'note', p.note)); body.append(n); }
 
     const foot = el('div', 'sheet__foot');

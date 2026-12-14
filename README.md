@@ -208,6 +208,11 @@ refuses dates still to come. Once opened it does not ask again in that browser t
   `mobile`, `village` (their place, shown as
   **Place · ஊர்**), and country / state / city / pin. **The age is never typed** — it is worked out from `dob`, so it is right every year. The
   mobile number shows in the pop-up as a tap-to-call link.
+- `moved` — only for someone who married into another place. Give them
+  `moved: { village: 'Ponnamaravathi', city: '', state: 'Tamil Nadu', country: 'India', pin: '' }`
+  and their pop-up shows two addresses under **Address** — **பிறந்த வீடு · Born home** (the fields
+  above) and **புகுந்த வீடு · Married home** — while their card reads
+  `Panangulam → Ponnamaravathi`. Both places are searchable.
 - `TREE` — the shape: a `couple` sits side by side and everyone under its `children` hangs below.
   Add a person to `PEOPLE`, then put their key in `TREE`.
 

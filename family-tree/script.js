@@ -26,41 +26,41 @@
      photo    'photos/appa.jpg' for a photo kept with the site, or left empty
      mobile   their phone number, shown as a tap-to-call link
      village  their place (ஊர்) — shown as Place
-     country/state/city/pin/note          the rest of where they are
+     country/state/district/city/pin/note  the rest of where they are
      moved    for someone who married into another place: their second home, as
-              { village, city, state, country, pin }. The pop-up then shows two
+              { village, city, district, state, country, pin }. The pop-up then shows two
               addresses — பிறந்த வீடு (born home) and புகுந்த வீடு (married home) —
               and the card reads "Panangulam → Ponnamaravathi"                      */
   const PEOPLE = {
-    thatha:  { id: 'FT-01', name: 'Alagar Sami', relation: 'Grandfather', ta: 'தாத்தா', gender: 'male',   dob: '', died: '', gone: true, photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: 'Azhagarsamy (FT-07) carries his name.' },
-    paatti:  { id: 'FT-02', name: 'Seedaiyammal', relation: 'Grandmother', ta: 'பாட்டி', gender: 'female', dob: '', died: '', gone: true, photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    thatha:  { id: 'FT-01', name: 'Alagar Sami', relation: 'Grandfather', ta: 'தாத்தா', gender: 'male',   dob: '', died: '', gone: true, photo: '', mobile: '', country: 'India', state: '', city: '', district: '', pin: '', village: '', note: 'Azhagarsamy (FT-07) carries his name.' },
+    paatti:  { id: 'FT-02', name: 'Seedaiyammal', relation: 'Grandmother', ta: 'பாட்டி', gender: 'female', dob: '', died: '', gone: true, photo: '', mobile: '', country: 'India', state: '', city: '', district: '', pin: '', village: '', note: '' },
 
-    appa:    { id: 'FT-03', name: 'Subburaj', relation: 'Father',   ta: 'அப்பா',       gender: 'male',   dob: '', died: '', gone: true, photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
-    amma:    { id: 'FT-04', name: 'Lakshmi', relation: 'Mother',    ta: 'அம்மா',       gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    appa:    { id: 'FT-03', name: 'Subburaj', relation: 'Father',   ta: 'அப்பா',       gender: 'male',   dob: '', died: '', gone: true, photo: '', mobile: '', country: 'India', state: '', city: '', district: '', pin: '', village: '', note: '' },
+    amma:    { id: 'FT-04', name: 'Lakshmi', relation: 'Mother',    ta: 'அம்மா',       gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', district: '', pin: '', village: '', note: '' },
 
     // 'maama' is kept as the key for the athai's husband; the Tamil word for him is அத்திம்பேர்
-    athai:   { id: 'FT-08', name: '', relation: "Father's sister",  ta: 'அத்தை',       gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
-    maama:   { id: 'FT-09', name: '', relation: "Athai's husband",  ta: 'அத்திம்பேர்', gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    athai:   { id: 'FT-08', name: '', relation: "Father's sister",  ta: 'அத்தை',       gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', district: '', pin: '', village: '', note: '' },
+    maama:   { id: 'FT-09', name: '', relation: "Athai's husband",  ta: 'அத்திம்பேர்', gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', district: '', pin: '', village: '', note: '' },
 
-    sister:  { id: 'FT-05', name: 'Manjula', relation: 'Elder sister', ta: 'அக்கா',       gender: 'female', dob: '', died: '', photo: 'photos/ft-05.jpg', mobile: '', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', pin: '614612', village: 'Panangulam', note: '',
-                 moved: { village: 'Ponnamaravathi', city: '', state: 'Tamil Nadu', country: 'India', pin: '' } },
-    brother: { id: 'FT-06', name: 'Manikandan', relation: 'Elder brother', ta: 'அண்ணன்',      gender: 'male',   dob: '07-05-1995', died: '', photo: '', mobile: '8667433606', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', pin: '614612', village: 'Panangulam', note: '' },
-    me:      { id: 'FT-07', name: 'Azhagarsamy', relation: 'Me',    ta: 'நான்',            gender: 'male',   dob: '07-10-1998', died: '', photo: 'photos/ft-07.jpg', mobile: '8098122853', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', pin: '614612', village: 'Panangulam', note: '' },
+    sister:  { id: 'FT-05', name: 'Manjula', relation: 'Elder sister', ta: 'அக்கா',       gender: 'female', dob: '', died: '', photo: 'photos/ft-05.jpg', mobile: '', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', district: 'Thanjavur', pin: '614612', village: 'Panangulam', note: '',
+                 moved: { village: 'Ponnamaravathi', city: '', district: '', state: 'Tamil Nadu', country: 'India', pin: '' } },
+    brother: { id: 'FT-06', name: 'Manikandan', relation: 'Elder brother', ta: 'அண்ணன்',      gender: 'male',   dob: '07-05-1995', died: '', photo: '', mobile: '8667433606', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', district: 'Thanjavur', pin: '614612', village: 'Panangulam', note: '' },
+    me:      { id: 'FT-07', name: 'Azhagarsamy', relation: 'Me',    ta: 'நான்',            gender: 'male',   dob: '07-10-1998', died: '', photo: 'photos/ft-07.jpg', mobile: '8098122853', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', district: 'Thanjavur', pin: '614612', village: 'Panangulam', note: '' },
 
     // Akka married into Amma's side: Raja is Narayanan's son, and Narayanan is Amma's brother
-    raja:    { id: 'FT-12', name: 'Raja', relation: "Sister's husband", ta: 'அத்தான்', also: [{ relation: "Maternal uncle's son", ta: 'மாமா மகன்' }], gender: 'male', dob: '', died: '', photo: 'photos/ft-12.jpg', mobile: '', country: 'India', state: 'Tamil Nadu', city: '', pin: '', village: 'Ponnamaravathi', note: 'Narayanan\'s son — so Akka married into Amma\'s side of the family.' },
-    arjun:   { id: 'FT-13', name: 'Arjun', relation: "Sister's son", ta: 'அக்கா மகன்',    gender: 'male',   dob: '26-09-2010', died: '', photo: '', mobile: '', country: 'India', state: 'Tamil Nadu', city: '', pin: '', village: 'Ponnamaravathi', note: '' },
-    aravind: { id: 'FT-14', name: 'Aravind', relation: "Sister's son", ta: 'அக்கா மகன்',    gender: 'male',   dob: '15-04-2014', died: '', photo: '', mobile: '', country: 'India', state: 'Tamil Nadu', city: '', pin: '', village: 'Ponnamaravathi', note: '' },
+    raja:    { id: 'FT-12', name: 'Raja', relation: "Sister's husband", ta: 'அத்தான்', also: [{ relation: "Maternal uncle's son", ta: 'மாமா மகன்' }], gender: 'male', dob: '', died: '', photo: 'photos/ft-12.jpg', mobile: '', country: 'India', state: 'Tamil Nadu', city: '', district: '', pin: '', village: 'Ponnamaravathi', note: 'Narayanan\'s son — so Akka married into Amma\'s side of the family.' },
+    arjun:   { id: 'FT-13', name: 'Arjun', relation: "Sister's son", ta: 'அக்கா மகன்',    gender: 'male',   dob: '26-09-2010', died: '', photo: '', mobile: '', country: 'India', state: 'Tamil Nadu', city: '', district: '', pin: '', village: 'Ponnamaravathi', note: '' },
+    aravind: { id: 'FT-14', name: 'Aravind', relation: "Sister's son", ta: 'அக்கா மகன்',    gender: 'male',   dob: '15-04-2014', died: '', photo: '', mobile: '', country: 'India', state: 'Tamil Nadu', city: '', district: '', pin: '', village: 'Ponnamaravathi', note: '' },
 
-    narayanan:    { id: 'FT-15', name: 'Narayanan', relation: "Mother's brother", ta: 'மாமா', gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: 'Raja\'s father.' },
-    parameshwari: { id: 'FT-16', name: 'Parameshwari', relation: "Maternal uncle's wife", ta: 'மாமி', gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    narayanan:    { id: 'FT-15', name: 'Narayanan', relation: "Mother's brother", ta: 'மாமா', gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', district: '', pin: '', village: '', note: 'Raja\'s father.' },
+    parameshwari: { id: 'FT-16', name: 'Parameshwari', relation: "Maternal uncle's wife", ta: 'மாமி', gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', district: '', pin: '', village: '', note: '' },
 
     // Amma's parents: their children are Lakshmi (FT-04) and Narayanan (FT-15)
-    thathaAmma: { id: 'FT-17', name: 'Dhanabal', relation: "Mother's father", ta: 'தாத்தா', gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: '', state: '', city: '', pin: '', village: '', note: '' },
-    paattiAmma: { id: 'FT-18', name: 'Pushbambal', relation: "Mother's mother", ta: 'பாட்டி', gender: 'female', dob: '', died: '', photo: '', mobile: '', country: '', state: '', city: '', pin: '', village: '', note: '' },
+    thathaAmma: { id: 'FT-17', name: 'Dhanabal', relation: "Mother's father", ta: 'தாத்தா', gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: '', state: '', city: '', district: '', pin: '', village: '', note: '' },
+    paattiAmma: { id: 'FT-18', name: 'Pushbambal', relation: "Mother's mother", ta: 'பாட்டி', gender: 'female', dob: '', died: '', photo: '', mobile: '', country: '', state: '', city: '', district: '', pin: '', village: '', note: '' },
 
-    cousin1: { id: 'FT-10', name: '', relation: "Athai's daughter", ta: 'மச்சினிச்சி', gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
-    cousin2: { id: 'FT-11', name: '', relation: "Athai's son",      ta: 'மச்சான்',     gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    cousin1: { id: 'FT-10', name: '', relation: "Athai's daughter", ta: 'மச்சினிச்சி', gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', district: '', pin: '', village: '', note: '' },
+    cousin2: { id: 'FT-11', name: '', relation: "Athai's son",      ta: 'மச்சான்',     gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', district: '', pin: '', village: '', note: '' },
   };
 
   /* ---------- 3. TREE: the shape of the family ----------
@@ -476,9 +476,9 @@
     cards.forEach(c => {
       const p = person(c.dataset.key);
       const m = p.moved || {};
-      const hay = [p.id, p.name, p.relation, p.ta, p.mobile, p.village, p.city, p.state, p.country,
+      const hay = [p.id, p.name, p.relation, p.ta, p.mobile, p.village, p.city, p.district, p.state, p.country,
                    ...(p.also || []).flatMap(r => [r.relation, r.ta]),
-                   m.village, m.city, m.state, m.country,
+                   m.village, m.city, m.district, m.state, m.country,
                    isGone(p) ? 'late passed away' : 'living'].filter(Boolean).join(' ').toLowerCase();
       const hit = hay.includes(q);
       c.classList.toggle('card--hit', hit);
@@ -590,6 +590,7 @@
     const rows = [
       ['Place', a.village],
       ['City / town', a.city],
+      ['District', a.district],
       ['State', a.state],
       ['Country', a.country],
       ['PIN code', a.pin],
@@ -617,7 +618,7 @@
 
   // the address as one line, the way you would write it on an envelope
   function addrLine(a) {
-    return [a.village, a.city, a.state, a.pin, a.country].filter(Boolean).join(', ');
+    return [a.village, a.city, a.district, a.state, a.pin, a.country].filter(Boolean).join(', ');
   }
 
   // a named address, for someone who has two

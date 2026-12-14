@@ -208,7 +208,7 @@ refuses dates still to come. Once opened it does not ask again in that browser t
   `[{ relation: "Maternal uncle's son", ta: 'மாமா மகன்' }]` — Raja is both), `gender`,
   `dob` written `DD-MM-YYYY` and shown as `DD/MM/YYYY`, `died` (empty for someone living), `photo`,
   `mobile`, `village` (their place, shown as
-  **Place**), and country / state / city / pin. Each address is one panel in the pop-up, with a
+  **Place**), and country / state / district / city / pin. Each address is one panel in the pop-up, with a
   **Open in Maps** button that hands the whole address to Google Maps. **The age is never typed** — it is worked out from `dob`, so it is right every year. The
   mobile number shows in the pop-up as a tap-to-call link.
 - `moved` — only for someone who married into another place. Give them

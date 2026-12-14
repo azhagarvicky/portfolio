@@ -32,7 +32,7 @@
               addresses — பிறந்த வீடு (born home) and புகுந்த வீடு (married home) —
               and the card reads "Panangulam → Ponnamaravathi"                      */
   const PEOPLE = {
-    thatha:  { id: 'FT-01', name: 'Alagar Sami', relation: 'Grandfather', ta: 'தாத்தா', gender: 'male',   dob: '', died: '', gone: true, photo: '', mobile: '', country: 'India', state: '', city: '', district: '', pin: '', village: '', note: 'Azhagarsamy (FT-07) carries his name.' },
+    thatha:  { id: 'FT-01', name: 'Azhagarsamy', relation: 'Grandfather', ta: 'தாத்தா', gender: 'male',   dob: '', died: '', gone: true, photo: '', mobile: '', country: 'India', state: '', city: '', district: '', pin: '', village: '', note: 'The same name as FT-07, who is named after him.' },
     paatti:  { id: 'FT-02', name: 'Seedaiyammal', relation: 'Grandmother', ta: 'பாட்டி', gender: 'female', dob: '', died: '', gone: true, photo: '', mobile: '', country: 'India', state: '', city: '', district: '', pin: '', village: '', note: '' },
 
     appa:    { id: 'FT-03', name: 'Subburaj', relation: 'Father',   ta: 'அப்பா',       gender: 'male',   dob: '', died: '', gone: true, photo: '', mobile: '', country: 'India', state: '', city: '', district: '', pin: '', village: '', note: '' },
@@ -45,7 +45,7 @@
     sister:  { id: 'FT-05', name: 'Manjula', relation: 'Elder sister', ta: 'அக்கா',       gender: 'female', dob: '', died: '', photo: 'photos/ft-05.jpg', mobile: '', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', district: 'Thanjavur', pin: '614612', village: 'Panangulam', note: '',
                  moved: { village: 'Ponnamaravathi', city: '', district: '', state: 'Tamil Nadu', country: 'India', pin: '' } },
     brother: { id: 'FT-06', name: 'Manikandan', relation: 'Elder brother', ta: 'அண்ணன்',      gender: 'male',   dob: '07-05-1995', died: '', photo: '', mobile: '8667433606', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', district: 'Thanjavur', pin: '614612', village: 'Panangulam', note: '' },
-    me:      { id: 'FT-07', name: 'Azhagarsamy', relation: 'Me',    ta: 'நான்',            gender: 'male',   dob: '07-10-1998', died: '', photo: 'photos/ft-07.jpg', mobile: '8098122853', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', district: 'Thanjavur', pin: '614612', village: 'Panangulam', note: '' },
+    me:      { id: 'FT-07', name: 'Azhagarsamy', relation: 'Me',    ta: 'நான்',            gender: 'male',   dob: '07-10-1998', died: '', photo: 'photos/ft-07.jpg', mobile: '8098122853', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', district: 'Thanjavur', pin: '614612', village: 'Panangulam', note: 'Named after Thatha, FT-01 — the same name.' },
 
     // Akka married into Amma's side: Raja is Narayanan's son, and Narayanan is Amma's brother
     raja:    { id: 'FT-12', name: 'Raja', relation: "Sister's husband", ta: 'அத்தான்', also: [{ relation: "Maternal uncle's son", ta: 'மாமா மகன்' }], gender: 'male', dob: '', died: '', photo: 'photos/ft-12.jpg', mobile: '', country: 'India', state: 'Tamil Nadu', city: '', district: '', pin: '', village: 'Ponnamaravathi', note: 'Narayanan\'s son — so Akka married into Amma\'s side of the family.' },

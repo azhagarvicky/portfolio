@@ -36,30 +36,53 @@
     paatti:  { id: 'FT-02', name: '', relation: 'Grandmother',      ta: 'பாட்டி',      gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
 
     appa:    { id: 'FT-03', name: 'Subburaj', relation: 'Father',   ta: 'அப்பா',       gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
-    amma:    { id: 'FT-04', name: '', relation: 'Mother',           ta: 'அம்மா',       gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    amma:    { id: 'FT-04', name: 'Lakshmi', relation: 'Mother',    ta: 'அம்மா',       gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
 
     // 'maama' is kept as the key for the athai's husband; the Tamil word for him is அத்திம்பேர்
     athai:   { id: 'FT-08', name: '', relation: "Father's sister",  ta: 'அத்தை',       gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
     maama:   { id: 'FT-09', name: '', relation: "Athai's husband",  ta: 'அத்திம்பேர்', gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
 
-    sister:  { id: 'FT-05', name: 'Manjula', relation: 'Sister',    ta: 'அக்கா',       gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', pin: '614612', village: 'Panangulam', note: '',
+    sister:  { id: 'FT-05', name: 'Manjula', relation: 'Sister',    ta: 'அக்கா',       gender: 'female', dob: '', died: '', photo: 'photos/ft-05.jpg', mobile: '', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', pin: '614612', village: 'Panangulam', note: '',
                  moved: { village: 'Ponnamaravathi', city: '', state: 'Tamil Nadu', country: 'India', pin: '' } },
-    brother: { id: 'FT-06', name: 'Manigandan', relation: 'Brother', ta: 'அண்ணா',      gender: 'male',   dob: '07-05-1995', died: '', photo: '', mobile: '', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', pin: '614612', village: 'Panangulam', note: '' },
+    brother: { id: 'FT-06', name: 'Manikandan', relation: 'Brother', ta: 'அண்ணா',      gender: 'male',   dob: '07-05-1995', died: '', photo: '', mobile: '', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', pin: '614612', village: 'Panangulam', note: '' },
     me:      { id: 'FT-07', name: 'Azhagarsamy', relation: 'Me',    ta: '',            gender: 'male',   dob: '07-10-1998', died: '', photo: 'photos/ft-07.jpg', mobile: '8098122853', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', pin: '614612', village: 'Panangulam', note: '' },
+
+    // Akka married into Amma's side: Raja is Narayanan's son, and Narayanan is Amma's brother
+    raja:    { id: 'FT-12', name: 'Raja', relation: "Akka's husband", ta: 'அத்தான்',   gender: 'male',   dob: '', died: '', photo: 'photos/ft-12.jpg', mobile: '', country: 'India', state: 'Tamil Nadu', city: '', pin: '', village: 'Ponnamaravathi', note: 'Narayanan\'s son — so Akka married into Amma\'s side of the family.' },
+    arjun:   { id: 'FT-13', name: 'Arjun', relation: "Akka's son",   ta: 'மருமகன்',    gender: 'male',   dob: '26-09-2010', died: '', photo: '', mobile: '', country: 'India', state: 'Tamil Nadu', city: '', pin: '', village: 'Ponnamaravathi', note: '' },
+    aravind: { id: 'FT-14', name: 'Aravind', relation: "Akka's son", ta: 'மருமகன்',    gender: 'male',   dob: '15-04-2014', died: '', photo: '', mobile: '', country: 'India', state: 'Tamil Nadu', city: '', pin: '', village: 'Ponnamaravathi', note: '' },
+
+    narayanan:    { id: 'FT-15', name: 'Narayanan', relation: "Amma's brother", ta: 'மாமா', gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: 'Raja\'s father.' },
+    parameshwari: { id: 'FT-16', name: 'Parameshwari', relation: "Maama's wife", ta: 'மாமி', gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
 
     cousin1: { id: 'FT-10', name: '', relation: "Athai's daughter", ta: 'மச்சினிச்சி', gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
     cousin2: { id: 'FT-11', name: '', relation: "Athai's son",      ta: 'மச்சான்',     gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
   };
 
   /* ---------- 3. TREE: the shape of the family ----------
-     A couple sits side by side; everyone under "children" hangs below them.      */
-  const TREE = {
-    couple: ['thatha', 'paatti'],
-    children: [
-      { couple: ['appa', 'amma'],   children: [{ person: 'sister' }, { person: 'brother' }, { person: 'me' }] },
-      { couple: ['athai', 'maama'], children: [{ person: 'cousin1' }, { person: 'cousin2' }] },
-    ],
-  };
+     A couple sits side by side; everyone under "children" hangs below them.
+     Each block in the list is one branch, with its own heading. Someone who
+     belongs in two places (Raja: Akka's husband, and his parents' son) is put
+     in both, the second time with again: true, which marks the card as a repeat. */
+  const TREE = [
+    {
+      title: 'அப்பா வழி', titleEn: "Appa's side",
+      couple: ['thatha', 'paatti'],
+      children: [
+        { couple: ['appa', 'amma'], children: [
+          { couple: ['sister', 'raja'], children: [{ person: 'arjun' }, { person: 'aravind' }] },
+          { person: 'brother' },
+          { person: 'me' },
+        ] },
+        { couple: ['athai', 'maama'], children: [{ person: 'cousin1' }, { person: 'cousin2' }] },
+      ],
+    },
+    {
+      title: 'அம்மா வழி', titleEn: "Amma's side",
+      couple: ['narayanan', 'parameshwari'],
+      children: [{ person: 'raja', again: true }],
+    },
+  ];
 
   /* ================= nothing below here needs editing ================= */
 
@@ -249,6 +272,7 @@
     document.body.classList.remove('is-locked');
     buildTree();
     requestAnimationFrame(fit);
+    celebrate();
   }
 
   function initGate() {
@@ -295,11 +319,11 @@
     box.prepend(img);
   }
 
-  function cardEl(key) {
+  function cardEl(key, again) {
     const p = person(key);
     const gone = isGone(p);
     const age = gone ? ageAt(p.dob, p.died) : ageFrom(p.dob);
-    const b = el('button', `card card--${p.gender === 'female' ? 'f' : 'm'}${key === 'me' ? ' card--me' : ''}${gone ? ' card--gone' : ''}`);
+    const b = el('button', `card card--${p.gender === 'female' ? 'f' : 'm'}${key === 'me' ? ' card--me' : ''}${gone ? ' card--gone' : ''}${isBirthday(p) ? ' card--bday' : ''}`);
     b.type = 'button';
     b.dataset.key = key;
 
@@ -312,6 +336,7 @@
     const name = el('span', 'card__name' + (p.name ? '' : ' card__name--empty'));
     if (gone) { name.append(el('span', 'late', 'Late')); name.append(document.createTextNode(' ')); }
     name.append(document.createTextNode(p.name || 'Add name'));
+    if (isBirthday(p)) { name.append(document.createTextNode(' ')); name.append(el('span', 'cake', '🎂')); }
     const relLine = el('span', 'card__rel');
     relLine.append(document.createTextNode(p.relation || ''));
     if (p.ta) { relLine.append(document.createTextNode(' · ')); relLine.append(el('span', 'ta', p.ta)); }
@@ -327,6 +352,11 @@
 
     const inner = el('span', 'card__in');
     inner.append(pic, who, ageBox);
+    if (again) {
+      const mark = el('span', 'card__again', '↑');
+      mark.title = 'The same person, shown again';
+      inner.append(mark);
+    }
     b.append(inner);
     b.setAttribute('aria-label', `${gone ? 'Late ' : ''}${p.name || p.relation}${p.relation && p.name ? ', ' + p.relation : ''}${age == null ? '' : (gone ? ', lived to ' : ', age ') + age}. Open for details.`);
     b.addEventListener('click', () => openSheet(key));
@@ -355,7 +385,7 @@
     keys.forEach((k, i) => {
       if (!PEOPLE[k]) return;
       if (i) couple.append(el('span', 'knot'));
-      couple.append(cardEl(k));
+      couple.append(cardEl(k, node.again));
     });
     unit.append(couple);
     if (node.children && node.children.length) {
@@ -369,7 +399,18 @@
   function buildTree() {
     stage.textContent = '';
     const trunk = el('div', 'trunk');
-    trunk.append(unitEl(TREE));
+    (Array.isArray(TREE) ? TREE : [TREE]).forEach(block => {
+      const branch = el('div', 'branch');
+      if (block.title || block.titleEn) {
+        const h = el('div', 'branch__h');
+        if (block.title) h.append(el('span', 'ta', block.title));
+        if (block.title && block.titleEn) h.append(document.createTextNode(' · '));
+        if (block.titleEn) h.append(document.createTextNode(block.titleEn));
+        branch.append(h);
+      }
+      branch.append(unitEl(block));
+      trunk.append(branch);
+    });
     stage.append(trunk);
     if (!fitBox) {
       fitBox = el('div', 'stagefit');
@@ -426,6 +467,82 @@
     });
   }
 
+  /* ================= birthdays ================= */
+  // whose birthday is today? (someone who has passed is remembered, not celebrated)
+  function birthdaysToday() {
+    const now = new Date();
+    const d = String(now.getDate()).padStart(2, '0'), m = String(now.getMonth() + 1).padStart(2, '0');
+    return Object.keys(PEOPLE).filter(k => {
+      const p = PEOPLE[k];
+      if (!p.dob || isGone(p)) return false;
+      const [dd, mm] = p.dob.split('-');
+      return dd === d && mm === m;
+    });
+  }
+
+  const isBirthday = p => {
+    if (!p.dob || isGone(p)) return false;
+    const now = new Date();
+    const [dd, mm] = p.dob.split('-');
+    return dd === String(now.getDate()).padStart(2, '0') && mm === String(now.getMonth() + 1).padStart(2, '0');
+  };
+
+  // the line that stays at the top of the page all day
+  function birthdayBanner(keys) {
+    const bar = el('div', 'bday');
+    bar.setAttribute('role', 'status');
+    const cake = el('span', 'bday__cake', '🎂');
+    const text = el('p', 'bday__text');
+    const names = keys.map(k => {
+      const p = PEOPLE[k], age = ageFrom(p.dob);
+      return (p.name || p.relation) + (age == null ? '' : ` (${age})`);
+    });
+    const who = names.length === 1 ? names[0]
+      : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+    text.append(el('strong', null, who));
+    text.append(document.createTextNode(names.length === 1 ? ' has a birthday today' : ' have birthdays today'));
+    const go = el('button', 'bday__go', 'Show');
+    go.type = 'button';
+    go.addEventListener('click', () => {
+      const card = stage.querySelector(`.card[data-key="${keys[0]}"]`);
+      if (card) { card.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' }); card.focus(); }
+    });
+    const shut = el('button', 'bday__x', '✕');
+    shut.type = 'button';
+    shut.setAttribute('aria-label', 'Hide this line');
+    shut.addEventListener('click', () => bar.remove());
+    bar.append(cake, text, go, shut);
+    return bar;
+  }
+
+  // a few seconds of confetti, then it is gone
+  function confetti() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const layer = el('div', 'confetti');
+    const colours = ['#B3A4FF', '#FF9BC8', '#7FB2FF', '#E6B35C', '#4ADE80', '#EFEBF7'];
+    for (let i = 0; i < 70; i++) {
+      const bit = el('i');
+      bit.style.left = (Math.random() * 100).toFixed(2) + '%';
+      bit.style.background = colours[i % colours.length];
+      bit.style.animationDelay = (Math.random() * 0.7).toFixed(2) + 's';
+      bit.style.animationDuration = (2 + Math.random() * 0.9).toFixed(2) + 's';
+      bit.style.setProperty('--spin', (Math.random() * 720 - 360).toFixed(0) + 'deg');
+      bit.style.setProperty('--drift', (Math.random() * 120 - 60).toFixed(0) + 'px');
+      if (i % 3 === 0) bit.style.borderRadius = '50%';
+      layer.append(bit);
+    }
+    document.body.append(layer);
+    setTimeout(() => layer.remove(), 3400);
+  }
+
+  function celebrate() {
+    const keys = birthdaysToday();
+    if (!keys.length) return;
+    const old = $('.bday'); if (old) old.remove();
+    canvas.parentNode.insertBefore(birthdayBanner(keys), canvas);
+    confetti();
+  }
+
   /* ================= the person pop-up ================= */
   const sheet = $('#sheet');
 
@@ -452,7 +569,7 @@
       box.append(h);
     }
     const rows = [
-      ['Place · ஊர்', a.village],
+      ['Place', a.village],
       ['City / town', a.city],
       ['State', a.state],
       ['Country', a.country],
@@ -464,7 +581,24 @@
       r.append(el('strong', value ? null : 'none', value || 'Not added'));
       box.append(r);
     });
+    const line = addrLine(a);
+    if (line) {
+      const go = el('a', 'addrbox__map');
+      go.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(line);
+      go.target = '_blank';
+      go.rel = 'noopener';
+      go.append(el('span', 'addrbox__pin', '◎'));
+      go.append(document.createTextNode('Open in Maps'));
+      go.append(el('i', null, '↗'));
+      go.setAttribute('aria-label', 'Open this address in Maps: ' + line);
+      box.append(go);
+    }
     return box;
+  }
+
+  // the address as one line, the way you would write it on an envelope
+  function addrLine(a) {
+    return [a.village, a.city, a.state, a.pin, a.country].filter(Boolean).join(', ');
   }
 
   // a named address, for someone who has two

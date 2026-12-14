@@ -206,17 +206,28 @@ refuses dates still to come. Once opened it does not ask again in that browser t
   (free text, e.g. `Father`), `ta` (the Tamil word,
   e.g. `அப்பா`), `gender`, `dob` as `DD-MM-YYYY`, `died` (empty for someone living), `photo`,
   `mobile`, `village` (their place, shown as
-  **Place · ஊர்**), and country / state / city / pin. **The age is never typed** — it is worked out from `dob`, so it is right every year. The
+  **Place**), and country / state / city / pin. Each address is one panel in the pop-up, with a
+  **Open in Maps** button that hands the whole address to Google Maps. **The age is never typed** — it is worked out from `dob`, so it is right every year. The
   mobile number shows in the pop-up as a tap-to-call link.
 - `moved` — only for someone who married into another place. Give them
   `moved: { village: 'Ponnamaravathi', city: '', state: 'Tamil Nadu', country: 'India', pin: '' }`
   and their pop-up shows two addresses under **Address** — **பிறந்த வீடு · Born home** (the fields
   above) and **புகுந்த வீடு · Married home**, each one box read straight down — while their card reads
   `Panangulam → Ponnamaravathi`. Both places are searchable.
-- `TREE` — the shape: a `couple` sits side by side and everyone under its `children` hangs below.
+- `TREE` — the shape, as a list of branches. Each branch has a `title` (Tamil) and `titleEn`, a
+  `couple` side by side, and everyone under its `children` hanging below. Today there are two:
+  அப்பா வழி and அம்மா வழி. Someone who belongs in both — Raja is Akka's husband *and* Narayanan's
+  son — is listed in both, the second time as `{ person: 'raja', again: true }`, which marks that
+  card with a small ↑ so it reads as the same man, not a second one.
   Add a person to `PEOPLE`, then put their key in `TREE`.
 
-**Every person has an ID.** `FT-01` at the top of the tree down to `FT-11`, shown as a chip in their
+**Birthdays.** When someone's `dob` falls on today's date the page says so on its own: a line
+across the top — *🎂 Arjun (16) has a birthday today*, with a **Show** button that scrolls to them —
+their card gets a gold edge and a cake, and a few seconds of confetti falls when the tree opens.
+Several on one day are listed together. Someone who has passed away is never celebrated, and
+confetti is skipped for anyone who asks for reduced motion.
+
+**Every person has an ID.** `FT-01` at the top of the tree down to `FT-16`, shown as a chip in their
 pop-up (tap it to copy) and searchable from the header. It is the way to ask for a correction without
 ambiguity — "FT-05 is called Revathi, born 12-03-1994" — because two relatives can share a name but
 not an ID. IDs are fixed in `PEOPLE` and never change when people are added; give a new person the

@@ -204,7 +204,8 @@ refuses dates still to come. Once opened it does not ask again in that browser t
 - `GATE` — the owner name and the date of birth that opens it.
 - `PEOPLE` — one entry per person: `id` (fixed, e.g. `FT-07` — see below), `name`, `relation`
   (free text, e.g. `Father`), `ta` (the Tamil word,
-  e.g. `அப்பா`), `gender`, `dob` as `DD-MM-YYYY`, `photo`, `mobile`, `village` (their place, shown as
+  e.g. `அப்பா`), `gender`, `dob` as `DD-MM-YYYY`, `died` (empty for someone living), `photo`,
+  `mobile`, `village` (their place, shown as
   **Place · ஊர்**), and country / state / city / pin. **The age is never typed** — it is worked out from `dob`, so it is right every year. The
   mobile number shows in the pop-up as a tap-to-call link.
 - `TREE` — the shape: a `couple` sits side by side and everyone under its `children` hangs below.
@@ -216,9 +217,21 @@ ambiguity — "FT-05 is called Revathi, born 12-03-1994" — because two relativ
 not an ID. IDs are fixed in `PEOPLE` and never change when people are added; give a new person the
 next free number.
 
-**Photos.** Put a square photo (about 600×600) in `family-tree/photos/` and point a `photo` at it,
-e.g. `photo: 'photos/appa.jpg'`. Photos come only from there — the pop-up has no upload button, so a
-relative cannot put a picture of themselves into someone else's browser by accident.
+**Photos.** Put a square photo (about 600×600) in `family-tree/photos/` and point a `photo` at it.
+The convention is the person's ID, e.g. `photo: 'photos/ft-07.jpg'`. If the file is not there the box
+falls back to the person's initial, so a missing photo never shows as a broken picture. Photos come
+only from that folder — the pop-up has no upload button, so a relative cannot put a picture of
+themselves into someone else's browser by accident.
+
+**Someone who has passed away.** Give them `died: '12-03-2008'` (or `gone: true` if the date is not
+known). Their card is marked without being opened: a gold top edge, a *Late* chip before the name, the
+photo in black and white, and the age box showing the years they lived rather than their age today. The
+pop-up repeats it — *✦ Passed away · 1928 – 2008 · Lived 79 years* — shows **Age reached** instead of
+**Age**, and leaves the mobile number out.
+
+**Hovering a card.** On a mouse or trackpad the card lifts, grows a little and leans towards the
+pointer in 3D, with the photo and name standing out in front of it. Touch screens and anyone who asks
+for reduced motion get the page still.
 
 - **The page is read only.** Tapping a person shows their details; nobody can change anything from the
   page, and nothing is stored in the visitor's browser. Corrections come to you by message, quoting the

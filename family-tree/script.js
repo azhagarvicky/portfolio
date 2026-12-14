@@ -20,27 +20,30 @@
      ta       the Tamil word for that relation
      gender   'male' | 'female'
      dob      date of birth, DD-MM-YYYY — the age is worked out from this, never typed
+     died     date they passed away, DD-MM-YYYY. Filled in, the card and the pop-up say
+              "Late", show the years they lived and the age they reached. Leave it empty
+              for someone living; use gone: true if they have passed but the date is unknown
      photo    'photos/appa.jpg' for a photo kept with the site, or left empty
      mobile   their phone number, shown as a tap-to-call link
      village  their place (ஊர்) — shown as Place
      country/state/city/pin/note          the rest of where they are                */
   const PEOPLE = {
-    thatha:  { id: 'FT-01', name: '', relation: 'Grandfather',      ta: 'தாத்தா',      gender: 'male',   dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
-    paatti:  { id: 'FT-02', name: '', relation: 'Grandmother',      ta: 'பாட்டி',      gender: 'female', dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    thatha:  { id: 'FT-01', name: '', relation: 'Grandfather',      ta: 'தாத்தா',      gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    paatti:  { id: 'FT-02', name: '', relation: 'Grandmother',      ta: 'பாட்டி',      gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
 
-    appa:    { id: 'FT-03', name: 'Subburaj', relation: 'Father',   ta: 'அப்பா',       gender: 'male',   dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
-    amma:    { id: 'FT-04', name: '', relation: 'Mother',           ta: 'அம்மா',       gender: 'female', dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    appa:    { id: 'FT-03', name: 'Subburaj', relation: 'Father',   ta: 'அப்பா',       gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    amma:    { id: 'FT-04', name: '', relation: 'Mother',           ta: 'அம்மா',       gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
 
     // 'maama' is kept as the key for the athai's husband; the Tamil word for him is அத்திம்பேர்
-    athai:   { id: 'FT-08', name: '', relation: "Father's sister",  ta: 'அத்தை',       gender: 'female', dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
-    maama:   { id: 'FT-09', name: '', relation: "Athai's husband",  ta: 'அத்திம்பேர்', gender: 'male',   dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    athai:   { id: 'FT-08', name: '', relation: "Father's sister",  ta: 'அத்தை',       gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    maama:   { id: 'FT-09', name: '', relation: "Athai's husband",  ta: 'அத்திம்பேர்', gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
 
-    sister:  { id: 'FT-05', name: '', relation: 'Sister',           ta: 'அக்கா',       gender: 'female', dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
-    brother: { id: 'FT-06', name: '', relation: 'Brother',          ta: 'அண்ணா',       gender: 'male',   dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
-    me:      { id: 'FT-07', name: 'Azhagarsamy', relation: 'Me',    ta: '',            gender: 'male',   dob: '07-10-1998', photo: '', mobile: '8098122853', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', pin: '614612', village: 'Panangulam', note: '' },
+    sister:  { id: 'FT-05', name: '', relation: 'Sister',           ta: 'அக்கா',       gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    brother: { id: 'FT-06', name: '', relation: 'Brother',          ta: 'அண்ணா',       gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    me:      { id: 'FT-07', name: 'Azhagarsamy', relation: 'Me',    ta: '',            gender: 'male',   dob: '07-10-1998', died: '', photo: 'photos/ft-07.jpg', mobile: '8098122853', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', pin: '614612', village: 'Panangulam', note: '' },
 
-    cousin1: { id: 'FT-10', name: '', relation: "Athai's daughter", ta: 'மச்சினிச்சி', gender: 'female', dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
-    cousin2: { id: 'FT-11', name: '', relation: "Athai's son",      ta: 'மச்சான்',     gender: 'male',   dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    cousin1: { id: 'FT-10', name: '', relation: "Athai's daughter", ta: 'மச்சினிச்சி', gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    cousin2: { id: 'FT-11', name: '', relation: "Athai's son",      ta: 'மச்சான்',     gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
   };
 
   /* ---------- 3. TREE: the shape of the family ----------
@@ -81,6 +84,16 @@
     if (m < 0 || (m === 0 && now.getDate() < dt.getDate())) a--;
     return a >= 0 && a < 130 ? a : null;
   }
+  const isGone = p => !!(p.died || p.gone);
+  function ageAt(dob, died) {
+    const a = parseDob(dob), b = parseDob(died);
+    if (!a || !b || b < a) return null;
+    let y = b.getFullYear() - a.getFullYear();
+    const m = b.getMonth() - a.getMonth();
+    if (m < 0 || (m === 0 && b.getDate() < a.getDate())) y--;
+    return y >= 0 && y < 130 ? y : null;
+  }
+  const yearOf = s => { const d = parseDob(s); return d ? d.getFullYear() : null; };
   const prettyDob = s => { const dt = parseDob(s); return dt ? dt.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : ''; };
 
   // digits in, DD-MM-YYYY out — so the date can just be typed: 07101998
@@ -267,21 +280,33 @@
     return (src[0] || '?').toUpperCase();
   }
 
+  // a photo if the file is there, the initials if it is not — never a broken picture
+  function photoInto(box, p, lazy) {
+    const img = el('img');
+    img.alt = '';
+    if (lazy) img.loading = 'lazy';
+    img.addEventListener('error', () => { img.remove(); box.prepend(document.createTextNode(initials(p))); });
+    img.src = p.photo;
+    box.prepend(img);
+  }
+
   function cardEl(key) {
     const p = person(key);
-    const age = ageFrom(p.dob);
-    const b = el('button', `card card--${p.gender === 'female' ? 'f' : 'm'}${key === 'me' ? ' card--me' : ''}`);
+    const gone = isGone(p);
+    const age = gone ? ageAt(p.dob, p.died) : ageFrom(p.dob);
+    const b = el('button', `card card--${p.gender === 'female' ? 'f' : 'm'}${key === 'me' ? ' card--me' : ''}${gone ? ' card--gone' : ''}`);
     b.type = 'button';
     b.dataset.key = key;
 
     const pic = el('span', 'card__pic');
-    if (p.photo) { const img = el('img'); img.src = p.photo; img.alt = ''; img.loading = 'lazy'; pic.append(img); }
-    else pic.append(document.createTextNode(initials(p)));
+    if (p.photo) photoInto(pic, p, true); else pic.append(document.createTextNode(initials(p)));
     const sex = el('span', 'card__sex', p.gender === 'female' ? '♀' : '♂');
     pic.append(sex);
 
     const who = el('span', 'card__who');
-    const name = el('span', 'card__name' + (p.name ? '' : ' card__name--empty'), p.name || 'Add name');
+    const name = el('span', 'card__name' + (p.name ? '' : ' card__name--empty'));
+    if (gone) { name.append(el('span', 'late', 'Late')); name.append(document.createTextNode(' ')); }
+    name.append(document.createTextNode(p.name || 'Add name'));
     const relLine = el('span', 'card__rel');
     relLine.append(document.createTextNode(p.relation || ''));
     if (p.ta) { relLine.append(document.createTextNode(' · ')); relLine.append(el('span', 'ta', p.ta)); }
@@ -291,12 +316,29 @@
 
     const ageBox = el('span', age == null ? 'card__age card__age--none' : 'card__age');
     ageBox.append(document.createTextNode(age == null ? '—' : String(age)));
-    ageBox.append(el('small', null, age == null ? 'age' : 'yrs'));
+    ageBox.append(el('small', null, age == null ? (gone ? 'late' : 'age') : (gone ? 'lived' : 'yrs')));
 
-    b.append(pic, who, ageBox);
-    b.setAttribute('aria-label', `${p.name || p.relation}${p.relation && p.name ? ', ' + p.relation : ''}${age == null ? '' : ', age ' + age}. Open to edit.`);
+    const inner = el('span', 'card__in');
+    inner.append(pic, who, ageBox);
+    b.append(inner);
+    b.setAttribute('aria-label', `${gone ? 'Late ' : ''}${p.name || p.relation}${p.relation && p.name ? ', ' + p.relation : ''}${age == null ? '' : (gone ? ', lived to ' : ', age ') + age}. Open for details.`);
     b.addEventListener('click', () => openSheet(key));
+    tilt(b);
     return b;
+  }
+
+  // a card leans towards the pointer, like a card held in the hand
+  const canHover = () => window.matchMedia('(hover: hover)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tilt(card) {
+    card.addEventListener('pointermove', e => {
+      if (!canHover()) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 13).toFixed(2) + 'deg');
+      card.style.setProperty('--rx', ((.5 - (e.clientY - r.top) / r.height) * 11).toFixed(2) + 'deg');
+    });
+    const level = () => { card.style.removeProperty('--rx'); card.style.removeProperty('--ry'); };
+    card.addEventListener('pointerleave', level);
+    card.addEventListener('blur', level);
   }
 
   function unitEl(node) {
@@ -367,7 +409,7 @@
     if (!q) { cards.forEach(c => c.classList.remove('card--hit', 'card--dim')); return; }
     cards.forEach(c => {
       const p = person(c.dataset.key);
-      const hay = [p.id, p.name, p.relation, p.ta, p.mobile, p.village, p.city, p.state, p.country].filter(Boolean).join(' ').toLowerCase();
+      const hay = [p.id, p.name, p.relation, p.ta, p.mobile, p.village, p.city, p.state, p.country, isGone(p) ? 'late passed away' : 'living'].filter(Boolean).join(' ').toLowerCase();
       const hit = hay.includes(q);
       c.classList.toggle('card--hit', hit);
       c.classList.toggle('card--dim', !hit);
@@ -392,14 +434,18 @@
 
   function openSheet(key) {
     const p = person(key);
+    const gone = isGone(p);
+    const lived = gone ? ageAt(p.dob, p.died) : null;
     sheet.textContent = '';
 
     // head: the photo first and centred, then the name, then how they are related
     const head = el('div', 'sheet__head');
-    const pic = el('div', `sheet__pic sheet__pic--${p.gender === 'female' ? 'f' : 'm'}`);
-    if (p.photo) { const img = el('img'); img.src = p.photo; img.alt = ''; pic.append(img); } else pic.textContent = initials(p);
+    const pic = el('div', `sheet__pic sheet__pic--${p.gender === 'female' ? 'f' : 'm'}${gone ? ' sheet__pic--gone' : ''}`);
+    if (p.photo) photoInto(pic, p, false); else pic.textContent = initials(p);
     const title = el('div', 'sheet__title');
-    const h2 = el('h2'); h2.id = 'sheetName'; h2.textContent = p.name || p.relation || 'This person';
+    const h2 = el('h2'); h2.id = 'sheetName';
+    if (gone) { h2.append(el('span', 'late', 'Late')); h2.append(document.createTextNode(' ')); }
+    h2.append(document.createTextNode(p.name || p.relation || 'This person'));
     const sub = el('p');
     if (p.id) {
       const chip = el('button', 'sheet__id', p.id);
@@ -415,6 +461,15 @@
     sub.append(document.createTextNode(p.relation || ''));
     if (p.ta) { sub.append(document.createTextNode(' · ')); sub.append(el('span', 'ta', p.ta)); }
     title.append(h2, sub);
+    if (gone) {
+      const band = el('p', 'sheet__gone');
+      const born = yearOf(p.dob), left = yearOf(p.died);
+      const span = born && left ? `${born} – ${left}` : left ? `until ${left}` : '';
+      band.append(el('span', 'sheet__gone__mark', '✦'));
+      band.append(el('span', null, span ? `Passed away · ${span}` : 'Passed away'));
+      if (lived != null) band.append(el('small', null, `Lived ${lived} years`));
+      title.append(band);
+    }
     const close = el('button', 'sheet__close', '✕');
     close.type = 'button'; close.setAttribute('aria-label', 'Close');
     close.addEventListener('click', () => sheet.close());
@@ -425,9 +480,11 @@
     const age = ageFrom(p.dob);
     const facts = el('div', 'facts');
     facts.append(
-      fact('Age', age == null ? '' : `${age} years`),
+      gone ? fact('Age reached', lived == null ? '' : `${lived} years`)
+           : fact('Age', age == null ? '' : `${age} years`),
       fact('Date of birth', prettyDob(p.dob)),
-      fact('Mobile', p.mobile, p.mobile ? 'tel:' + p.mobile.replace(/[^\d+]/g, '') : ''),
+      ...(gone ? [fact('Passed away', prettyDob(p.died))] : []),
+      ...(gone ? [] : [fact('Mobile', p.mobile, p.mobile ? 'tel:' + p.mobile.replace(/[^\d+]/g, '') : '')]),
       fact('Place · ஊர்', p.village),
       fact('City / town', p.city),
       fact('State', p.state),
@@ -446,6 +503,7 @@
     foot.append(close2);
     body.append(foot);
 
+    sheet.className = gone ? 'sheet sheet--gone' : 'sheet';
     sheet.append(head, body);
     if (!sheet.open) sheet.showModal();
   }

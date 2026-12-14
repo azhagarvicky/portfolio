@@ -26,7 +26,7 @@ STATIC_PAGES=("mylai-pantry/" "tracker/")
 PAGES=("" "aruvi-ice-cream/" "${STATIC_PAGES[@]}")
 # Personal pages: shared by link only, so they stay out of the sitemap and carry
 # noindex in production too (it is written into their own index.html).
-PRIVATE_PAGES=("azhagar-weds-ramila/")
+PRIVATE_PAGES=("azhagar-weds-ramila/" "family-tree/")
 # Old addresses kept as folders whose index.html forwards to the new address.
 REDIRECTS=("wedding/")
 

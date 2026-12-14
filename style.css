@@ -1060,6 +1060,7 @@ button { font: inherit; color: inherit; }
 .footer__col a:hover { opacity: 1; color: var(--lav); }
 
 /* Wedding button: opens the secret-code gate */
+.footer__private { display: grid; gap: 12px; align-content: start; }
 .wed-cta {
   display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px;
   width: 100%; padding: 14px 16px;

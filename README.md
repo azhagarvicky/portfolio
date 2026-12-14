@@ -180,6 +180,51 @@ verified this app" choose Advanced → Go to …) → Deploy → New deployment 
 **Me**, Who has access **Anyone** → Deploy. Put the web-app URL in `reminders.endpoint` in the private
 invitation and lock it again.
 
+## Family Tree (private)
+
+A family tree at `/family-tree/`, linked from the footer's *Private* column
+(UAT: https://uat.azhagar.com/family-tree/ · production: https://azhagar.com/family-tree/).
+Plain HTML/CSS/JS, no build step. It exists so that when you meet a relative you can place
+them straight away: who they are, how they are related, and which ஊர் they are from.
+
+```
+family-tree/index.html   the code screen, the tree and the person pop-up
+family-tree/script.js    GATE, PEOPLE and TREE at the top — edit those; behaviour below
+family-tree/style.css    colours, fonts, layout
+family-tree/photos/      permanent photos, e.g. photos/appa.jpg
+```
+
+**The code screen.** Before the tree opens it asks for three things: the Customer ID (frozen on
+`AZHAGARSAMY`), the date of birth, and *"enter your relation with Azhagarsamy"* in free text. The date
+can be typed as eight digits (`07101998`) or picked from a calendar. The relation is shown back at the
+top of the tree ("Viewing as Brother"), so you know who was looking. Once opened it does not ask again
+in that browser tab.
+
+**Change who is in the tree:** edit the three blocks at the top of `script.js`.
+
+- `GATE` — the customer name and the date of birth that opens it.
+- `PEOPLE` — one entry per person: `name`, `relation` (free text, e.g. `Father`), `ta` (the Tamil word,
+  e.g. `அப்பா`), `gender`, `dob` as `DD-MM-YYYY`, `photo`, and country / state / city / pin / village.
+  **The age is never typed** — it is worked out from `dob`, so it is right every year.
+- `TREE` — the shape: a `couple` sits side by side and everyone under its `children` hangs below.
+  Add a person to `PEOPLE`, then put their key in `TREE`.
+
+**Photos.** A photo in `family-tree/photos/` (square, about 600×600) and referenced from `PEOPLE` is
+part of the site and everyone sees it. A photo uploaded from the pop-up is cropped square, shrunk to
+360 px and kept **in that visitor's browser only**.
+
+- **What a visitor changes stays with them.** Every edit from the pop-up is saved in their own browser
+  (localStorage) — it never reaches the site or you. `⋯ → Download my changes` writes
+  `family-tree-changes.json`, which another browser can load back. To make something permanent for
+  everyone it has to go into `PEOPLE` in `script.js` and be pushed. If relatives should be able to send
+  photos and details for real, that needs a backend — the Google Apps Script + Sheet behind the wedding
+  RSVP (`tools/reminders.gs`) is the pattern already used in this repo.
+- **The code screen is a doorbell, not a lock.** `PEOPLE` is part of the published page, so anyone with
+  the link can read the names in the page source without the date of birth. That is fine while the names
+  are placeholders. Before real dates of birth and villages go in, encrypt it the way the wedding
+  invitation is (`tools/lock-invite.mjs`, AES-256-GCM, key from a code).
+- The page is listed in `PRIVATE_PAGES` in `build.sh`: it carries `noindex` and stays out of the sitemap.
+
 ## UAT and production
 
 | Environment | URL | Updates when | Hosted by |

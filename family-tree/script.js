@@ -20,25 +20,26 @@
      ta       the Tamil word for that relation
      gender   'male' | 'female'
      dob      date of birth, DD-MM-YYYY — the age is worked out from this, never typed
-     photo    'photos/appa.jpg' for a permanent photo, or left empty
+     photo    'photos/appa.jpg' for a photo kept with the site, or left empty
+     mobile   their phone number, shown as a tap-to-call link
      country/state/city/pin/village/note  filled in from the pop-up                     */
   const PEOPLE = {
-    thatha:  { name: '', relation: 'Grandfather',      ta: 'தாத்தா',      gender: 'male',   dob: '', photo: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
-    paatti:  { name: '', relation: 'Grandmother',      ta: 'பாட்டி',      gender: 'female', dob: '', photo: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    thatha:  { name: '', relation: 'Grandfather',      ta: 'தாத்தா',      gender: 'male',   dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    paatti:  { name: '', relation: 'Grandmother',      ta: 'பாட்டி',      gender: 'female', dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
 
-    appa:    { name: 'Subburaj', relation: 'Father',   ta: 'அப்பா',       gender: 'male',   dob: '', photo: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
-    amma:    { name: '', relation: 'Mother',           ta: 'அம்மா',       gender: 'female', dob: '', photo: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    appa:    { name: 'Subburaj', relation: 'Father',   ta: 'அப்பா',       gender: 'male',   dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    amma:    { name: '', relation: 'Mother',           ta: 'அம்மா',       gender: 'female', dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
 
     // 'maama' is kept as the key for the athai's husband; the Tamil word for him is அத்திம்பேர்
-    athai:   { name: '', relation: "Father's sister",  ta: 'அத்தை',       gender: 'female', dob: '', photo: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
-    maama:   { name: '', relation: "Athai's husband",  ta: 'அத்திம்பேர்', gender: 'male',   dob: '', photo: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    athai:   { name: '', relation: "Father's sister",  ta: 'அத்தை',       gender: 'female', dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    maama:   { name: '', relation: "Athai's husband",  ta: 'அத்திம்பேர்', gender: 'male',   dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
 
-    sister:  { name: '', relation: 'Sister',           ta: 'அக்கா',       gender: 'female', dob: '', photo: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
-    brother: { name: '', relation: 'Brother',          ta: 'அண்ணா',       gender: 'male',   dob: '', photo: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
-    me:      { name: 'Azhagarsamy', relation: 'Me',    ta: '',            gender: 'male',   dob: '07-10-1998', photo: '', country: 'India', state: 'Tamil Nadu', city: '', pin: '', village: '', note: '' },
+    sister:  { name: '', relation: 'Sister',           ta: 'அக்கா',       gender: 'female', dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    brother: { name: '', relation: 'Brother',          ta: 'அண்ணா',       gender: 'male',   dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    me:      { name: 'Azhagarsamy', relation: 'Me',    ta: '',            gender: 'male',   dob: '07-10-1998', photo: '', mobile: '', country: 'India', state: 'Tamil Nadu', city: '', pin: '', village: '', note: '' },
 
-    cousin1: { name: '', relation: "Athai's daughter", ta: 'மச்சினிச்சி', gender: 'female', dob: '', photo: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
-    cousin2: { name: '', relation: "Athai's son",      ta: 'மச்சான்',     gender: 'male',   dob: '', photo: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    cousin1: { name: '', relation: "Athai's daughter", ta: 'மச்சினிச்சி', gender: 'female', dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    cousin2: { name: '', relation: "Athai's son",      ta: 'மச்சான்',     gender: 'male',   dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
   };
 
   /* ---------- 3. TREE: the shape of the family ----------
@@ -375,7 +376,7 @@
     if (!q) { cards.forEach(c => c.classList.remove('card--hit', 'card--dim')); return; }
     cards.forEach(c => {
       const p = person(c.dataset.key);
-      const hay = [p.name, p.relation, p.ta, p.village, p.city, p.state, p.country].filter(Boolean).join(' ').toLowerCase();
+      const hay = [p.name, p.relation, p.ta, p.mobile, p.village, p.city, p.state, p.country].filter(Boolean).join(' ').toLowerCase();
       const hit = hay.includes(q);
       c.classList.toggle('card--hit', hit);
       c.classList.toggle('card--dim', !hit);
@@ -384,18 +385,22 @@
 
   /* ================= the person pop-up ================= */
   const sheet = $('#sheet');
-  let pending = null;   // a photo chosen but not saved yet
 
-  function fact(label, value) {
+  function fact(label, value, href) {
     const f = el('div', 'fact');
     f.append(el('span', null, label));
-    f.append(el('strong', value ? null : 'none', value || 'Not added'));
+    if (value && href) {
+      const a = el('a', 'fact__link', value);
+      a.href = href;
+      f.append(a);
+    } else {
+      f.append(el('strong', value ? null : 'none', value || 'Not added'));
+    }
     return f;
   }
 
   function openSheet(key) {
     const p = person(key);
-    pending = null;
     sheet.textContent = '';
 
     // head
@@ -420,6 +425,7 @@
     facts.append(
       fact('Age', age == null ? '' : `${age} years`),
       fact('Date of birth', prettyDob(p.dob)),
+      fact('Mobile', p.mobile, p.mobile ? 'tel:' + p.mobile.replace(/[^\d+]/g, '') : ''),
       fact('ஊர் · Village', p.village),
       fact('City / town', p.city),
       fact('State', p.state),
@@ -443,36 +449,6 @@
       l.append(i);
       return l;
     };
-
-    // photo
-    const photoRow = el('label', 'full');
-    photoRow.append(document.createTextNode('Photo'));
-    const pickWrap = el('div', 'photo-pick');
-    const pickBtn = el('button', 'photo-pick__btn');
-    pickBtn.type = 'button';
-    pickBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M8 9l4-4 4 4M5 19h14"/></svg>';
-    pickBtn.append(document.createTextNode(p.photo ? 'Change photo' : 'Upload a photo'));
-    const file = el('input'); file.type = 'file'; file.accept = 'image/*'; file.hidden = true;
-    pickBtn.addEventListener('click', () => file.click());
-    file.addEventListener('change', async () => {
-      const f = file.files && file.files[0];
-      if (!f) return;
-      try {
-        pending = await squarePhoto(f);
-        pic.textContent = '';
-        const img = el('img'); img.src = pending; img.alt = ''; pic.append(img);
-        toast('Photo ready — press Save details');
-      } catch { toast('That picture could not be read'); }
-    });
-    pickWrap.append(pickBtn, file);
-    if (p.photo) {
-      const drop = el('button', 'photo-pick__drop', 'Remove');
-      drop.type = 'button';
-      drop.addEventListener('click', () => { pending = ''; pic.textContent = initials(p); toast('Photo removed — press Save details'); });
-      pickWrap.append(drop);
-    }
-    photoRow.append(pickWrap);
-    grid.append(photoRow);
 
     grid.append(field('Name', 'name', p.name, 'text', true));
     grid.append(field('Relation', 'relation', p.relation));
@@ -501,6 +477,7 @@
     wirePicker(dobBtn, dobI, showAge);
     grid.append(dobL);
 
+    grid.append(field('Mobile number', 'mobile', p.mobile, 'tel', true));
     grid.append(field('ஊர் · Village', 'village', p.village, 'text', true));
     grid.append(field('City / town', 'city', p.city));
     grid.append(field('PIN code', 'pin', p.pin));
@@ -530,12 +507,11 @@
       e.preventDefault();
       const data = new FormData(form);
       const next = {};
-      ['name', 'relation', 'gender', 'dob', 'village', 'city', 'pin', 'state', 'country', 'note'].forEach(k => {
+      ['name', 'relation', 'gender', 'dob', 'mobile', 'village', 'city', 'pin', 'state', 'country', 'note'].forEach(k => {
         next[k] = String(data.get(k) ?? '').trim();
       });
       next.dob = maskDob(next.dob);
       if (next.dob && !parseDob(next.dob)) { toast('That date of birth does not look right'); dobI.focus(); return; }
-      if (pending !== null) next.photo = pending;
       edits[key] = Object.assign({}, edits[key], next);
       saveEdits();
       buildTree();
@@ -549,27 +525,6 @@
     sheet.addEventListener('close', closeCal, { once: true });
   }
 
-  // square-crop and shrink a chosen photo, so it fits in this browser's storage
-  function squarePhoto(fileObj, size = 360) {
-    return new Promise((resolve, reject) => {
-      const fr = new FileReader();
-      fr.onerror = reject;
-      fr.onload = () => {
-        const img = new Image();
-        img.onerror = reject;
-        img.onload = () => {
-          const side = Math.min(img.width, img.height);
-          const c = document.createElement('canvas');
-          c.width = c.height = size;
-          const ctx = c.getContext('2d');
-          ctx.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, size, size);
-          resolve(c.toDataURL('image/jpeg', 0.82));
-        };
-        img.src = fr.result;
-      };
-      fr.readAsDataURL(fileObj);
-    });
-  }
 
   /* ================= header actions ================= */
   function initApp() {

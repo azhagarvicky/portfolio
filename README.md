@@ -205,14 +205,15 @@ in that browser tab.
 
 - `GATE` — the customer name and the date of birth that opens it.
 - `PEOPLE` — one entry per person: `name`, `relation` (free text, e.g. `Father`), `ta` (the Tamil word,
-  e.g. `அப்பா`), `gender`, `dob` as `DD-MM-YYYY`, `photo`, and country / state / city / pin / village.
-  **The age is never typed** — it is worked out from `dob`, so it is right every year.
+  e.g. `அப்பா`), `gender`, `dob` as `DD-MM-YYYY`, `photo`, `mobile`, and country / state / city / pin /
+  village. **The age is never typed** — it is worked out from `dob`, so it is right every year. The
+  mobile number shows in the pop-up as a tap-to-call link.
 - `TREE` — the shape: a `couple` sits side by side and everyone under its `children` hangs below.
   Add a person to `PEOPLE`, then put their key in `TREE`.
 
-**Photos.** A photo in `family-tree/photos/` (square, about 600×600) and referenced from `PEOPLE` is
-part of the site and everyone sees it. A photo uploaded from the pop-up is cropped square, shrunk to
-360 px and kept **in that visitor's browser only**.
+**Photos.** Put a square photo (about 600×600) in `family-tree/photos/` and point a `photo` at it,
+e.g. `photo: 'photos/appa.jpg'`. Photos come only from there — the pop-up has no upload button, so a
+relative cannot put a picture of themselves into someone else's browser by accident.
 
 - **What a visitor changes stays with them.** Every edit from the pop-up is saved in their own browser
   (localStorage) — it never reaches the site or you. `⋯ → Download my changes` writes

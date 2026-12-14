@@ -32,8 +32,8 @@
               addresses — பிறந்த வீடு (born home) and புகுந்த வீடு (married home) —
               and the card reads "Panangulam → Ponnamaravathi"                      */
   const PEOPLE = {
-    thatha:  { id: 'FT-01', name: '', relation: 'Grandfather',      ta: 'தாத்தா',      gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
-    paatti:  { id: 'FT-02', name: '', relation: 'Grandmother',      ta: 'பாட்டி',      gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    thatha:  { id: 'FT-01', name: 'Alagar Sami', relation: 'Grandfather', ta: 'தாத்தா', gender: 'male',   dob: '', died: '', gone: true, photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: 'Azhagarsamy (FT-07) carries his name.' },
+    paatti:  { id: 'FT-02', name: 'Seedaiyammal', relation: 'Grandmother', ta: 'பாட்டி', gender: 'female', dob: '', died: '', gone: true, photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
 
     appa:    { id: 'FT-03', name: 'Subburaj', relation: 'Father',   ta: 'அப்பா',       gender: 'male',   dob: '', died: '', gone: true, photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
     amma:    { id: 'FT-04', name: 'Lakshmi', relation: 'Mother',    ta: 'அம்மா',       gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
@@ -56,8 +56,8 @@
     parameshwari: { id: 'FT-16', name: 'Parameshwari', relation: "Maternal uncle's wife", ta: 'மாமி', gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
 
     // Amma's parents: their children are Lakshmi (FT-04) and Narayanan (FT-15)
-    thathaAmma: { id: 'FT-17', name: '', relation: "Mother's father", ta: 'தாத்தா', gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: '', state: '', city: '', pin: '', village: '', note: '' },
-    paattiAmma: { id: 'FT-18', name: '', relation: "Mother's mother", ta: 'பாட்டி', gender: 'female', dob: '', died: '', photo: '', mobile: '', country: '', state: '', city: '', pin: '', village: '', note: '' },
+    thathaAmma: { id: 'FT-17', name: 'Dhanabal', relation: "Mother's father", ta: 'தாத்தா', gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: '', state: '', city: '', pin: '', village: '', note: '' },
+    paattiAmma: { id: 'FT-18', name: 'Pushbambal', relation: "Mother's mother", ta: 'பாட்டி', gender: 'female', dob: '', died: '', photo: '', mobile: '', country: '', state: '', city: '', pin: '', village: '', note: '' },
 
     cousin1: { id: 'FT-10', name: '', relation: "Athai's daughter", ta: 'மச்சினிச்சி', gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
     cousin2: { id: 'FT-11', name: '', relation: "Athai's son",      ta: 'மச்சான்',     gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },

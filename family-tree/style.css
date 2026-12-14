@@ -214,6 +214,7 @@ dialog::backdrop { background: rgba(6, 5, 10, .72); backdrop-filter: blur(3px); 
 .sheet__title { min-width: 0; width: 100%; }
 .sheet__title h2 { margin: 0; font: 600 27px/1.2 var(--display); font-stretch: 96%; letter-spacing: -.02em; overflow-wrap: anywhere; }
 .sheet__title p { display: block; margin: 9px 0 0; font-size: 14.5px; letter-spacing: -.005em; color: var(--mute); }
+.sheet__also { display: block; margin-top: 4px; font-size: 13.5px; color: var(--mute); }
 .sheet__title p .ta { color: var(--lav); }
 .sheet__id { margin-right: 9px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--ink-3); color: var(--mute); font: 500 10.5px/1.6 var(--mono); letter-spacing: .1em; vertical-align: 1px; }
 .sheet__id:hover { border-color: var(--lav); color: var(--lav); }

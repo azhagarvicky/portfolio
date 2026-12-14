@@ -42,18 +42,22 @@
     athai:   { id: 'FT-08', name: '', relation: "Father's sister",  ta: 'அத்தை',       gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
     maama:   { id: 'FT-09', name: '', relation: "Athai's husband",  ta: 'அத்திம்பேர்', gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
 
-    sister:  { id: 'FT-05', name: 'Manjula', relation: 'Sister',    ta: 'அக்கா',       gender: 'female', dob: '', died: '', photo: 'photos/ft-05.jpg', mobile: '', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', pin: '614612', village: 'Panangulam', note: '',
+    sister:  { id: 'FT-05', name: 'Manjula', relation: 'Elder sister', ta: 'அக்கா',       gender: 'female', dob: '', died: '', photo: 'photos/ft-05.jpg', mobile: '', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', pin: '614612', village: 'Panangulam', note: '',
                  moved: { village: 'Ponnamaravathi', city: '', state: 'Tamil Nadu', country: 'India', pin: '' } },
-    brother: { id: 'FT-06', name: 'Manikandan', relation: 'Brother', ta: 'அண்ணா',      gender: 'male',   dob: '07-05-1995', died: '', photo: '', mobile: '', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', pin: '614612', village: 'Panangulam', note: '' },
-    me:      { id: 'FT-07', name: 'Azhagarsamy', relation: 'Me',    ta: '',            gender: 'male',   dob: '07-10-1998', died: '', photo: 'photos/ft-07.jpg', mobile: '8098122853', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', pin: '614612', village: 'Panangulam', note: '' },
+    brother: { id: 'FT-06', name: 'Manikandan', relation: 'Elder brother', ta: 'அண்ணன்',      gender: 'male',   dob: '07-05-1995', died: '', photo: '', mobile: '', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', pin: '614612', village: 'Panangulam', note: '' },
+    me:      { id: 'FT-07', name: 'Azhagarsamy', relation: 'Me',    ta: 'நான்',            gender: 'male',   dob: '07-10-1998', died: '', photo: 'photos/ft-07.jpg', mobile: '8098122853', country: 'India', state: 'Tamil Nadu', city: 'Peravurani', pin: '614612', village: 'Panangulam', note: '' },
 
     // Akka married into Amma's side: Raja is Narayanan's son, and Narayanan is Amma's brother
-    raja:    { id: 'FT-12', name: 'Raja', relation: "Akka's husband", ta: 'அத்தான்',   gender: 'male',   dob: '', died: '', photo: 'photos/ft-12.jpg', mobile: '', country: 'India', state: 'Tamil Nadu', city: '', pin: '', village: 'Ponnamaravathi', note: 'Narayanan\'s son — so Akka married into Amma\'s side of the family.' },
-    arjun:   { id: 'FT-13', name: 'Arjun', relation: "Akka's son",   ta: 'மருமகன்',    gender: 'male',   dob: '26-09-2010', died: '', photo: '', mobile: '', country: 'India', state: 'Tamil Nadu', city: '', pin: '', village: 'Ponnamaravathi', note: '' },
-    aravind: { id: 'FT-14', name: 'Aravind', relation: "Akka's son", ta: 'மருமகன்',    gender: 'male',   dob: '15-04-2014', died: '', photo: '', mobile: '', country: 'India', state: 'Tamil Nadu', city: '', pin: '', village: 'Ponnamaravathi', note: '' },
+    raja:    { id: 'FT-12', name: 'Raja', relation: "Sister's husband", ta: 'அத்தான்', also: [{ relation: "Maternal uncle's son", ta: 'மாமா மகன்' }], gender: 'male', dob: '', died: '', photo: 'photos/ft-12.jpg', mobile: '', country: 'India', state: 'Tamil Nadu', city: '', pin: '', village: 'Ponnamaravathi', note: 'Narayanan\'s son — so Akka married into Amma\'s side of the family.' },
+    arjun:   { id: 'FT-13', name: 'Arjun', relation: "Sister's son", ta: 'அக்கா மகன்',    gender: 'male',   dob: '26-09-2010', died: '', photo: '', mobile: '', country: 'India', state: 'Tamil Nadu', city: '', pin: '', village: 'Ponnamaravathi', note: '' },
+    aravind: { id: 'FT-14', name: 'Aravind', relation: "Sister's son", ta: 'அக்கா மகன்',    gender: 'male',   dob: '15-04-2014', died: '', photo: '', mobile: '', country: 'India', state: 'Tamil Nadu', city: '', pin: '', village: 'Ponnamaravathi', note: '' },
 
-    narayanan:    { id: 'FT-15', name: 'Narayanan', relation: "Amma's brother", ta: 'மாமா', gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: 'Raja\'s father.' },
-    parameshwari: { id: 'FT-16', name: 'Parameshwari', relation: "Maama's wife", ta: 'மாமி', gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+    narayanan:    { id: 'FT-15', name: 'Narayanan', relation: "Mother's brother", ta: 'மாமா', gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: 'Raja\'s father.' },
+    parameshwari: { id: 'FT-16', name: 'Parameshwari', relation: "Maternal uncle's wife", ta: 'மாமி', gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
+
+    // Amma's parents: their children are Lakshmi (FT-04) and Narayanan (FT-15)
+    thathaAmma: { id: 'FT-17', name: '', relation: "Mother's father", ta: 'தாத்தா', gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: '', state: '', city: '', pin: '', village: '', note: '' },
+    paattiAmma: { id: 'FT-18', name: '', relation: "Mother's mother", ta: 'பாட்டி', gender: 'female', dob: '', died: '', photo: '', mobile: '', country: '', state: '', city: '', pin: '', village: '', note: '' },
 
     cousin1: { id: 'FT-10', name: '', relation: "Athai's daughter", ta: 'மச்சினிச்சி', gender: 'female', dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
     cousin2: { id: 'FT-11', name: '', relation: "Athai's son",      ta: 'மச்சான்',     gender: 'male',   dob: '', died: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
@@ -79,8 +83,11 @@
     },
     {
       title: 'அம்மா வழி', titleEn: "Amma's side",
-      couple: ['narayanan', 'parameshwari'],
-      children: [{ person: 'raja', again: true }],
+      couple: ['thathaAmma', 'paattiAmma'],
+      children: [
+        { person: 'amma', again: true },
+        { couple: ['narayanan', 'parameshwari'], children: [{ person: 'raja', again: true }] },
+      ],
     },
   ];
 
@@ -96,7 +103,7 @@
 
   // ---------- dates and age ----------
   function parseDob(s) {
-    const m = /^(\d{2})-(\d{2})-(\d{4})$/.exec(String(s || '').trim());
+    const m = /^(\d{2})[-/](\d{2})[-/](\d{4})$/.exec(String(s || '').trim());
     if (!m) return null;
     const [, d, mo, y] = m.map(Number);
     const dt = new Date(y, mo - 1, d);
@@ -122,14 +129,21 @@
     return y >= 0 && y < 130 ? y : null;
   }
   const yearOf = s => { const d = parseDob(s); return d ? d.getFullYear() : null; };
-  const prettyDob = s => { const dt = parseDob(s); return dt ? dt.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : ''; };
+  const prettyDob = s => {
+    const dt = parseDob(s);
+    if (!dt) return '';
+    return `${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')}/${dt.getFullYear()}`;
+  };
+  // the day and month of a stored date, however it is punctuated
+  const dayMonth = s => { const b = String(s || '').split(/[-/]/); return b.length === 3 ? [b[0], b[1]] : ['', '']; };
 
-  // digits in, DD-MM-YYYY out — so the date can just be typed: 07101998
+  // digits in, DD/MM/YYYY out — so the date can just be typed: 07101998
   function maskDob(v) {
     const d = String(v || '').replace(/\D/g, '').slice(0, 8);
-    return d.length > 4 ? `${d.slice(0, 2)}-${d.slice(2, 4)}-${d.slice(4)}`
-         : d.length > 2 ? `${d.slice(0, 2)}-${d.slice(2)}` : d;
+    return d.length > 4 ? `${d.slice(0, 2)}/${d.slice(2, 4)}/${d.slice(4)}`
+         : d.length > 2 ? `${d.slice(0, 2)}/${d.slice(2)}` : d;
   }
+  const digitsOf = v => String(v || '').replace(/\D/g, '');
   function wireDobField(input, onChange) {
     input.addEventListener('input', () => {
       const back = input.value.length - input.selectionStart;
@@ -214,7 +228,7 @@
         if (when.toDateString() === today.toDateString()) b.classList.add('is-today');
         b.setAttribute('aria-label', `${d} ${MONTHS[view.getMonth()]} ${view.getFullYear()}`);
         b.addEventListener('click', () => {
-          input.value = `${String(d).padStart(2, '0')}-${String(view.getMonth() + 1).padStart(2, '0')}-${view.getFullYear()}`;
+          input.value = `${String(d).padStart(2, '0')}/${String(view.getMonth() + 1).padStart(2, '0')}/${view.getFullYear()}`;
           onChange && onChange(input.value);
           closeCal();
           input.focus();
@@ -289,7 +303,7 @@
       const typed = maskDob(dob.value);
       dob.value = typed;
       if (!parseDob(typed)) return fail('That date does not look right. Type it as eight digits — day, month, year.'), dob.focus();
-      if (typed !== GATE.dob) return fail('That date of birth does not match the owner name.'), dob.select();
+      if (digitsOf(typed) !== digitsOf(GATE.dob)) return fail('That date of birth does not match the owner name.'), dob.select();
       try { sessionStorage.setItem(SEEN, '1'); } catch {}
       openApp();
     });
@@ -340,6 +354,10 @@
     const relLine = el('span', 'card__rel');
     relLine.append(document.createTextNode(p.relation || ''));
     if (p.ta) { relLine.append(document.createTextNode(' · ')); relLine.append(el('span', 'ta', p.ta)); }
+    (p.also || []).forEach(r => {
+      relLine.append(document.createTextNode(' / '));
+      relLine.append(el('span', 'ta', r.ta || r.relation));
+    });
     who.append(name, relLine);
     const where = p.moved && p.moved.village
       ? `${p.village || '—'} → ${p.moved.village}`
@@ -459,6 +477,7 @@
       const p = person(c.dataset.key);
       const m = p.moved || {};
       const hay = [p.id, p.name, p.relation, p.ta, p.mobile, p.village, p.city, p.state, p.country,
+                   ...(p.also || []).flatMap(r => [r.relation, r.ta]),
                    m.village, m.city, m.state, m.country,
                    isGone(p) ? 'late passed away' : 'living'].filter(Boolean).join(' ').toLowerCase();
       const hit = hay.includes(q);
@@ -475,7 +494,7 @@
     return Object.keys(PEOPLE).filter(k => {
       const p = PEOPLE[k];
       if (!p.dob || isGone(p)) return false;
-      const [dd, mm] = p.dob.split('-');
+      const [dd, mm] = dayMonth(p.dob);
       return dd === d && mm === m;
     });
   }
@@ -483,7 +502,7 @@
   const isBirthday = p => {
     if (!p.dob || isGone(p)) return false;
     const now = new Date();
-    const [dd, mm] = p.dob.split('-');
+    const [dd, mm] = dayMonth(p.dob);
     return dd === String(now.getDate()).padStart(2, '0') && mm === String(now.getMonth() + 1).padStart(2, '0');
   };
 
@@ -632,6 +651,12 @@
     }
     sub.append(document.createTextNode(p.relation || ''));
     if (p.ta) { sub.append(document.createTextNode(' · ')); sub.append(el('span', 'ta', p.ta)); }
+    (p.also || []).forEach(r => {
+      const line = el('span', 'sheet__also');
+      line.append(document.createTextNode(r.relation));
+      if (r.ta) { line.append(document.createTextNode(' · ')); line.append(el('span', 'ta', r.ta)); }
+      sub.append(line);
+    });
     title.append(h2, sub);
     if (gone) {
       const band = el('p', 'sheet__gone');

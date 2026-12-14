@@ -204,7 +204,9 @@ refuses dates still to come. Once opened it does not ask again in that browser t
 - `GATE` — the owner name and the date of birth that opens it.
 - `PEOPLE` — one entry per person: `id` (fixed, e.g. `FT-07` — see below), `name`, `relation`
   (free text, e.g. `Father`), `ta` (the Tamil word,
-  e.g. `அப்பா`), `gender`, `dob` as `DD-MM-YYYY`, `died` (empty for someone living), `photo`,
+  e.g. `அப்பா`), `also` (any further relationships that apply, as
+  `[{ relation: "Maternal uncle's son", ta: 'மாமா மகன்' }]` — Raja is both), `gender`,
+  `dob` written `DD-MM-YYYY` and shown as `DD/MM/YYYY`, `died` (empty for someone living), `photo`,
   `mobile`, `village` (their place, shown as
   **Place**), and country / state / city / pin. Each address is one panel in the pop-up, with a
   **Open in Maps** button that hands the whole address to Google Maps. **The age is never typed** — it is worked out from `dob`, so it is right every year. The
@@ -227,7 +229,7 @@ their card gets a gold edge and a cake, and a few seconds of confetti falls when
 Several on one day are listed together. Someone who has passed away is never celebrated, and
 confetti is skipped for anyone who asks for reduced motion.
 
-**Every person has an ID.** `FT-01` at the top of the tree down to `FT-16`, shown as a chip in their
+**Every person has an ID.** `FT-01` at the top of the tree down to `FT-18`, shown as a chip in their
 pop-up (tap it to copy) and searchable from the header. It is the way to ask for a correction without
 ambiguity — "FT-05 is called Revathi, born 12-03-1994" — because two relatives can share a name but
 not an ID. IDs are fixed in `PEOPLE` and never change when people are added; give a new person the

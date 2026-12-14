@@ -223,6 +223,11 @@ refuses dates still to come. Once opened it does not ask again in that browser t
   card with a small ↑ so it reads as the same man, not a second one.
   Add a person to `PEOPLE`, then put their key in `TREE`.
 
+**On a phone.** Under 720px the same tree is laid out as an indented list, top to bottom: full-width
+cards at full size, a couple one above the other joined by the gold knot, children on a rail under
+their parents. There is no zooming there — nothing is scaled, so nothing is too small to read, and
+the page never scrolls sideways. The canvas with its Fit / zoom controls is the wider-screen layout.
+
 **Birthdays.** When someone's `dob` falls on today's date the page says so on its own: a line
 across the top — *🎂 Arjun (16) has a birthday today*, with a **Show** button that scrolls to them —
 their card gets a gold edge and a cake, and a few seconds of confetti falls when the tree opens.

@@ -85,7 +85,11 @@
       title: 'அம்மா வழி', titleEn: "Amma's side",
       couple: ['thathaAmma', 'paattiAmma'],
       children: [
-        { person: 'amma', again: true },
+        { couple: ['amma', 'appa'], again: true, children: [
+          { person: 'sister', again: true },
+          { person: 'brother', again: true },
+          { person: 'me', again: true },
+        ] },
         { couple: ['narayanan', 'parameshwari'], children: [{ person: 'raja', again: true }] },
       ],
     },
@@ -441,7 +445,16 @@
 
   /* ---------- zoom: fits the screen on open, 65% at the smallest ---------- */
   let scale = 1;
+  // on a phone the tree is a list, not a canvas: no zoom, no sizing box
+  const narrow = () => window.matchMedia('(max-width: 720px)').matches;
+
   function applyScale() {
+    if (narrow()) {
+      scale = 1;
+      stage.style.transform = '';
+      if (fitBox) { fitBox.style.width = ''; fitBox.style.height = ''; }
+      return;
+    }
     stage.style.transform = `scale(${scale})`;
     if (fitBox) {
       fitBox.style.width = Math.ceil(stage.offsetWidth * scale) + 'px';
@@ -450,6 +463,7 @@
   }
   function setScale(s) { scale = clamp(Math.round(s * 100) / 100, 0.4, 1.6); applyScale(); }
   function fit() {
+    if (narrow()) { applyScale(); return; }
     const avail = canvas.clientWidth - 32;
     const w = stage.offsetWidth;
     if (!w || !avail) return;
@@ -460,6 +474,7 @@
   // when the tree is wider than the screen, start with Azhagarsamy in the middle.
   // measured from layout, not from live rects — the zoom has a CSS transition running.
   function centreOnMe() {
+    if (narrow()) return;          // a list is read from the top
     const card = stage.querySelector('.card--me') || stage.querySelector('.card');
     if (!card || !fitBox) return;
     let x = 0, n = card;

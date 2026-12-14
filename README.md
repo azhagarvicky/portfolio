@@ -185,7 +185,7 @@ invitation and lock it again.
 A family tree at `/family-tree/`, linked from the footer's *Private* column
 (UAT: https://uat.azhagar.com/family-tree/ · production: https://azhagar.com/family-tree/).
 Plain HTML/CSS/JS, no build step. It exists so that when you meet a relative you can place
-them straight away: who they are, how they are related, and which ஊர் they are from.
+them straight away: who they are, how they are related, and which place (ஊர்) they are from.
 
 ```
 family-tree/index.html   the code screen, the tree and the person pop-up (read only)
@@ -206,8 +206,8 @@ in that browser tab.
 - `GATE` — the customer name and the date of birth that opens it.
 - `PEOPLE` — one entry per person: `id` (fixed, e.g. `FT-07` — see below), `name`, `relation`
   (free text, e.g. `Father`), `ta` (the Tamil word,
-  e.g. `அப்பா`), `gender`, `dob` as `DD-MM-YYYY`, `photo`, `mobile`, and country / state / city / pin /
-  village. **The age is never typed** — it is worked out from `dob`, so it is right every year. The
+  e.g. `அப்பா`), `gender`, `dob` as `DD-MM-YYYY`, `photo`, `mobile`, `village` (their place, shown as
+  **Place · ஊர்**), and country / state / city / pin. **The age is never typed** — it is worked out from `dob`, so it is right every year. The
   mobile number shows in the pop-up as a tap-to-call link.
 - `TREE` — the shape: a `couple` sits side by side and everyone under its `children` hangs below.
   Add a person to `PEOPLE`, then put their key in `TREE`.

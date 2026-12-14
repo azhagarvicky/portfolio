@@ -23,7 +23,8 @@
      dob      date of birth, DD-MM-YYYY — the age is worked out from this, never typed
      photo    'photos/appa.jpg' for a photo kept with the site, or left empty
      mobile   their phone number, shown as a tap-to-call link
-     country/state/city/pin/village/note  filled in from the pop-up                     */
+     village  their place (ஊர்) — shown as Place
+     country/state/city/pin/note          the rest of where they are                */
   const PEOPLE = {
     thatha:  { id: 'FT-01', name: '', relation: 'Grandfather',      ta: 'தாத்தா',      gender: 'male',   dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
     paatti:  { id: 'FT-02', name: '', relation: 'Grandmother',      ta: 'பாட்டி',      gender: 'female', dob: '', photo: '', mobile: '', country: 'India', state: '', city: '', pin: '', village: '', note: '' },
@@ -400,9 +401,9 @@
     const p = person(key);
     sheet.textContent = '';
 
-    // head
+    // head: the photo first and centred, then the name, then how they are related
     const head = el('div', 'sheet__head');
-    const pic = el('div', 'sheet__pic');
+    const pic = el('div', `sheet__pic sheet__pic--${p.gender === 'female' ? 'f' : 'm'}`);
     if (p.photo) { const img = el('img'); img.src = p.photo; img.alt = ''; pic.append(img); } else pic.textContent = initials(p);
     const title = el('div', 'sheet__title');
     const h2 = el('h2'); h2.id = 'sheetName'; h2.textContent = p.name || p.relation || 'This person';
@@ -424,7 +425,7 @@
     const close = el('button', 'sheet__close', '✕');
     close.type = 'button'; close.setAttribute('aria-label', 'Close');
     close.addEventListener('click', () => sheet.close());
-    head.append(pic, title, close);
+    head.append(close, pic, title);
 
     // facts
     const body = el('div', 'sheet__body');
@@ -434,7 +435,7 @@
       fact('Age', age == null ? '' : `${age} years`),
       fact('Date of birth', prettyDob(p.dob)),
       fact('Mobile', p.mobile, p.mobile ? 'tel:' + p.mobile.replace(/[^\d+]/g, '') : ''),
-      fact('ஊர் · Village', p.village),
+      fact('Place · ஊர்', p.village),
       fact('City / town', p.city),
       fact('State', p.state),
       fact('Country', p.country),
